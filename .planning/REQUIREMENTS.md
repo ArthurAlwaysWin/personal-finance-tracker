@@ -116,43 +116,43 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Pending | Pending |
-| AUTH-02 | Pending | Pending |
-| AUTH-03 | Pending | Pending |
-| AUTH-04 | Pending | Pending |
-| AUTH-05 | Pending | Pending |
-| ACCT-01 | Pending | Pending |
-| ACCT-02 | Pending | Pending |
-| ACCT-03 | Pending | Pending |
-| ACCT-04 | Pending | Pending |
-| CATG-01 | Pending | Pending |
-| CATG-02 | Pending | Pending |
-| CATG-03 | Pending | Pending |
-| CATG-04 | Pending | Pending |
-| TRAN-01 | Pending | Pending |
-| TRAN-02 | Pending | Pending |
-| TRAN-03 | Pending | Pending |
-| TRAN-04 | Pending | Pending |
-| TRAN-05 | Pending | Pending |
-| TRAN-06 | Pending | Pending |
-| BUDG-01 | Pending | Pending |
-| BUDG-02 | Pending | Pending |
-| BUDG-03 | Pending | Pending |
-| DASH-01 | Pending | Pending |
-| DASH-02 | Pending | Pending |
-| DASH-03 | Pending | Pending |
-| DASH-04 | Pending | Pending |
-| APID-01 | Pending | Pending |
-| APID-02 | Pending | Pending |
-| PROD-01 | Pending | Pending |
-| PROD-02 | Pending | Pending |
-| PROD-03 | Pending | Pending |
-| PROD-04 | Pending | Pending |
+| AUTH-01 | Phase 2 | Pending |
+| AUTH-02 | Phase 2 | Pending |
+| AUTH-03 | Phase 2 | Pending |
+| AUTH-04 | Phase 2 | Pending |
+| AUTH-05 | Phase 2 | Pending |
+| ACCT-01 | Phase 1 | Pending |
+| ACCT-02 | Phase 1 | Pending |
+| ACCT-03 | Phase 1 | Pending |
+| ACCT-04 | Phase 1 | Pending |
+| CATG-01 | Phase 1 | Pending |
+| CATG-02 | Phase 1 | Pending |
+| CATG-03 | Phase 1 | Pending |
+| CATG-04 | Phase 1 | Pending |
+| TRAN-01 | Phase 1 | Pending |
+| TRAN-02 | Phase 1 | Pending |
+| TRAN-03 | Phase 1 | Pending |
+| TRAN-04 | Phase 1 | Pending |
+| TRAN-05 | Phase 1 | Pending |
+| TRAN-06 | Phase 1 | Pending |
+| BUDG-01 | Phase 4 | Pending |
+| BUDG-02 | Phase 4 | Pending |
+| BUDG-03 | Phase 4 | Pending |
+| DASH-01 | Phase 3 | Pending |
+| DASH-02 | Phase 3 | Pending |
+| DASH-03 | Phase 3 | Pending |
+| DASH-04 | Phase 3 | Pending |
+| APID-01 | Phase 5 | Pending |
+| APID-02 | Phase 5 | Pending |
+| PROD-01 | Phase 5 | Pending |
+| PROD-02 | Phase 5 | Pending |
+| PROD-03 | Phase 5 | Pending |
+| PROD-04 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 32 total
-- Mapped to phases: 0
-- Unmapped: 32 ⚠️
+- Mapped to phases: 32
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-05-05*

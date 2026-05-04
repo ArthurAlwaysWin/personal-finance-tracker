@@ -1,0 +1,73 @@
+# Project State: Personal Finance Tracker
+
+**Last updated:** 2026-05-05
+
+## Project Reference
+
+- **What:** A personal finance tracking web application for managing daily income/expenses, multiple accounts, and budgets
+- **Core value:** A polished, production-grade full-stack portfolio application demonstrating Java backend depth, React frontend competence, and professional engineering practices for Australian employers
+- **Stack:** Spring Boot + PostgreSQL + React + Docker
+- **Current focus:** Roadmap defined, ready for Phase 1 planning
+
+## Current Position
+
+| Field | Value |
+|-------|-------|
+| **Phase** | 0 (pre-execution) |
+| **Plan** | N/A |
+| **Status** | Roadmap created, awaiting Phase 1 kickoff |
+| **Progress** | ░░░░░░░░░░░░░░░░░░░░ 0/5 phases complete |
+
+## Roadmap Progress
+
+```
+[ ] Phase 1: Backend Foundation & Data Model       (0/?) 
+[ ] Phase 2: Authentication & Authorization         (0/?)
+[ ] Phase 3: React Frontend Core                    (0/?)
+[ ] Phase 4: Budgets                                (0/?)
+[ ] Phase 5: Production Hardening                   (0/?)
+```
+
+## Performance Metrics
+
+| Metric | Value |
+|--------|-------|
+| Requirements covered | 32/32 (100%) |
+| Phases defined | 5 |
+| Phases complete | 0 |
+| UAT items outstanding | 0 |
+
+## Accumulated Context
+
+### Key Decisions
+
+| Decision | Rationale |
+|----------|-----------|
+| Bottom-up build order | Database → API → Auth → UI → Budgets → Infra. Each phase produces something the next consumes |
+| BigDecimal + NUMERIC(19,4) for money | Floating-point corrupts financial data; enforced from Phase 1 schema |
+| Soft-delete for transactions/accounts | Preserves audit trail and referential integrity |
+| DATE type for transaction dates | Prevents timezone-induced date shifts in monthly reports |
+| JWT with refresh token rotation | Stateless auth with revocation support for financial data security |
+| PROD-04 (responsive design) in Phase 3 | Built into frontend from day one, not retrofitted |
+| API documented in Phase 5 | Swagger docs are easier to write against a stable, completed codebase |
+
+### Todos
+
+- (none yet)
+
+### Blockers
+
+- (none)
+
+## Session Continuity
+
+### Last Session
+
+- **Date:** 2026-05-05
+- **Activity:** Roadmap creation from research and requirements
+- **Outcome:** 5-phase roadmap defined with 100% requirement coverage
+
+### Next Session
+
+- **Recommended action:** `/gsd-plan-phase 1` to begin Backend Foundation & Data Model
+- **Or:** `/gsd-discuss-phase 1 --auto` to clarify gray areas before planning
