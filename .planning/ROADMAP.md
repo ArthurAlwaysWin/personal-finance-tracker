@@ -24,7 +24,15 @@
   3. User can create, edit, view, and soft-delete financial accounts via the API
   4. Transaction dates are stored and retrieved correctly without timezone-induced date shifts
   5. API returns proper validation errors for invalid data (negative amounts, missing required fields, nonexistent categories)
-**Plans**: TBD
+**Plans**: 6 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, Maven config, H2 PostgreSQL mode, Flyway migrations (V1-V4)
+- [ ] 01-02-PLAN.md — Common infrastructure: BaseEntity, SoftDeletable, GlobalExceptionHandler, JacksonConfig
+- [ ] 01-03-PLAN.md — JPA entities (Category, Account, Transaction) with @SQLRestriction, enums, repositories
+- [ ] 01-04-PLAN.md — Category domain: DTOs, service, seeder, controller (CATG-01 through CATG-04)
+- [ ] 01-05-PLAN.md — Account domain: DTOs, service, controller (ACCT-01 through ACCT-04)
+- [ ] 01-06-PLAN.md — Transaction domain: DTOs, service, controller (TRAN-01 through TRAN-06)
 
 ### Phase 2: Authentication & Authorization
 **Goal**: Only authenticated users can access financial data; sessions are secure with token lifecycle management including refresh and revocation.
@@ -80,7 +88,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Backend Foundation & Data Model | 0 | Not started | - |
+| 1. Backend Foundation & Data Model | 6 | Not started | - |
 | 2. Authentication & Authorization | 0 | Not started | - |
 | 3. React Frontend Core | 0 | Not started | - |
 | 4. Budgets | 0 | Not started | - |
