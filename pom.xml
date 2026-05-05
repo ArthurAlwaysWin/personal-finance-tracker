@@ -15,7 +15,6 @@
     <artifactId>tracker</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>finance-tracker</name>
-    <description>Personal Finance Tracker - Spring Boot REST API</description>
 
     <properties>
         <java.version>21</java.version>
