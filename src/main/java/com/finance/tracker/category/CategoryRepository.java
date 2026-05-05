@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
 
-    List<Category> findByType(CategoryType type);
+    Page<Category> findByType(CategoryType type, Pageable pageable);
 
     List<Category> findByIsDefaultTrue();
 

@@ -1,0 +1,22 @@
+package com.finance.tracker.category.dto;
+
+import com.finance.tracker.category.CategoryType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+public record CreateCategoryRequest(
+    @NotBlank(message = "must not be blank")
+    @Size(max = 50, message = "must be at most 50 characters")
+    String name,
+
+    @NotBlank(message = "must not be blank")
+    @Size(max = 50, message = "must be at most 50 characters")
+    String nameEn,
+
+    @NotNull(message = "must not be null")
+    CategoryType type,
+
+    @Size(max = 50, message = "must be at most 50 characters")
+    String icon
+) {}
