@@ -908,27 +908,27 @@ public class TransactionController {
 | A4 | The project's target package structure follows `com.finance.tracker` convention | Project Structure | LOW — pattern choice at planner's discretion per AGENTS.md conventions |
 | A5 | Lombok usage is acceptable per project conventions | Standard Stack | LOW — widely used in Spring Boot ecosystem; no AGENTS.md restriction against it |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Package naming convention (com.finance.tracker vs alternative)**
+1. **Package naming convention (com.finance.tracker vs alternative)** — RESOLVED: Use `com.finance.tracker`
    - What we know: Spring Boot recommends reversed domain (`com.example.project`). No AGENTS.md specifies a package convention.
-   - What's unclear: Should the package reflect the project name exactly (`com.finance.tracker`) or use a specific convention?
    - Recommendation: Use `com.finance.tracker` — clean, descriptive, follows convention.
+   - RESOLVED: Applied in all 6 plans (01-01 through 01-06).
 
-2. **Category name Chinese translations**
+2. **Category name Chinese translations** — RESOLVED: Bilingual name+nameEn fields
    - What we know: CONTEXT.md specifies English names (Food, Transport, etc.), but "Specific Ideas" mentions Chinese personal finance norms.
-   - What's unclear: Should the database store both English and Chinese names? Should the API return localized names?
-   - Recommendation: Store both `name` (Chinese display) and `name_en` (English key) in the Category entity. Default categories seed both. API returns `name` field by default. This enables Chinese UI (Phase 3) while keeping English identifiers for programmatic use.
+   - Recommendation: Store both `name` (Chinese display) and `name_en` (English key) in the Category entity. Default categories seed both. API returns `name` field by default.
+   - RESOLVED: Applied in 01-03 (entity) and 01-04 (seeder).
 
-3. **Transaction audit trail for TRAN-03**
+3. **Transaction audit trail for TRAN-03** — RESOLVED: timestamp-only for Phase 1
    - What we know: TRAN-03 requires "audit trail" for transaction edits. Phase 1 currently has `created_at`/`updated_at` on entities.
-   - What's unclear: Is `updated_at` sufficient for "audit trail," or does TRAN-03 expect full revision history (e.g., Hibernate Envers)?
-   - Recommendation: `updated_at` + a `@Version` field for optimistic locking satisfies "audit trail" for Phase 1. Full revision history (Envers) is complex and better deferred to Phase 5 (Production Hardening). The planner should flag this as "TRAN-03 audit trail is timestamp-only in Phase 1; full revision history deferred."
+   - Recommendation: `updated_at` + a `@Version` field for optimistic locking satisfies "audit trail" for Phase 1. Full revision history (Envers) is complex and better deferred to Phase 5.
+   - RESOLVED: Applied in 01-03 (Transaction entity with @Version) and 01-06 (edit endpoint preserves updated_at).
 
-4. **Could Hibernate 7 native `@SoftDelete` work with the `includeDeleted` requirement?**
+4. **Could Hibernate 7 native `@SoftDelete` work with the `includeDeleted` requirement?** — RESOLVED: Not for Phase 1
    - What we know: `@SoftDelete` uses a boolean `deleted` column by default, not a `deleted_at` timestamp. D-16 requires a timestamp, D-20 requires reversible deletes.
-   - What's unclear: Can `@SoftDelete` be configured with a custom converter to use a timestamp indicator?
-   - Recommendation: Not worth investigating for Phase 1. The manual `@SQLRestriction` approach is simpler, more transparent, and directly satisfies all CONTEXT.md decisions. If native `@SoftDelete` is desired, reassess in Phase 5.
+   - Recommendation: Manual `@SQLRestriction` approach is simpler, more transparent, and directly satisfies all CONTEXT.md decisions.
+   - RESOLVED: @SoftDelete not used. @SQLRestriction used in all entities (per 01-03). Reassess in Phase 5 if desired.
 
 ## Environment Availability
 
