@@ -5,6 +5,7 @@ status: draft
 shadcn_initialized: false
 preset: none
 created: 2026-05-11
+revised: 2026-05-11
 ---
 
 # Phase 3 — UI Design Contract
@@ -50,13 +51,15 @@ Exceptions: Mobile bottom tab bar height is 56px (not a multiple of 8 but standa
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Body | 14px | 400 (regular) | 1.5 | Transaction descriptions, form labels, table cells |
-| Label | 12px | 500 (medium) | 1.33 | Input labels, metadata, secondary info, timestamps |
+| Label | 12px | 400 (regular) | 1.33 | Input labels, metadata, secondary info, timestamps |
 | Heading | 20px | 600 (semibold) | 1.2 | Page titles, card headings, section headers |
-| Display | 28px | 700 (bold) | 1.15 | Dashboard total balance, hero numbers |
+| Display | 28px | 600 (semibold) | 1.15 | Dashboard total balance, hero numbers |
 
 **Font feature:** Enable `font-variant-numeric: tabular-nums` on all monetary values for column alignment.
 
-**Tailwind mapping:** `text-xs` (Label 12px), `text-sm` (Body 14px), `text-xl` (Heading 20px), `text-2xl` with custom weight (Display 28px).
+**Tailwind mapping:** `text-xs` (Label 12px), `text-sm` (Body 14px), `text-xl` (Heading 20px), `text-2xl` with `font-semibold` (Display 28px).
+
+**Emphasis strategy:** Use color contrast and size difference to create visual hierarchy instead of additional font weights. Labels are differentiated from Body by size (12px vs 14px) and muted color (`text-gray-500`). Display is differentiated from Heading by size (28px vs 20px).
 
 ---
 
@@ -125,7 +128,7 @@ Exceptions: Mobile bottom tab bar height is 56px (not a multiple of 8 but standa
 
 ### Transaction List (D-66)
 
-- Grouped by date: date header (`text-xs text-gray-500 uppercase font-medium`) + transaction rows below
+- Grouped by date: date header (`text-xs text-gray-500 uppercase font-semibold`) + transaction rows below
 - Each row: 56px height, left icon (category), center (description + category name), right (amount + account)
 - Infinite scroll: load next page when 200px from bottom
 - Loading state: skeleton rows (3 placeholder rows with pulse animation)
@@ -135,7 +138,7 @@ Exceptions: Mobile bottom tab bar height is 56px (not a multiple of 8 but standa
 - Max width: 480px
 - Backdrop: `bg-black/50`
 - Content: `bg-white rounded-xl shadow-xl p-24px`
-- Close button: top-right, `X` icon, 32px touch target
+- Close button: top-right, `X` icon (Lucide `X`), 32px touch target, `aria-label="Close"`
 - Mobile: modal becomes full-screen bottom sheet (slides up from bottom, rounded top corners)
 
 ---
@@ -155,10 +158,13 @@ Exceptions: Mobile bottom tab bar height is 56px (not a multiple of 8 but standa
 | Empty state heading (accounts) | "No accounts set up" |
 | Empty state body (accounts) | "Create a financial account to start tracking your balances." |
 | Empty state CTA (accounts) | "Add Your First Account" |
+| Empty state heading (categories) | "No categories yet" |
+| Empty state body (categories) | "Create income and expense categories to organize your transactions." |
+| Empty state CTA (categories) | "Add Your First Category" |
 | Empty state heading (dashboard) | "Welcome to your dashboard" |
 | Empty state body (dashboard) | "Add an account and record some transactions to see your financial overview." |
 | Error state (network) | "Unable to connect. Check your internet connection and try again." |
-| Error state (server) | "Something went wrong on our end. Please try again in a moment." |
+| Error state (server) | "We couldn't process your request. Please try again in a moment." |
 | Error state (auth expired) | "Your session has expired. Please sign in again." |
 | Error state (validation) | Per-field inline messages from API response `errors` object |
 | Delete transaction confirm | "Delete transaction: This will remove the transaction from your records. This action cannot be undone." |
@@ -250,7 +256,7 @@ Components this phase must produce (grouped by feature):
 - `Button` — primary, secondary, destructive variants
 - `Input` — text input with label, error state
 - `Select` — dropdown select with label, error state
-- `Modal` — base modal wrapper (backdrop, close, responsive bottom sheet)
+- `Modal` — base modal wrapper (backdrop, close with `aria-label="Close"`, responsive bottom sheet)
 - `AmountDisplay` — formatted monetary value with color coding
 
 ---
