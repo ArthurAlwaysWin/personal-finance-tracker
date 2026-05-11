@@ -56,8 +56,16 @@ Plans:
   3. User can manage accounts and categories (create, edit, delete) through the web UI
   4. Application is usable on both mobile and desktop viewports with appropriate layout and touch targets
   5. User remains logged in across page refreshes and browser restarts without interruption
-**Plans**: TBD
+**Plans**: 6 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 03-01-PLAN.md — Project scaffold, Vite config, TypeScript types, API client, AuthContext
+- [ ] 03-02-PLAN.md — Shared UI components (Button, Input, Modal, Toast, PrivateRoute, etc.)
+- [ ] 03-03-PLAN.md — AppLayout (sidebar/bottom tab), App.tsx routing, Login/Register pages
+- [ ] 03-04-PLAN.md — Dashboard page (balance, monthly summary, recent transactions, top categories)
+- [ ] 03-05-PLAN.md — Transaction management (date-grouped list, infinite scroll, add/edit/delete)
+- [ ] 03-06-PLAN.md — Account & Category CRUD pages (list, add/edit/delete)
 
 ### Phase 4: Budgets
 **Goal**: Users can set monthly budget limits for categories and receive visual alerts when spending approaches or exceeds targets.
