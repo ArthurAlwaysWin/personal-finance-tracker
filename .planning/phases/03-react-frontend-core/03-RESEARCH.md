@@ -719,22 +719,22 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 | A4 | Dashboard can feasibly compute balance client-side from accounts + monthly transactions | Pitfall 3 | MEDIUM -- if users have thousands of transactions, fetching all for aggregation is slow. May need backend endpoint later. |
 | A5 | `Intl.NumberFormat` with 'en-AU' locale and AUD currency is the correct formatting | Code Examples | MEDIUM -- project context mentions Australian employers but currency may be CNY for a Chinese finance app. Planner should confirm. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Currency display: AUD or CNY?**
+1. **Currency display: AUD or CNY?** -- RESOLVED
    - What we know: Project targets Australian employers (per STATE.md), but app handles Chinese finance context (Alipay, WeChat, Chinese category names)
    - What's unclear: Should AmountDisplay format as AUD ($) or CNY (Y) or use account-level currency?
-   - Recommendation: Use the account's `currency` field for formatting. Default to CNY since account types include Alipay/WeChat. The AmountDisplay component should accept currency as a prop.
+   - Resolution: Use the account's `currency` field for formatting. Default to CNY since account types include Alipay/WeChat. The AmountDisplay component accepts currency as a prop (defaulting to 'CNY'). Implemented in Plan 03.
 
-2. **Dashboard total balance accuracy without summary endpoint**
+2. **Dashboard total balance accuracy without summary endpoint** -- RESOLVED
    - What we know: No backend summary endpoint exists. Account `initialBalance` is stored but "current balance" (initial + income - expense) requires transaction aggregation.
    - What's unclear: How many transactions a typical user might have. Fetching all transactions for all time just for a balance number could be slow.
-   - Recommendation: For v1, fetch all accounts (small dataset) and current-month transactions (bounded). Display "Total Initial Balance" and "This Month Net" separately. If a true running balance is needed, request a backend endpoint in Phase 5.
+   - Resolution: For this phase, display sum of account `initialBalance` values as the total balance (pragmatically correct for a new app). Monthly income/expense shown separately via current-month transaction fetch. A backend summary endpoint can be added in Phase 5 if needed. Implemented in Plan 05.
 
-3. **Login field: username or email?**
+3. **Login field: username or email?** -- RESOLVED
    - What we know: Backend `LoginRequest` uses `username` field (not email) [VERIFIED: codebase]
    - What's unclear: Whether users expect to log in with email (common pattern) or username
-   - Recommendation: Use username for login per backend contract. The login form label should say "Username".
+   - Resolution: Use username for login per backend contract. The login form label says "Username". This matches the backend `LoginRequest.java` which uses `username`. Implemented in Plan 04.
 
 ## Environment Availability
 
@@ -755,7 +755,7 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 | Property | Value |
 |----------|-------|
 | Framework | Vitest 4.1.5 + React Testing Library 16.3.2 |
-| Config file | `frontend/vitest.config.ts` (needs creation -- Wave 0) |
+| Config file | `frontend/vitest.config.ts` (created in Plan 01) |
 | Quick run command | `cd frontend && npx vitest run --reporter=verbose` |
 | Full suite command | `cd frontend && npx vitest run` |
 
@@ -763,10 +763,10 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 
 | Req ID | Behavior | Test Type | Automated Command | File Exists? |
 |--------|----------|-----------|-------------------|-------------|
-| DASH-01 | Dashboard shows total balance | unit | `npx vitest run src/pages/dashboard/BalanceCard.test.tsx` | Wave 0 |
-| DASH-02 | Monthly income/expense summary | unit | `npx vitest run src/pages/dashboard/MonthlySummaryCard.test.tsx` | Wave 0 |
-| DASH-03 | Recent transactions list (10) | unit | `npx vitest run src/pages/dashboard/RecentTransactionsCard.test.tsx` | Wave 0 |
-| DASH-04 | Top spending categories | unit | `npx vitest run src/pages/dashboard/TopCategoriesCard.test.tsx` | Wave 0 |
+| DASH-01 | Dashboard shows total balance | unit | `npx vitest run src/pages/dashboard/BalanceCard.test.tsx` | Plan 05 Task 3 |
+| DASH-02 | Monthly income/expense summary | unit | `npx vitest run src/pages/dashboard/MonthlySummaryCard.test.tsx` | Plan 05 Task 3 |
+| DASH-03 | Recent transactions list (10) | unit | `npx vitest run src/pages/dashboard/RecentTransactionsCard.test.tsx` | Plan 05 Task 3 |
+| DASH-04 | Top spending categories | unit | `npx vitest run src/pages/dashboard/TopCategoriesCard.test.tsx` | Plan 05 Task 3 |
 | PROD-04 | Responsive layout | manual-only | Visual inspection at 375px and 1280px viewport | N/A |
 
 ### Sampling Rate
@@ -777,13 +777,13 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 
 ### Wave 0 Gaps
 
-- [ ] `frontend/vitest.config.ts` -- Vitest configuration with jsdom environment
-- [ ] `frontend/src/test/setup.ts` -- Testing Library setup (jest-dom matchers)
-- [ ] `frontend/src/pages/dashboard/BalanceCard.test.tsx` -- covers DASH-01
-- [ ] `frontend/src/pages/dashboard/MonthlySummaryCard.test.tsx` -- covers DASH-02
-- [ ] `frontend/src/pages/dashboard/RecentTransactionsCard.test.tsx` -- covers DASH-03
-- [ ] `frontend/src/pages/dashboard/TopCategoriesCard.test.tsx` -- covers DASH-04
-- [ ] Framework install: `npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom`
+- [x] `frontend/vitest.config.ts` -- Vitest configuration with jsdom environment (Plan 01 Task 2)
+- [x] `frontend/src/test/setup.ts` -- Testing Library setup (jest-dom matchers) (Plan 01 Task 2)
+- [x] `frontend/src/pages/dashboard/BalanceCard.test.tsx` -- covers DASH-01 (Plan 05 Task 3)
+- [x] `frontend/src/pages/dashboard/MonthlySummaryCard.test.tsx` -- covers DASH-02 (Plan 05 Task 3)
+- [x] `frontend/src/pages/dashboard/RecentTransactionsCard.test.tsx` -- covers DASH-03 (Plan 05 Task 3)
+- [x] `frontend/src/pages/dashboard/TopCategoriesCard.test.tsx` -- covers DASH-04 (Plan 05 Task 3)
+- [x] Framework install: `npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom` (Plan 01 Task 1)
 
 ## Security Domain
 
