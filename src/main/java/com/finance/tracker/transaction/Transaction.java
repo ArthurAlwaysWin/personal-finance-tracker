@@ -4,6 +4,7 @@ import com.finance.tracker.account.Account;
 import com.finance.tracker.category.Category;
 import com.finance.tracker.common.BaseEntity;
 import com.finance.tracker.common.SoftDeletable;
+import com.finance.tracker.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -50,6 +51,10 @@ public class Transaction extends BaseEntity implements SoftDeletable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "account_id", nullable = false)
     private Account account;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;

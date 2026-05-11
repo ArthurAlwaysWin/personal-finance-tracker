@@ -15,4 +15,11 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     @Query("SELECT a FROM Account a")
     Page<Account> findAllIncludingDeleted(Pageable pageable);
+
+    Page<Account> findByUserId(Long userId, Pageable pageable);
+
+    @Query("SELECT a FROM Account a WHERE a.user.id = :userId")
+    Page<Account> findAllByUserIdIncludingDeleted(@Param("id") Long userId, Pageable pageable);
+
+    Optional<Account> findByIdAndUserId(Long id, Long userId);
 }

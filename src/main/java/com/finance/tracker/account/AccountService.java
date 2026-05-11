@@ -3,6 +3,8 @@ package com.finance.tracker.account;
 import com.finance.tracker.account.dto.AccountResponse;
 import com.finance.tracker.account.dto.CreateAccountRequest;
 import com.finance.tracker.account.dto.UpdateAccountRequest;
+import com.finance.tracker.user.User;
+import com.finance.tracker.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,37 +22,41 @@ import java.math.BigDecimal;
 public class AccountService {
 
     private final AccountRepository accountRepository;
+    private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
-    public Page<AccountResponse> findAll(boolean includeDeleted, Pageable pageable) {
+    public Page<AccountResponse> findAll(Long userId, boolean includeDeleted, Pageable pageable) {
         Page<Account> page;
         if (includeDeleted) {
-            page = accountRepository.findAllIncludingDeleted(pageable);
+            page = accountRepository.findAllByUserIdIncludingDeleted(userId, pageable);
         } else {
-            page = accountRepository.findAll(pageable);
+            page = accountRepository.findByUserId(userId, pageable);
         }
         return page.map(AccountResponse::from);
     }
 
     @Transactional(readOnly = true)
-    public AccountResponse findById(Long id) {
-        Account account = accountRepository.findById(id)
+    public AccountResponse findById(Long userId, Long id) {
+        Account account = accountRepository.findByIdAndUserId(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + id));
         return AccountResponse.from(account);
     }
 
-    public AccountResponse create(CreateAccountRequest request) {
+    public AccountResponse create(Long userId, CreateAccountRequest request) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
         BigDecimal initialBalance = request.initialBalance() != null
             ? request.initialBalance() : BigDecimal.ZERO;
         String currency = request.currency() != null ? request.currency() : "CNY";
         Account account = new Account(request.name(), request.accountType(), initialBalance, currency);
         account.setCurrency(currency);
+        account.setUser(user);
         Account saved = accountRepository.save(account);
         return AccountResponse.from(saved);
     }
 
-    public AccountResponse update(Long id, UpdateAccountRequest request) {
-        Account account = accountRepository.findById(id)
+    public AccountResponse update(Long userId, Long id, UpdateAccountRequest request) {
+        Account account = accountRepository.findByIdAndUserId(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + id));
         account.setName(request.name());
         account.setAccountType(request.accountType());
@@ -60,15 +66,16 @@ public class AccountService {
         return AccountResponse.from(saved);
     }
 
-    public void softDelete(Long id) {
-        Account account = accountRepository.findById(id)
+    public void softDelete(Long userId, Long id) {
+        Account account = accountRepository.findByIdAndUserId(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + id));
         account.softDelete();
         accountRepository.save(account);
     }
 
-    public AccountResponse restore(Long id) {
+    public AccountResponse restore(Long userId, Long id) {
         Account account = accountRepository.findByIdIncludingDeleted(id)
+            .filter(a -> a.getUser() != null && a.getUser().getId().equals(userId))
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + id));
         account.restore();
         Account saved = accountRepository.save(account);

@@ -28,4 +28,9 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long>,
 
     @Query("SELECT t FROM Transaction t")
     Page<Transaction> findAllIncludingDeleted(Pageable pageable);
+
+    @Query("SELECT t FROM Transaction t JOIN FETCH t.category JOIN FETCH t.account WHERE t.id = :id AND t.user.id = :userId")
+    Optional<Transaction> findByIdAndUserIdWithDetails(@Param("id") Long id, @Param("userId") Long userId);
+
+    Optional<Transaction> findByIdAndUserId(Long id, Long userId);
 }

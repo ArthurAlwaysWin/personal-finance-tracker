@@ -7,6 +7,8 @@ import com.finance.tracker.category.CategoryRepository;
 import com.finance.tracker.transaction.dto.CreateTransactionRequest;
 import com.finance.tracker.transaction.dto.TransactionResponse;
 import com.finance.tracker.transaction.dto.UpdateTransactionRequest;
+import com.finance.tracker.user.User;
+import com.finance.tracker.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,12 +29,14 @@ public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final CategoryRepository categoryRepository;
     private final AccountRepository accountRepository;
+    private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
     public Page<TransactionResponse> findTransactions(
-            LocalDate from, LocalDate to, boolean includeDeleted, Pageable pageable) {
+            Long userId, LocalDate from, LocalDate to, boolean includeDeleted, Pageable pageable) {
 
-        Specification<Transaction> spec = (root, query, cb) -> cb.conjunction();
+        Specification<Transaction> spec = (root, query, cb) ->
+                cb.equal(root.get("user").get("id"), userId);
         if (from != null) {
             spec = spec.and((root, query, cb) ->
                 cb.greaterThanOrEqualTo(root.get("date"), from));
@@ -41,27 +45,28 @@ public class TransactionService {
             spec = spec.and((root, query, cb) ->
                 cb.lessThanOrEqualTo(root.get("date"), to));
         }
-
-        Page<Transaction> page;
         if (includeDeleted) {
-            page = transactionRepository.findAllIncludingDeleted(pageable);
-        } else {
-            page = transactionRepository.findAll(spec, pageable);
+            spec = spec.and((root, query, cb) ->
+                cb.conjunction());
         }
+
+        Page<Transaction> page = transactionRepository.findAll(spec, pageable);
         return page.map(TransactionResponse::from);
     }
 
     @Transactional(readOnly = true)
-    public TransactionResponse findById(Long id) {
-        Transaction tx = transactionRepository.findByIdWithDetails(id)
+    public TransactionResponse findById(Long userId, Long id) {
+        Transaction tx = transactionRepository.findByIdAndUserIdWithDetails(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Transaction not found: " + id));
         return TransactionResponse.from(tx);
     }
 
-    public TransactionResponse create(CreateTransactionRequest request) {
+    public TransactionResponse create(Long userId, CreateTransactionRequest request) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
         Category category = categoryRepository.findById(request.categoryId())
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + request.categoryId()));
-        Account account = accountRepository.findById(request.accountId())
+        Account account = accountRepository.findByIdAndUserId(request.accountId(), userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + request.accountId()));
 
         Transaction tx = new Transaction(
@@ -72,17 +77,18 @@ public class TransactionService {
             category,
             account
         );
+        tx.setUser(user);
         Transaction saved = transactionRepository.save(tx);
         return TransactionResponse.from(saved);
     }
 
-    public TransactionResponse update(Long id, UpdateTransactionRequest request) {
-        Transaction tx = transactionRepository.findByIdWithDetails(id)
+    public TransactionResponse update(Long userId, Long id, UpdateTransactionRequest request) {
+        Transaction tx = transactionRepository.findByIdAndUserIdWithDetails(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Transaction not found: " + id));
 
         Category category = categoryRepository.findById(request.categoryId())
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + request.categoryId()));
-        Account account = accountRepository.findById(request.accountId())
+        Account account = accountRepository.findByIdAndUserId(request.accountId(), userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + request.accountId()));
 
         tx.setAmount(request.amount());
@@ -95,15 +101,16 @@ public class TransactionService {
         return TransactionResponse.from(saved);
     }
 
-    public void softDelete(Long id) {
-        Transaction tx = transactionRepository.findById(id)
+    public void softDelete(Long userId, Long id) {
+        Transaction tx = transactionRepository.findByIdAndUserId(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Transaction not found: " + id));
         tx.softDelete();
         transactionRepository.save(tx);
     }
 
-    public TransactionResponse restore(Long id) {
+    public TransactionResponse restore(Long userId, Long id) {
         Transaction tx = transactionRepository.findByIdIncludingDeleted(id)
+            .filter(t -> t.getUser() != null && t.getUser().getId().equals(userId))
             .orElseThrow(() -> new EntityNotFoundException("Transaction not found: " + id));
         tx.restore();
         Transaction saved = transactionRepository.save(tx);

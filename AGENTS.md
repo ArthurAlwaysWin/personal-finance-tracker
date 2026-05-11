@@ -14,8 +14,11 @@ GSD-managed project. See `.planning/` for full context.
 ## GSD Workflow
 
 This file enforces GSD conventions. All development goes through phases:
+
 1. `/gsd-discuss-phase [N]` — clarify approach
 2. `/gsd-plan-phase [N]` — create execution plan
 3. `/gsd-execute-phase [N]` — implement
 
-**Rule:** Never skip planning. Never modify files without a plan. Always commit atomically per plan.
+**Rule:** Never skip planning. Never modify files without a plan. Always commit atomically per plan. Always reply the user using Simplified Chinese by default.
+
+After completing each phase, a report must be written and saved in the ./docs/phase-report directory.
