@@ -71,42 +71,42 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ACCT-05 | TBD | Pending |
-| ACCT-05a | TBD | Pending |
-| ACCT-05b | TBD | Pending |
-| ACCT-05c | TBD | Pending |
-| ACCT-06 | TBD | Pending |
-| ACCT-06a | TBD | Pending |
-| ACCT-06b | TBD | Pending |
-| ACCT-06c | TBD | Pending |
-| TRAN-07 | TBD | Pending |
-| TRAN-07a | TBD | Pending |
-| TRAN-07b | TBD | Pending |
-| TRAN-07c | TBD | Pending |
-| TRAN-08 | TBD | Pending |
-| TRAN-08a | TBD | Pending |
-| TRAN-08b | TBD | Pending |
-| TRAN-08c | TBD | Pending |
-| TRAN-08d | TBD | Pending |
-| TRAN-08e | TBD | Pending |
-| DATA-01 | TBD | Pending |
-| DATA-01a | TBD | Pending |
-| DATA-01b | TBD | Pending |
-| DATA-01c | TBD | Pending |
-| DATA-01d | TBD | Pending |
-| UI-01 | TBD | Pending |
-| UI-01a | TBD | Pending |
-| UI-01b | TBD | Pending |
-| UI-01c | TBD | Pending |
-| DASH-05 | TBD | Pending |
-| DASH-05a | TBD | Pending |
-| DASH-05b | TBD | Pending |
-| DASH-05c | TBD | Pending |
+| ACCT-05 | 6. Backend Data Enhancements | Pending |
+| ACCT-05a | 6. Backend Data Enhancements | Pending |
+| ACCT-05b | 6. Backend Data Enhancements | Pending |
+| ACCT-05c | 6. Backend Data Enhancements | Pending |
+| ACCT-06 | 6. Backend Data Enhancements | Pending |
+| ACCT-06a | 6. Backend Data Enhancements | Pending |
+| ACCT-06b | 6. Backend Data Enhancements | Pending |
+| ACCT-06c | 6. Backend Data Enhancements | Pending |
+| TRAN-07 | 7. Transaction Query Enhancements | Pending |
+| TRAN-07a | 7. Transaction Query Enhancements | Pending |
+| TRAN-07b | 7. Transaction Query Enhancements | Pending |
+| TRAN-07c | 7. Transaction Query Enhancements | Pending |
+| TRAN-08 | 7. Transaction Query Enhancements | Pending |
+| TRAN-08a | 7. Transaction Query Enhancements | Pending |
+| TRAN-08b | 7. Transaction Query Enhancements | Pending |
+| TRAN-08c | 7. Transaction Query Enhancements | Pending |
+| TRAN-08d | 7. Transaction Query Enhancements | Pending |
+| TRAN-08e | 7. Transaction Query Enhancements | Pending |
+| DATA-01 | 8. Data Export | Pending |
+| DATA-01a | 8. Data Export | Pending |
+| DATA-01b | 8. Data Export | Pending |
+| DATA-01c | 8. Data Export | Pending |
+| DATA-01d | 8. Data Export | Pending |
+| UI-01 | 9. Frontend Experience Enhancements | Pending |
+| UI-01a | 9. Frontend Experience Enhancements | Pending |
+| UI-01b | 9. Frontend Experience Enhancements | Pending |
+| UI-01c | 9. Frontend Experience Enhancements | Pending |
+| DASH-05 | 9. Frontend Experience Enhancements | Pending |
+| DASH-05a | 9. Frontend Experience Enhancements | Pending |
+| DASH-05b | 9. Frontend Experience Enhancements | Pending |
+| DASH-05c | 9. Frontend Experience Enhancements | Pending |
 
 **Coverage:**
 - v1.1 requirements: 31 total
-- Mapped to phases: 0
-- Unmapped: 31 ⚠️
+- Mapped to phases: 31
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-05-12*

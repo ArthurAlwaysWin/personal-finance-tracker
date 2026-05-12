@@ -14,22 +14,24 @@
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.1 Feature Enhancements |
-| **Status** | Defining requirements |
+| **Status** | Roadmap defined, ready for phase planning |
 | **Progress** | ░░░░░░░░░░░░░░░░░░░░ 0% |
 
 ## Roadmap Progress
 
 ```
-[ ] Phase 6: TBD
-[ ] Phase 7: TBD
+[ ] Phase 6: Backend Data Enhancements (8 requirements)
+[ ] Phase 7: Transaction Query Enhancements (10 requirements)
+[ ] Phase 8: Data Export (5 requirements)
+[ ] Phase 9: Frontend Experience Enhancements (8 requirements)
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Requirements covered | 0/7 (0%) |
-| Phases defined | 0 |
+| Requirements covered | 31/31 (100%) |
+| Phases defined | 4 |
 | Phases complete | 0 |
 | Backend source files | 54 |
 | Frontend source files | 57 |
@@ -73,10 +75,10 @@
 ### Last Session
 
 - **Date:** 2026-05-12
-- **Activity:** v1.1 milestone started — defining requirements
-- **Outcome:** 7 target features identified for v1.1
+- **Activity:** v1.1 roadmap created — 4 phases defined covering 31 requirements
+- **Outcome:** Phases 6-9 mapped, requirements traceability complete
 
 ### Next Session
 
-- **Recommended action:** Define requirements for v1.1 features
-- **Status:** Gathering requirements for account transfers, multi-currency, search, filtering, export, dark mode, charts
+- **Recommended action:** Start Phase 6 planning with `/gsd-plan-phase 6`
+- **Status:** Ready for phase planning — Backend Data Enhancements (transfers + multi-currency)
