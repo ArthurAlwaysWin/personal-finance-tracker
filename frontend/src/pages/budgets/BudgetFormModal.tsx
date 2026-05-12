@@ -52,9 +52,9 @@ export function BudgetFormModal({
       });
     } else {
       reset({
-        categoryId: undefined as any,
+        categoryId: undefined as unknown as number,
         yearMonth: currentMonth,
-        amount: undefined as any,
+        amount: undefined as unknown as number,
       });
     }
   }, [budget, currentMonth, reset]);

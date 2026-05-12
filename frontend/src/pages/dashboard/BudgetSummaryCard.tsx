@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { PiggyBank, AlertTriangle } from 'lucide-react';
 import { listBudgets } from '../../api/budgets';
 import { Skeleton } from '../../components/shared/Skeleton';
+import type { BudgetResponse } from '../../types/budget';
 
 export function BudgetSummaryCard() {
   const currentMonth = (() => {
@@ -15,10 +16,10 @@ export function BudgetSummaryCard() {
     queryFn: () => listBudgets(currentMonth),
   });
 
-  const totalBudgeted = budgets?.reduce((sum, b) => sum + b.amount, 0) || 0;
-  const totalSpent = budgets?.reduce((sum, b) => sum + b.spent, 0) || 0;
+  const totalBudgeted = budgets?.reduce((sum: number, b: BudgetResponse) => sum + b.amount, 0) || 0;
+  const totalSpent = budgets?.reduce((sum: number, b: BudgetResponse) => sum + b.spent, 0) || 0;
   const overallProgress = totalBudgeted > 0 ? (totalSpent / totalBudgeted) * 100 : 0;
-  const overBudgetCount = budgets?.filter(b => b.progressPercentage >= 100).length || 0;
+  const overBudgetCount = budgets?.filter((b: BudgetResponse) => b.progressPercentage >= 100).length || 0;
 
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('zh-CN', {
