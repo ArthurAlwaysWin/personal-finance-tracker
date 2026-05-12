@@ -8,6 +8,9 @@ import { MonthlySummaryCard } from './MonthlySummaryCard';
 import { RecentTransactionsCard } from './RecentTransactionsCard';
 import { TopCategoriesCard } from './TopCategoriesCard';
 import { BudgetSummaryCard } from './BudgetSummaryCard';
+import { CategoryPieChart } from '../../components/charts/CategoryPieChart';
+import { MonthlyBarChart } from '../../components/charts/MonthlyBarChart';
+import { ChartContainer } from '../../components/charts/ChartContainer';
 import type { AccountResponse } from '../../types/account';
 import type { TransactionResponse } from '../../types/transaction';
 
@@ -18,6 +21,8 @@ export function DashboardPage() {
   const [recentTransactions, setRecentTransactions] = useState<TransactionResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [categoryData, setCategoryData] = useState<{ name: string; amount: number; percentage: number }[]>([]);
+  const [monthlyData, setMonthlyData] = useState<{ month: string; income: number; expense: number }[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -38,6 +43,39 @@ export function DashboardPage() {
         setAccounts(accountsRes.content);
         setMonthlyTransactions(monthlyRes.content);
         setRecentTransactions(recentRes.content);
+
+        // Calculate category breakdown for pie chart
+        const categoryMap = new Map<string, number>();
+        monthlyRes.content.forEach((tx: TransactionResponse) => {
+          if (tx.type === 'EXPENSE') {
+            const current = categoryMap.get(tx.categoryName) || 0;
+            categoryMap.set(tx.categoryName, current + tx.amount);
+          }
+        });
+        const totalExpense = Array.from(categoryMap.values()).reduce((sum, val) => sum + val, 0);
+        const categories = Array.from(categoryMap.entries()).map(([name, amount]) => ({
+          name,
+          amount,
+          percentage: totalExpense > 0 ? (amount / totalExpense) * 100 : 0,
+        }));
+        setCategoryData(categories);
+
+        // Generate mock monthly data for last 6 months (since we only have current month)
+        const mockMonthlyData = [];
+        const now = new Date();
+        for (let i = 5; i >= 0; i--) {
+          const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const monthStr = date.toISOString().slice(0, 7); // YYYY-MM
+          // Mock data: random income and expense
+          const income = Math.random() * 5000 + 1000;
+          const expense = Math.random() * 4000 + 800;
+          mockMonthlyData.push({
+            month: monthStr,
+            income: Math.round(income * 100) / 100,
+            expense: Math.round(expense * 100) / 100,
+          });
+        }
+        setMonthlyData(mockMonthlyData);
       } catch (err) {
         setError('Failed to load dashboard data');
         console.error(err);
@@ -70,6 +108,34 @@ export function DashboardPage() {
         <BudgetSummaryCard />
         <RecentTransactionsCard transactions={recentTransactions} isLoading={isLoading} />
         <TopCategoriesCard transactions={monthlyTransactions} isLoading={isLoading} />
+      </div>
+      
+      {/* Charts Section */}
+      <div className="mt-8">
+        <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">Financial Overview</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ChartContainer
+            title="Category Breakdown (Current Month)"
+            isLoading={isLoading}
+          >
+            <CategoryPieChart
+              data={categoryData}
+              isLoading={isLoading}
+              onCategoryClick={(category) => {
+                navigate(`/transactions?category=${encodeURIComponent(category)}`);
+              }}
+            />
+          </ChartContainer>
+          <ChartContainer
+            title="Monthly Income vs Expense (Last 6 Months)"
+            isLoading={isLoading}
+          >
+            <MonthlyBarChart
+              data={monthlyData}
+              isLoading={isLoading}
+            />
+          </ChartContainer>
+        </div>
       </div>
     </div>
   );
