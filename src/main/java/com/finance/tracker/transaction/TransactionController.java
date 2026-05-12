@@ -2,6 +2,7 @@ package com.finance.tracker.transaction;
 
 import com.finance.tracker.auth.AuthPrincipal;
 import com.finance.tracker.transaction.dto.CreateTransactionRequest;
+import com.finance.tracker.transaction.dto.TransactionExportRequest;
 import com.finance.tracker.transaction.dto.TransactionResponse;
 import com.finance.tracker.transaction.dto.TransactionSearchRequest;
 import com.finance.tracker.transaction.dto.UpdateTransactionRequest;
@@ -14,7 +15,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,6 +31,7 @@ import java.time.LocalDate;
 public class TransactionController {
 
     private final TransactionService transactionService;
+    private final TransactionExportService transactionExportService;
 
     @Operation(summary = "List all transactions", description = "Returns transactions with optional date range filter")
     @ApiResponses(value = {
@@ -104,5 +109,31 @@ public class TransactionController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal AuthPrincipal principal, @PathVariable Long id) {
         transactionService.softDelete(principal.userId(), id);
+    }
+
+    @Operation(summary = "Export transactions", description = "Export transactions to CSV or JSON format with optional filters")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Export generated successfully"),
+        @ApiResponse(responseCode = "400", description = "Invalid export parameters"),
+        @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token required")
+    })
+    @PostMapping("/export")
+    public ResponseEntity<byte[]> export(
+            @AuthenticationPrincipal AuthPrincipal principal,
+            @Valid @RequestBody TransactionExportRequest request) {
+        
+        byte[] data = transactionExportService.exportTransactions(principal.userId(), request);
+        String filename = transactionExportService.generateFilename(request.format());
+        
+        MediaType contentType = "CSV".equals(request.format()) 
+            ? MediaType.parseMediaType("text/csv; charset=UTF-8")
+            : MediaType.APPLICATION_JSON;
+        
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(contentType);
+        headers.setContentDispositionFormData("attachment", filename);
+        headers.setContentLength(data.length);
+        
+        return new ResponseEntity<>(data, headers, HttpStatus.OK);
     }
 }
