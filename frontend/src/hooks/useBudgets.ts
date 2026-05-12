@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { listBudgets, createBudget, updateBudget, deleteBudget } from '../api/budgets';
-import type { BudgetResponse, CreateBudgetRequest, UpdateBudgetRequest } from '../types/budget';
+import type { CreateBudgetRequest, UpdateBudgetRequest } from '../types/budget';
 
 export function useBudgets(yearMonth: string) {
   return useQuery({
