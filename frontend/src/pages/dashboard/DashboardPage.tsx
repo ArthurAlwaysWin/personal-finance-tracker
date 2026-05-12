@@ -7,6 +7,7 @@ import { BalanceCard } from './BalanceCard';
 import { MonthlySummaryCard } from './MonthlySummaryCard';
 import { RecentTransactionsCard } from './RecentTransactionsCard';
 import { TopCategoriesCard } from './TopCategoriesCard';
+import { BudgetSummaryCard } from './BudgetSummaryCard';
 import type { AccountResponse } from '../../types/account';
 import type { TransactionResponse } from '../../types/transaction';
 
@@ -63,9 +64,10 @@ export function DashboardPage() {
     <div>
       <h1 className="text-xl font-semibold text-gray-900 mb-6">Dashboard</h1>
       {error && <p className="text-red-600 mb-4">{error}</p>}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         <BalanceCard accounts={accounts} isLoading={isLoading} />
         <MonthlySummaryCard transactions={monthlyTransactions} isLoading={isLoading} />
+        <BudgetSummaryCard />
         <RecentTransactionsCard transactions={recentTransactions} isLoading={isLoading} />
         <TopCategoriesCard transactions={monthlyTransactions} isLoading={isLoading} />
       </div>
