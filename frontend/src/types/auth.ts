@@ -25,3 +25,16 @@ export interface UserResponse {
   email: string;
   createdAt: string;
 }
+
+export interface AuthState {
+  user: UserResponse | null;
+  accessToken: string | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+}
+
+export type AuthAction =
+  | { type: 'LOGIN_SUCCESS'; payload: { user: UserResponse; accessToken: string; refreshToken: string } }
+  | { type: 'LOGOUT' }
+  | { type: 'SET_LOADING'; payload: boolean }
+  | { type: 'RESTORE_SESSION'; payload: { user: UserResponse; accessToken: string } };
