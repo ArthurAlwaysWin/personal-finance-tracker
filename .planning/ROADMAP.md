@@ -8,7 +8,7 @@
 
 - [ ] **Phase 1: Backend Foundation & Data Model** — PostgreSQL schema, JPA entities, REST API for categories, accounts, and transactions with correct monetary precision
 - [ ] **Phase 2: Authentication & Authorization** — JWT-based auth with registration, login, refresh token rotation, and endpoint protection
-- [ ] **Phase 3: React Frontend Core** — Responsive SPA with dashboard, transaction management, and account/category CRUD UIs
+- [✓] **Phase 3: React Frontend Core** — Responsive SPA with dashboard, transaction management, and account/category CRUD UIs
 - [ ] **Phase 4: Budgets** — Monthly budget limits per category with overspend detection and visual alerts
 - [ ] **Phase 5: Production Hardening** — Docker containerization, CI/CD pipeline, Swagger API docs, and comprehensive test coverage
 
@@ -60,20 +60,20 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01-PLAN.md — Project scaffold, Vite config, Tailwind v4, Vitest setup
-- [ ] 03-02-PLAN.md — TypeScript types, API client with JWT interceptor, AuthContext + useAuth
-- [ ] 03-03-PLAN.md — Shared UI components (Button, Input, Modal, Toast, PrivateRoute, etc.)
-- [ ] 03-04-PLAN.md — AppLayout (sidebar/bottom tab), App.tsx routing, Login/Register pages
-- [ ] 03-05-PLAN.md — Dashboard page (balance, monthly summary, recent transactions, top categories) + tests
-- [ ] 03-06-PLAN.md — Transaction management (date-grouped list, infinite scroll, add/edit/delete)
-- [ ] 03-07-PLAN.md — Account & Category CRUD pages (list, add/edit/delete)
+- [✓] 03-01-PLAN.md — Project scaffold, Vite config, Tailwind v4, Vitest setup
+- [✓] 03-02-PLAN.md — TypeScript types, API client with JWT interceptor, AuthContext + useAuth
+- [✓] 03-03-PLAN.md — Shared UI components (Button, Input, Modal, Toast, PrivateRoute, etc.)
+- [✓] 03-04-PLAN.md — AppLayout (sidebar/bottom tab), App.tsx routing, Login/Register pages
+- [✓] 03-05-PLAN.md — Dashboard page (balance, monthly summary, recent transactions, top categories) + tests
+- [✓] 03-06-PLAN.md — Transaction management (date-grouped list, infinite scroll, add/edit/delete)
+- [✓] 03-07-PLAN.md — Account & Category CRUD pages (list, add/edit/delete)
 
 ### Phase 4: Budgets
 **Goal**: Users can set monthly budget limits for categories and receive visual alerts when spending approaches or exceeds targets.
 **Depends on**: Phase 1, Phase 3
 **Requirements**: BUDG-01, BUDG-02, BUDG-03
 **Success Criteria** (what must be TRUE):
-  1. User can set a monthly budget limit for any category (income or expense)
+  1. User can set a monthly budget limit for expense categories only
   2. User sees spent-vs-remaining indicators for each budgeted category
   3. User receives a visual warning when category spending reaches 80% of the budget limit
   4. User receives a visual alert when category spending exceeds 100% of the budget limit
@@ -99,6 +99,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Backend Foundation & Data Model | 6 | Not started | - |
 | 2. Authentication & Authorization | 0 | Not started | - |
-| 3. React Frontend Core | 0 | Not started | - |
+| 3. React Frontend Core | 7 | Complete | 2026-05-12 |
 | 4. Budgets | 0 | Not started | - |
 | 5. Production Hardening | 0 | Not started | - |
