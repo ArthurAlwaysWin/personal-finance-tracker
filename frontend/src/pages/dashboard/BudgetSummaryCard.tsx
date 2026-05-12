@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
 import { PiggyBank, AlertTriangle } from 'lucide-react';
-import { listBudgets } from '../../api/budgets';
+import { useBudgets } from '../../hooks/useBudgets';
 import { Skeleton } from '../../components/shared/Skeleton';
 import type { BudgetResponse } from '../../types/budget';
 
@@ -11,10 +10,7 @@ export function BudgetSummaryCard() {
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   })();
 
-  const { data: budgets, isLoading } = useQuery({
-    queryKey: ['budgets', currentMonth],
-    queryFn: () => listBudgets(currentMonth),
-  });
+  const { data: budgets, isLoading } = useBudgets(currentMonth);
 
   const totalBudgeted = budgets?.reduce((sum: number, b: BudgetResponse) => sum + b.amount, 0) || 0;
   const totalSpent = budgets?.reduce((sum: number, b: BudgetResponse) => sum + b.spent, 0) || 0;

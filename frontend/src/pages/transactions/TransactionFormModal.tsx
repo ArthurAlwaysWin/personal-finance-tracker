@@ -6,9 +6,10 @@ import { Input } from '../../components/shared/Input';
 import { Select } from '../../components/shared/Select';
 import { Button } from '../../components/shared/Button';
 import { useToast } from '../../components/shared/ToastContainer';
-import { createTransaction, updateTransaction } from '../../api/transactions';
+import { updateTransaction } from '../../api/transactions';
 import { listAccounts } from '../../api/accounts';
 import { listCategories } from '../../api/categories';
+import { useCreateTransaction } from '../../hooks/useTransactions';
 import type { TransactionResponse, CreateTransactionRequest } from '../../types/transaction';
 import type { AccountResponse } from '../../types/account';
 import type { CategoryResponse } from '../../types/category';
@@ -29,6 +30,7 @@ export function TransactionFormModal({
   const [accounts, setAccounts] = useState<AccountResponse[]>([]);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const { addToast } = useToast();
+  const { mutateAsync: createTransaction } = useCreateTransaction();
 
   const {
     register,

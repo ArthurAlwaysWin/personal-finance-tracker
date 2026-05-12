@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { Plus, ChevronLeft, ChevronRight, PiggyBank } from 'lucide-react';
-import { listBudgets, deleteBudget } from '../../api/budgets';
+import { deleteBudget } from '../../api/budgets';
+import { useBudgets } from '../../hooks/useBudgets';
 import { Button } from '../../components/shared/Button';
 import { EmptyState } from '../../components/shared/EmptyState';
 import { Skeleton } from '../../components/shared/Skeleton';
@@ -24,10 +25,7 @@ export function BudgetListPage() {
   const [editingBudget, setEditingBudget] = useState<BudgetResponse | null>(null);
   const [deletingBudget, setDeletingBudget] = useState<BudgetResponse | null>(null);
 
-  const { data: budgets, isLoading } = useQuery({
-    queryKey: ['budgets', currentMonth],
-    queryFn: () => listBudgets(currentMonth),
-  });
+  const { data: budgets, isLoading } = useBudgets(currentMonth);
 
   const navigateMonth = (direction: 'prev' | 'next') => {
     const [year, month] = currentMonth.split('-').map(Number);
