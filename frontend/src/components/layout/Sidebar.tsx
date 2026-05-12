@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, Wallet, Tag, LogOut } from 'lucide-react';
+import { LayoutDashboard, ArrowLeftRight, Wallet, Tag, PiggyBank, LogOut } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 
 const navItems = [
@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Transactions', path: '/transactions', icon: ArrowLeftRight },
   { label: 'Accounts', path: '/accounts', icon: Wallet },
   { label: 'Categories', path: '/categories', icon: Tag },
+  { label: 'Budgets', path: '/budgets', icon: PiggyBank },
 ];
 
 export function Sidebar() {
