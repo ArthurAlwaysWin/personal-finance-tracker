@@ -6,6 +6,8 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
 import { TransactionListPage } from './pages/transactions/TransactionListPage';
+import { AccountListPage } from './pages/accounts/AccountListPage';
+import { CategoryListPage } from './pages/categories/CategoryListPage';
 
 export default function App() {
   return (
@@ -39,7 +41,7 @@ export default function App() {
             element={
               <PrivateRoute>
                 <AppLayout>
-                  <div>Accounts</div>
+                  <AccountListPage />
                 </AppLayout>
               </PrivateRoute>
             }
@@ -49,7 +51,7 @@ export default function App() {
             element={
               <PrivateRoute>
                 <AppLayout>
-                  <div>Categories</div>
+                  <CategoryListPage />
                 </AppLayout>
               </PrivateRoute>
             }
