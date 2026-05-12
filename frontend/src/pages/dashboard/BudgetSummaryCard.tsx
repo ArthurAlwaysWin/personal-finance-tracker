@@ -56,7 +56,7 @@ export function BudgetSummaryCard() {
 
           <div className="h-2 bg-gray-200 rounded-full overflow-hidden mb-3">
             <div
-              className={`h-full transition-all duration-300 ${getProgressColor()}`}
+              className={`h-full transition-all duration-500 ease-out ${getProgressColor()}`}
               style={{ width: `${Math.min(overallProgress, 100)}%` }}
             />
           </div>
@@ -68,7 +68,7 @@ export function BudgetSummaryCard() {
 
           {overBudgetCount > 0 && (
             <div className="flex items-center gap-2 p-2 bg-red-50 rounded-md mb-4">
-              <AlertTriangle className="h-4 w-4 text-red-600" />
+              <AlertTriangle className="h-4 w-4 text-red-600 animate-pulse" />
               <span className="text-sm text-red-600">
                 {overBudgetCount} {overBudgetCount === 1 ? 'category' : 'categories'} over budget
               </span>

@@ -18,10 +18,10 @@ export function BudgetCard({ budget, onEdit, onDelete }: BudgetCardProps) {
 
   const getWarningIcon = () => {
     if (progressPercentage >= 100) {
-      return <AlertTriangle className="h-4 w-4 text-red-600" />;
+      return <AlertTriangle className="h-4 w-4 text-red-600 animate-pulse" aria-label="Over budget" />;
     }
     if (progressPercentage >= 80) {
-      return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
+      return <AlertTriangle className="h-4 w-4 text-yellow-500 animate-pulse" aria-label="Approaching budget limit" />;
     }
     return null;
   };
@@ -51,7 +51,7 @@ export function BudgetCard({ budget, onEdit, onDelete }: BudgetCardProps) {
 
       <div className="h-2 bg-gray-200 rounded-full overflow-hidden mb-2">
         <div
-          className={`h-full transition-all duration-300 ${getProgressColor()}`}
+          className={`h-full transition-all duration-500 ease-out ${getProgressColor()}`}
           style={{ width: `${Math.min(progressPercentage, 100)}%` }}
         />
       </div>
