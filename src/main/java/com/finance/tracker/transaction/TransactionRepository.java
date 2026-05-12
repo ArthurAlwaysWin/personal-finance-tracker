@@ -44,4 +44,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long>,
             @Param("type") TransactionType type,
             @Param("from") LocalDate from,
             @Param("to") LocalDate to);
+
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.account.id = :accountId AND t.type = :type AND t.deletedAt IS NULL")
+    BigDecimal sumAmountByAccountIdAndType(@Param("accountId") Long accountId, @Param("type") TransactionType type);
 }

@@ -3,6 +3,8 @@ package com.finance.tracker.account;
 import com.finance.tracker.account.dto.AccountResponse;
 import com.finance.tracker.account.dto.CreateAccountRequest;
 import com.finance.tracker.account.dto.UpdateAccountRequest;
+import com.finance.tracker.transaction.TransactionRepository;
+import com.finance.tracker.transaction.TransactionType;
 import com.finance.tracker.user.User;
 import com.finance.tracker.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -23,6 +25,7 @@ public class AccountService {
 
     private final AccountRepository accountRepository;
     private final UserRepository userRepository;
+    private final TransactionRepository transactionRepository;
 
     @Transactional(readOnly = true)
     public Page<AccountResponse> findAll(Long userId, boolean includeDeleted, Pageable pageable) {
@@ -80,5 +83,18 @@ public class AccountService {
         account.restore();
         Account saved = accountRepository.save(account);
         return AccountResponse.from(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public BigDecimal computeBalance(Long userId, Long accountId) {
+        Account account = accountRepository.findByIdAndUserId(accountId, userId)
+            .orElseThrow(() -> new EntityNotFoundException("Account not found: " + accountId));
+
+        BigDecimal income = transactionRepository.sumAmountByAccountIdAndType(accountId, TransactionType.INCOME);
+        BigDecimal expense = transactionRepository.sumAmountByAccountIdAndType(accountId, TransactionType.EXPENSE);
+
+        return account.getInitialBalance()
+            .add(income != null ? income : BigDecimal.ZERO)
+            .subtract(expense != null ? expense : BigDecimal.ZERO);
     }
 }
