@@ -1,6 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createTransaction } from '../api/transactions';
-import type { CreateTransactionRequest, TransactionResponse } from '../types/transaction';
+import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
+import { useState, useEffect } from 'react';
+import { createTransaction, searchTransactions } from '../api/transactions';
+import type { CreateTransactionRequest, TransactionResponse, TransactionSearchRequest, ActiveFilter } from '../types/transaction';
 import type { BudgetResponse } from '../types/budget';
 
 export function useCreateTransaction() {
@@ -57,4 +58,94 @@ export function useCreateTransaction() {
       }
     },
   });
+}
+
+export function useTransactionSearch() {
+  const [searchParams, setSearchParams] = useState<TransactionSearchRequest>({
+    page: 0,
+    size: 20,
+    sortBy: 'date',
+    sortDirection: 'DESC'
+  });
+  const [debouncedQuery, setDebouncedQuery] = useState(searchParams.query);
+
+  // Debounce search query by 300ms
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchParams.query);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchParams.query]);
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['transactions', 'search', { ...searchParams, query: debouncedQuery }],
+    queryFn: () => searchTransactions({ ...searchParams, query: debouncedQuery }),
+    enabled: true
+  });
+
+  const updateSearch = (query: string) => {
+    setSearchParams(prev => ({ ...prev, query, page: 0 }));
+  };
+
+  const updateFilter = (key: keyof TransactionSearchRequest, value: any) => {
+    setSearchParams(prev => ({ ...prev, [key]: value, page: 0 }));
+  };
+
+  const clearFilter = (key: keyof TransactionSearchRequest) => {
+    setSearchParams(prev => {
+      const next = { ...prev };
+      delete next[key];
+      return { ...next, page: 0 };
+    });
+  };
+
+  const clearAllFilters = () => {
+    setSearchParams({
+      page: 0,
+      size: 20,
+      sortBy: 'date',
+      sortDirection: 'DESC'
+    });
+  };
+
+  const getActiveFilters = (): ActiveFilter[] => {
+    const filters: ActiveFilter[] = [];
+    if (searchParams.query) {
+      filters.push({ key: 'query', label: 'Search', value: searchParams.query, type: 'search' });
+    }
+    if (searchParams.categoryId) {
+      filters.push({ key: 'categoryId', label: 'Category', value: searchParams.categoryId, type: 'category' });
+    }
+    if (searchParams.accountId) {
+      filters.push({ key: 'accountId', label: 'Account', value: searchParams.accountId, type: 'account' });
+    }
+    if (searchParams.minAmount || searchParams.maxAmount) {
+      const label = searchParams.minAmount && searchParams.maxAmount
+        ? `$${searchParams.minAmount} - $${searchParams.maxAmount}`
+        : searchParams.minAmount ? `Min $${searchParams.minAmount}` : `Max $${searchParams.maxAmount}`;
+      filters.push({ key: 'amount', label: 'Amount', value: label, type: 'amount' });
+    }
+    if (searchParams.startDate || searchParams.endDate) {
+      const label = searchParams.startDate && searchParams.endDate
+        ? `${searchParams.startDate} to ${searchParams.endDate}`
+        : searchParams.startDate ? `From ${searchParams.startDate}` : `Until ${searchParams.endDate}`;
+      filters.push({ key: 'date', label: 'Date', value: label, type: 'date' });
+    }
+    return filters;
+  };
+
+  return {
+    transactions: data?.content ?? [],
+    totalElements: data?.totalElements ?? 0,
+    totalPages: data?.totalPages ?? 0,
+    isLoading,
+    error,
+    searchParams,
+    updateSearch,
+    updateFilter,
+    clearFilter,
+    clearAllFilters,
+    getActiveFilters,
+    setPage: (page: number) => setSearchParams(prev => ({ ...prev, page }))
+  };
 }
