@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Plus } from 'lucide-react';
-import { listTransactions, deleteTransaction } from '../../api/transactions';
+import { Plus, Download } from 'lucide-react';
+import { deleteTransaction } from '../../api/transactions';
 import { listCategories } from '../../api/categories';
 import { listAccounts } from '../../api/accounts';
 import { useToast } from '../../components/shared/ToastContainer';
@@ -14,19 +14,24 @@ import { TransactionFormModal } from './TransactionFormModal';
 import { TransactionSearchBar } from './TransactionSearchBar';
 import { TransactionFilterPanel } from './TransactionFilterPanel';
 import { ActiveFilterChips } from './ActiveFilterChips';
+import { ExportDialog } from '../../components/export/ExportDialog';
 import { useTransactionSearch } from '../../hooks/useTransactions';
+import { useExport } from '../../hooks/useExport';
 import type { TransactionResponse } from '../../types/transaction';
 import type { CategoryResponse } from '../../types/category';
 import type { AccountResponse } from '../../types/account';
+import type { ExportRequest } from '../../types/export';
 
 export function TransactionListPage() {
   const [showForm, setShowForm] = useState(false);
+  const [showExport, setShowExport] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<TransactionResponse | null>(null);
   const [deletingTransaction, setDeletingTransaction] = useState<TransactionResponse | null>(null);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [accounts, setAccounts] = useState<AccountResponse[]>([]);
 
   const { addToast } = useToast();
+  const { isExporting, exportData } = useExport();
 
   const {
     transactions,
@@ -51,7 +56,7 @@ export function TransactionListPage() {
         ]);
         setCategories(categoriesData.content);
         setAccounts(accountsData.content);
-      } catch (error) {
+      } catch {
         addToast('Failed to load categories or accounts', 'error');
       }
     };
@@ -66,13 +71,22 @@ export function TransactionListPage() {
       setDeletingTransaction(null);
       // Refresh the search results
       setPage(0);
-    } catch (error) {
+    } catch {
       addToast('Failed to delete transaction. Please try again.', 'error');
     }
   };
 
   const handleSaved = () => {
     setPage(0);
+  };
+
+  const handleExport = async (request: ExportRequest) => {
+    try {
+      await exportData(request);
+      addToast('Export completed successfully', 'success');
+    } catch {
+      addToast('Export failed. Please try again.', 'error');
+    }
   };
 
   const grouped = transactions.reduce<Record<string, TransactionResponse[]>>((acc, t) => {
@@ -109,10 +123,16 @@ export function TransactionListPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-xl font-semibold text-gray-900">Transactions</h1>
-        <Button variant="primary" onClick={() => setShowForm(true)}>
-          <Plus className="h-4 w-4" />
-          Add Transaction
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button variant="secondary" onClick={() => setShowExport(true)}>
+            <Download className="h-4 w-4" />
+            Export
+          </Button>
+          <Button variant="primary" onClick={() => setShowForm(true)}>
+            <Plus className="h-4 w-4" />
+            Add Transaction
+          </Button>
+        </div>
       </div>
 
       <div className="flex items-center gap-4">
@@ -210,6 +230,14 @@ export function TransactionListPage() {
         title="Delete transaction"
         message="This will remove the transaction from your records. This action cannot be undone."
         confirmLabel="Delete"
+      />
+
+      <ExportDialog
+        isOpen={showExport}
+        onClose={() => setShowExport(false)}
+        currentFilters={searchParams}
+        onExport={handleExport}
+        isExporting={isExporting}
       />
     </div>
   );
