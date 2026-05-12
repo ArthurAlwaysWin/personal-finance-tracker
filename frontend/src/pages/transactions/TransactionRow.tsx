@@ -6,9 +6,32 @@ interface TransactionRowProps {
   transaction: TransactionResponse;
   onEdit: (t: TransactionResponse) => void;
   onDelete: (t: TransactionResponse) => void;
+  searchQuery?: string;
 }
 
-export function TransactionRow({ transaction, onEdit, onDelete }: TransactionRowProps) {
+export function TransactionRow({ transaction, onEdit, onDelete, searchQuery }: TransactionRowProps) {
+  const renderHighlightedText = (text: string, highlighted?: string) => {
+    if (highlighted) {
+      return <span dangerouslySetInnerHTML={{ __html: highlighted }} />;
+    }
+    if (searchQuery) {
+      const regex = new RegExp(`(${searchQuery})`, 'gi');
+      const parts = text.split(regex);
+      return (
+        <span>
+          {parts.map((part, i) =>
+            regex.test(part) ? (
+              <mark key={i} className="bg-yellow-200">{part}</mark>
+            ) : (
+              part
+            )
+          )}
+        </span>
+      );
+    }
+    return <span>{text}</span>;
+  };
+
   return (
     <div
       className="flex items-center py-3 px-1 hover:bg-gray-50 rounded-md cursor-pointer"
@@ -21,7 +44,7 @@ export function TransactionRow({ transaction, onEdit, onDelete }: TransactionRow
       </div>
       <div className="flex-1 ml-3 min-w-0">
         <p className="text-sm text-gray-900 truncate">
-          {transaction.notes || transaction.categoryName}
+          {renderHighlightedText(transaction.notes || transaction.categoryName, transaction.highlightedNotes)}
         </p>
         <p className="text-xs text-gray-500">
           {transaction.categoryName} &middot; {transaction.accountName}
