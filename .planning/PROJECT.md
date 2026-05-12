@@ -8,6 +8,19 @@ A personal finance tracking web application for managing daily income/expenses, 
 
 A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices — serving as compelling evidence of capability for Australian employers.
 
+## Current Milestone: v1.1 Feature Enhancements
+
+**Goal:** Add advanced features to improve user experience and data management capabilities
+
+**Target features:**
+- Account transfers with linked tracking (ACCT-05)
+- Multi-currency support with AUD/CNY conversion (ACCT-06)
+- Full-text search across transaction descriptions (TRAN-07)
+- Advanced filtering by category, account, amount range (TRAN-08)
+- Data export to CSV and JSON (DATA-01)
+- Dark mode toggle (UI-01)
+- Basic charts (pie/bar) for category breakdown (DASH-05)
+
 ## Current State
 
 **Shipped:** v1.0 MVP (2026-05-12)

@@ -7,37 +7,33 @@
 - **What:** A personal finance tracking web application for managing daily income/expenses, multiple accounts, and budgets
 - **Core value:** A polished, production-grade full-stack portfolio application demonstrating Java backend depth, React frontend competence, and professional engineering practices for Australian employers
 - **Stack:** Spring Boot + PostgreSQL + React + Docker
-- **Current focus:** v1.0 MVP shipped — planning next milestone
+- **Current focus:** v1.1 Feature Enhancements — defining requirements
 
 ## Current Position
 
 | Field | Value |
 |-------|-------|
-| **Milestone** | v1.0 MVP — SHIPPED |
-| **Status** | Complete |
-| **Progress** | ████████████████████ 5/5 phases built |
+| **Milestone** | v1.1 Feature Enhancements |
+| **Status** | Defining requirements |
+| **Progress** | ░░░░░░░░░░░░░░░░░░░░ 0% |
 
 ## Roadmap Progress
 
 ```
-[✓] Phase 1: Backend Foundation & Data Model       (6/6 plans, complete)
-[✓] Phase 2: Authentication & Authorization         (complete — single commit)
-[✓] Phase 3: React Frontend Core                    (7/7 plans, complete)
-[✓] Phase 4: Budgets                                (3/3 plans, complete)
-[✓] Phase 5: Production Hardening                   (4/4 plans, complete)
+[ ] Phase 6: TBD
+[ ] Phase 7: TBD
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Requirements covered | 32/32 (100%) |
-| Phases defined | 5 |
-| Phases complete | 5 |
+| Requirements covered | 0/7 (0%) |
+| Phases defined | 0 |
+| Phases complete | 0 |
 | Backend source files | 54 |
 | Frontend source files | 57 |
 | Test files | 10 |
-| Timeline | 7 days (2026-05-05 → 2026-05-12) |
 
 ## Accumulated Context
 
@@ -66,7 +62,7 @@
 
 ### Todos
 
-- (none — v1.0 complete)
+- (none)
 
 ### Blockers
 
@@ -77,15 +73,10 @@
 ### Last Session
 
 - **Date:** 2026-05-12
-- **Activity:** v1.0 milestone completed and archived
-- **Outcome:** All 5 phases shipped, 32/32 requirements complete
-- **Artifacts created:**
-  - .planning/milestones/v1.0-ROADMAP.md
-  - .planning/milestones/v1.0-REQUIREMENTS.md
-  - Git tag: v1.0
+- **Activity:** v1.1 milestone started — defining requirements
+- **Outcome:** 7 target features identified for v1.1
 
 ### Next Session
 
-- **Recommended action:** `/gsd-new-milestone` — start v2.0 planning
-- **Alternative:** Address technical debt (missing summaries, verification files)
-- **Status:** v1.0 MVP shipped, ready for next milestone cycle
+- **Recommended action:** Define requirements for v1.1 features
+- **Status:** Gathering requirements for account transfers, multi-currency, search, filtering, export, dark mode, charts
