@@ -6,19 +6,25 @@ import com.finance.tracker.category.Category;
 import com.finance.tracker.category.CategoryRepository;
 import com.finance.tracker.transaction.dto.CreateTransactionRequest;
 import com.finance.tracker.transaction.dto.TransactionResponse;
+import com.finance.tracker.transaction.dto.TransactionSearchRequest;
 import com.finance.tracker.transaction.dto.UpdateTransactionRequest;
 import com.finance.tracker.user.User;
 import com.finance.tracker.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Transactional
@@ -115,5 +121,54 @@ public class TransactionService {
         tx.restore();
         Transaction saved = transactionRepository.save(tx);
         return TransactionResponse.from(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<TransactionResponse> searchTransactions(Long userId, TransactionSearchRequest request) {
+        Specification<Transaction> spec = buildSpecification(userId, request);
+        Sort sort = Sort.by(Sort.Direction.fromString(request.sortDirection()), request.sortBy());
+        Pageable pageable = PageRequest.of(request.page(), request.size(), sort);
+
+        Page<Transaction> transactions = transactionRepository.findAll(spec, pageable);
+        return transactions.map(TransactionResponse::from);
+    }
+
+    private Specification<Transaction> buildSpecification(Long userId, TransactionSearchRequest request) {
+        return (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("user").get("id"), userId));
+
+            if (request.query() != null && !request.query().isBlank()) {
+                String pattern = "%" + request.query().toLowerCase() + "%";
+                Predicate notesMatch = cb.like(cb.lower(root.get("notes")), pattern);
+                predicates.add(notesMatch);
+            }
+
+            if (request.categoryId() != null) {
+                predicates.add(cb.equal(root.get("category").get("id"), request.categoryId()));
+            }
+
+            if (request.accountId() != null) {
+                predicates.add(cb.equal(root.get("account").get("id"), request.accountId()));
+            }
+
+            if (request.minAmount() != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("amount"), request.minAmount()));
+            }
+
+            if (request.maxAmount() != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("amount"), request.maxAmount()));
+            }
+
+            if (request.startDate() != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("date"), request.startDate()));
+            }
+
+            if (request.endDate() != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("date"), request.endDate()));
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
     }
 }

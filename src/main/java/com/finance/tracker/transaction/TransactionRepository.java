@@ -47,4 +47,24 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long>,
 
     @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.account.id = :accountId AND t.type = :type AND t.deletedAt IS NULL")
     BigDecimal sumAmountByAccountIdAndType(@Param("accountId") Long accountId, @Param("type") TransactionType type);
+
+    @Query("SELECT t FROM Transaction t WHERE t.user.id = :userId AND " +
+           "LOWER(t.notes) LIKE LOWER(CONCAT('%', :query, '%'))")
+    Page<Transaction> searchByNotes(@Param("userId") Long userId, @Param("query") String query, Pageable pageable);
+
+    @Query("SELECT t FROM Transaction t WHERE t.user.id = :userId AND " +
+           "t.category.id = :categoryId")
+    Page<Transaction> filterByCategory(@Param("userId") Long userId, @Param("categoryId") Long categoryId, Pageable pageable);
+
+    @Query("SELECT t FROM Transaction t WHERE t.user.id = :userId AND " +
+           "t.account.id = :accountId")
+    Page<Transaction> filterByAccount(@Param("userId") Long userId, @Param("accountId") Long accountId, Pageable pageable);
+
+    @Query("SELECT t FROM Transaction t WHERE t.user.id = :userId AND " +
+           "t.amount BETWEEN :minAmount AND :maxAmount")
+    Page<Transaction> filterByAmountRange(@Param("userId") Long userId, @Param("minAmount") BigDecimal minAmount, @Param("maxAmount") BigDecimal maxAmount, Pageable pageable);
+
+    @Query("SELECT t FROM Transaction t WHERE t.user.id = :userId AND " +
+           "t.date BETWEEN :startDate AND :endDate")
+    Page<Transaction> filterByDateRange(@Param("userId") Long userId, @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate, Pageable pageable);
 }

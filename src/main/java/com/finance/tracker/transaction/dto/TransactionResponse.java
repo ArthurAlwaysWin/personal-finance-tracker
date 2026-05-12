@@ -36,6 +36,9 @@ public record TransactionResponse(
     @Schema(description = "Optional notes", example = "Grocery shopping")
     String notes,
 
+    @Schema(description = "Highlighted notes with search matches", example = "Coffee at <mark>Starbucks</mark>")
+    String highlightedNotes,
+
     @Schema(description = "Creation timestamp")
     LocalDateTime createdAt,
 
@@ -53,6 +56,24 @@ public record TransactionResponse(
             tx.getAccount().getName(),
             tx.getDate(),
             tx.getNotes(),
+            null,
+            tx.getCreatedAt(),
+            tx.getUpdatedAt()
+        );
+    }
+
+    public static TransactionResponse fromWithHighlight(Transaction tx, String highlightedNotes) {
+        return new TransactionResponse(
+            tx.getId(),
+            tx.getType().name(),
+            tx.getAmount(),
+            tx.getCategory().getId(),
+            tx.getCategory().getName(),
+            tx.getAccount().getId(),
+            tx.getAccount().getName(),
+            tx.getDate(),
+            tx.getNotes(),
+            highlightedNotes,
             tx.getCreatedAt(),
             tx.getUpdatedAt()
         );

@@ -55,7 +55,7 @@
 | 3. React Frontend Core | v1.0 | 7/7 | Complete | 2026-05-12 |
 | 4. Budgets | v1.0 | 3/3 | Complete | 2026-05-12 |
 | 5. Production Hardening | v1.0 | 4/4 | Complete | 2026-05-12 |
-| 6. Backend Data Enhancements | v1.1 | 0/8 | Pending | — |
+| 6. Backend Data Enhancements | v1.1 | 8/8 | Complete | 2026-05-13 |
 | 7. Transaction Query Enhancements | v1.1 | 0/10 | Pending | — |
 | 8. Data Export | v1.1 | 0/5 | Pending | — |
 | 9. Frontend Experience Enhancements | v1.1 | 0/8 | Pending | — |

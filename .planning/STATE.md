@@ -14,8 +14,8 @@
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.1 Feature Enhancements |
-| **Status** | Roadmap defined, ready for phase planning |
-| **Progress** | ░░░░░░░░░░░░░░░░░░░░ 0% |
+| **Status** | In progress |
+| **Progress** | ████████░░░░░░░░░░░░ 25% |
 
 ## Roadmap Progress
 

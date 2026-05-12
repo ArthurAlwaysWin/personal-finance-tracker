@@ -3,6 +3,7 @@ package com.finance.tracker.transaction;
 import com.finance.tracker.auth.AuthPrincipal;
 import com.finance.tracker.transaction.dto.CreateTransactionRequest;
 import com.finance.tracker.transaction.dto.TransactionResponse;
+import com.finance.tracker.transaction.dto.TransactionSearchRequest;
 import com.finance.tracker.transaction.dto.UpdateTransactionRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -40,6 +41,19 @@ public class TransactionController {
             @RequestParam(defaultValue = "false") boolean includeDeleted,
             Pageable pageable) {
         return transactionService.findTransactions(principal.userId(), from, to, includeDeleted, pageable);
+    }
+
+    @Operation(summary = "Search and filter transactions", description = "Search transactions by text and filter by category, account, amount range, and date range")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Search results returned successfully"),
+        @ApiResponse(responseCode = "400", description = "Invalid search parameters"),
+        @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token required")
+    })
+    @GetMapping("/search")
+    public Page<TransactionResponse> search(
+            @AuthenticationPrincipal AuthPrincipal principal,
+            @Valid TransactionSearchRequest request) {
+        return transactionService.searchTransactions(principal.userId(), request);
     }
 
     @Operation(summary = "Get transaction by ID", description = "Returns a single transaction by its ID")
