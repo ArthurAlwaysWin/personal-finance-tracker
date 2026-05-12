@@ -44,7 +44,7 @@ export function Modal({
       <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4">
         <div
           className={[
-            'bg-white shadow-xl relative w-full',
+            'bg-white dark:bg-gray-800 shadow-xl relative w-full',
             'rounded-t-xl rounded-b-none md:rounded-xl',
             maxWidth,
           ].join(' ')}
@@ -53,14 +53,14 @@ export function Modal({
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
               {title && (
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
                   {title}
                 </h2>
               )}
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                className="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -61,7 +61,7 @@ export function ExportDialog({
     <Modal isOpen={isOpen} onClose={onClose} title="Export Transactions" maxWidth="max-w-lg">
       <div className="space-y-6">
         <div className="space-y-3">
-          <label className="text-sm font-medium text-gray-700">Format</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Format</label>
           <div className="flex gap-4">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
@@ -70,9 +70,9 @@ export function ExportDialog({
                 value="CSV"
                 checked={format === 'CSV'}
                 onChange={() => setFormat('CSV')}
-                className="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="h-4 w-4 border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
               />
-              <span className="text-sm text-gray-700">CSV</span>
+              <span className="text-sm text-gray-700 dark:text-gray-300">CSV</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
               <input
@@ -81,32 +81,32 @@ export function ExportDialog({
                 value="JSON"
                 checked={format === 'JSON'}
                 onChange={() => setFormat('JSON')}
-                className="h-4 w-4 border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="h-4 w-4 border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
               />
-              <span className="text-sm text-gray-700">JSON</span>
+              <span className="text-sm text-gray-700 dark:text-gray-300">JSON</span>
             </label>
           </div>
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-medium text-gray-700">Date Range (optional)</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Date Range (optional)</label>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs text-gray-500 mb-1">From</label>
+              <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">From</label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
               />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">To</label>
+              <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">To</label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                className="w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export function ExportDialog({
         />
 
         {error && (
-          <p className="text-sm text-red-600">{error}</p>
+          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
         )}
 
         <div className="flex justify-end gap-3 pt-2">

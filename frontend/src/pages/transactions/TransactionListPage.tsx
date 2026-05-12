@@ -99,7 +99,7 @@ export function TransactionListPage() {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold text-gray-900">Transactions</h1>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Transactions</h1>
           <Button variant="primary" disabled>
             <Plus className="h-4 w-4" />
             Add Transaction
@@ -122,7 +122,7 @@ export function TransactionListPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-semibold text-gray-900">Transactions</h1>
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Transactions</h1>
         <div className="flex items-center gap-3">
           <Button variant="secondary" onClick={() => setShowExport(true)}>
             <Download className="h-4 w-4" />
@@ -185,7 +185,7 @@ export function TransactionListPage() {
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-6">
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-gray-500 dark:text-gray-400">
               Showing {transactions.length} of {totalElements} transactions
             </div>
             <div className="flex items-center gap-2">
@@ -197,7 +197,7 @@ export function TransactionListPage() {
               >
                 Previous
               </Button>
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-gray-600 dark:text-gray-300">
                 Page {(searchParams.page ?? 0) + 1} of {totalPages}
               </span>
               <Button

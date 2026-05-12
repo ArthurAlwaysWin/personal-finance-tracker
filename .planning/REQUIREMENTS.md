@@ -89,19 +89,19 @@
 | TRAN-08c | 7. Transaction Query Enhancements | Pending |
 | TRAN-08d | 7. Transaction Query Enhancements | Pending |
 | TRAN-08e | 7. Transaction Query Enhancements | Pending |
-| DATA-01 | 8. Data Export | Pending |
-| DATA-01a | 8. Data Export | Pending |
-| DATA-01b | 8. Data Export | Pending |
-| DATA-01c | 8. Data Export | Pending |
-| DATA-01d | 8. Data Export | Pending |
-| UI-01 | 9. Frontend Experience Enhancements | Pending |
-| UI-01a | 9. Frontend Experience Enhancements | Pending |
-| UI-01b | 9. Frontend Experience Enhancements | Pending |
-| UI-01c | 9. Frontend Experience Enhancements | Pending |
-| DASH-05 | 9. Frontend Experience Enhancements | Pending |
-| DASH-05a | 9. Frontend Experience Enhancements | Pending |
-| DASH-05b | 9. Frontend Experience Enhancements | Pending |
-| DASH-05c | 9. Frontend Experience Enhancements | Pending |
+| DATA-01 | 8. Data Export | Planned |
+| DATA-01a | 8. Data Export | Planned |
+| DATA-01b | 8. Data Export | Planned |
+| DATA-01c | 8. Data Export | Planned |
+| DATA-01d | 8. Data Export | Planned |
+| UI-01 | 9. Frontend Experience Enhancements | Planned |
+| UI-01a | 9. Frontend Experience Enhancements | Planned |
+| UI-01b | 9. Frontend Experience Enhancements | Planned |
+| UI-01c | 9. Frontend Experience Enhancements | Planned |
+| DASH-05 | 9. Frontend Experience Enhancements | Planned |
+| DASH-05a | 9. Frontend Experience Enhancements | Planned |
+| DASH-05b | 9. Frontend Experience Enhancements | Planned |
+| DASH-05c | 9. Frontend Experience Enhancements | Planned |
 
 **Coverage:**
 - v1.1 requirements: 31 total
@@ -110,4 +110,4 @@
 
 ---
 *Requirements defined: 2026-05-12*
-*Last updated: 2026-05-12 after initial definition*
+*Last updated: 2026-05-13 after Phase 9 planning*

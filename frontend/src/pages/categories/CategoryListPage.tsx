@@ -57,7 +57,7 @@ export function CategoryListPage() {
     return (
       <div>
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold text-gray-900">Categories</h1>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Categories</h1>
           <Button variant="primary" disabled>
             <Plus className="h-4 w-4" />
             Add Category
@@ -76,7 +76,7 @@ export function CategoryListPage() {
     return (
       <div>
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold text-gray-900">Categories</h1>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Categories</h1>
           <Button variant="primary" onClick={() => setShowForm(true)}>
             <Plus className="h-4 w-4" />
             Add Category
@@ -101,20 +101,20 @@ export function CategoryListPage() {
   const renderCategoryRow = (category: CategoryResponse) => (
     <div
       key={category.id}
-      className="flex items-center justify-between py-3 px-3 bg-white rounded-lg shadow-sm border border-gray-200 mb-2"
+      className="flex items-center justify-between py-3 px-3 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 mb-2"
     >
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-xs">
+        <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 text-xs">
           {category.icon || category.name.charAt(0)}
         </div>
         <div>
-          <p className="text-sm text-gray-900">{category.name}</p>
-          <p className="text-xs text-gray-500">{category.nameEn}</p>
+          <p className="text-sm text-gray-900 dark:text-gray-100">{category.name}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{category.nameEn}</p>
         </div>
       </div>
       <div className="flex items-center gap-2">
         {category.isDefault && (
-          <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full mr-2">
+          <span className="text-xs bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full mr-2">
             Default
           </span>
         )}
@@ -123,7 +123,7 @@ export function CategoryListPage() {
             setEditingCategory(category);
             setShowForm(true);
           }}
-          className="p-1.5 text-gray-400 hover:text-blue-600"
+          className="p-1.5 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
           aria-label="Edit category"
         >
           <Pencil size={16} />
@@ -131,7 +131,7 @@ export function CategoryListPage() {
         {!category.isDefault && (
           <button
             onClick={() => setDeletingCategory(category)}
-            className="p-1.5 text-gray-400 hover:text-red-600"
+            className="p-1.5 text-gray-400 hover:text-red-600 dark:hover:text-red-400"
             aria-label="Delete category"
           >
             <Trash2 size={16} />
@@ -144,7 +144,7 @@ export function CategoryListPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-semibold text-gray-900">Categories</h1>
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Categories</h1>
         <Button variant="primary" onClick={() => setShowForm(true)}>
           <Plus className="h-4 w-4" />
           Add Category
@@ -153,7 +153,7 @@ export function CategoryListPage() {
 
       {expenseCategories.length > 0 && (
         <div>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3 mt-6">
+          <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 mt-6">
             Expense
           </h2>
           {expenseCategories.map(renderCategoryRow)}
@@ -162,7 +162,7 @@ export function CategoryListPage() {
 
       {incomeCategories.length > 0 && (
         <div>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3 mt-6">
+          <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 mt-6">
             Income
           </h2>
           {incomeCategories.map(renderCategoryRow)}

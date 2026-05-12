@@ -9,7 +9,7 @@ GSD-managed project. See `.planning/` for full context.
 
 ## Current Focus
 
-**Phase 1: Backend Foundation & Data Model** — Financial data CRUD via REST API with correct monetary precision and data integrity.
+**Phase 9: Frontend Experience Enhancements** — Dark mode implementation and dashboard charts for improved visual experience.
 
 ## GSD Workflow
 

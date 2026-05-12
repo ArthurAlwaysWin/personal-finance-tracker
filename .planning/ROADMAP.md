@@ -27,21 +27,27 @@
 ### Phase 6: Backend Data Enhancements
 **Goal:** Extend the data model to support account transfers and multi-currency transactions
 **Requirements:** ACCT-05, ACCT-05a, ACCT-05b, ACCT-05c, ACCT-06, ACCT-06a, ACCT-06b, ACCT-06c (8 total)
+**Plans:** 2 (backend data model, frontend integration)
 **Depends on:** Phase 1 (data model), Phase 2 (auth)
+**Status:** Complete (2026-05-13)
 
 ### Phase 7: Transaction Query Enhancements
 **Goal:** Add powerful search and filtering capabilities to transaction management
 **Requirements:** TRAN-07, TRAN-07a, TRAN-07b, TRAN-07c, TRAN-08, TRAN-08a, TRAN-08b, TRAN-08c, TRAN-08d, TRAN-08e (10 total)
+**Plans:** 2 (backend search API, frontend filter UI)
 **Depends on:** Phase 3 (transaction UI)
+**Status:** Complete (2026-05-13)
 
 ### Phase 8: Data Export
 **Goal:** Enable users to export their financial data in standard formats
 **Requirements:** DATA-01, DATA-01a, DATA-01b, DATA-01c, DATA-01d (5 total)
+**Plans:** 2 (backend export API, frontend export UI)
 **Depends on:** Phase 7 (filtering for export)
 
 ### Phase 9: Frontend Experience Enhancements
 **Goal:** Improve visual experience with dark mode and data visualization
 **Requirements:** UI-01, UI-01a, UI-01b, UI-01c, DASH-05, DASH-05a, DASH-05b, DASH-05c (8 total)
+**Plans:** 2 (dark mode, dashboard charts)
 **Depends on:** Phase 3 (frontend foundation), Phase 6 (multi-currency for charts)
 
 </details>
@@ -56,9 +62,9 @@
 | 4. Budgets | v1.0 | 3/3 | Complete | 2026-05-12 |
 | 5. Production Hardening | v1.0 | 4/4 | Complete | 2026-05-12 |
 | 6. Backend Data Enhancements | v1.1 | 8/8 | Complete | 2026-05-13 |
-| 7. Transaction Query Enhancements | v1.1 | 0/10 | Pending | — |
-| 8. Data Export | v1.1 | 0/5 | Pending | — |
-| 9. Frontend Experience Enhancements | v1.1 | 0/8 | Pending | — |
+| 7. Transaction Query Enhancements | v1.1 | 10/10 | Complete | 2026-05-13 |
+| 8. Data Export | v1.1 | 5/5 | Complete | 2026-05-13 |
+| 9. Frontend Experience Enhancements | v1.1 | 0/8 | Planned | — |
 
 ## Phase Success Criteria
 

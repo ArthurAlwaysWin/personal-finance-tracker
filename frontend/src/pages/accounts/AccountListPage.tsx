@@ -55,7 +55,7 @@ export function AccountListPage() {
     return (
       <div>
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold text-gray-900">Accounts</h1>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Accounts</h1>
           <Button variant="primary" disabled>
             <Plus className="h-4 w-4" />
             Add Account
@@ -74,7 +74,7 @@ export function AccountListPage() {
     return (
       <div>
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold text-gray-900">Accounts</h1>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Accounts</h1>
           <Button variant="primary" onClick={() => setShowForm(true)}>
             <Plus className="h-4 w-4" />
             Add Account
@@ -99,7 +99,7 @@ export function AccountListPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-semibold text-gray-900">Accounts</h1>
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Accounts</h1>
         <Button variant="primary" onClick={() => setShowForm(true)}>
           <Plus className="h-4 w-4" />
           Add Account

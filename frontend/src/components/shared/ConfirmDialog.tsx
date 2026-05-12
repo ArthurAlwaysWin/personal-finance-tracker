@@ -24,9 +24,9 @@ export function ConfirmDialog({
   return (
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="max-w-[400px]">
       <div className="flex flex-col items-center text-center">
-        <AlertTriangle className="h-8 w-8 text-red-600 mb-4" />
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
-        <p className="text-sm text-gray-500 mb-6">{message}</p>
+        <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400 mb-4" />
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">{title}</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{message}</p>
         <div className="flex gap-3 w-full">
           <Button
             variant="secondary"

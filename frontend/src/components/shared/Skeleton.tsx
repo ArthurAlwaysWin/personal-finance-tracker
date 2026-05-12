@@ -15,7 +15,7 @@ export function Skeleton({ className = '', variant = 'text' }: SkeletonProps) {
   return (
     <div
       className={[
-        'bg-gray-200 animate-pulse',
+        'bg-gray-200 dark:bg-gray-700 animate-pulse',
         variantClasses[variant],
         className,
       ]

@@ -87,7 +87,7 @@ export function useTransactionSearch() {
     setSearchParams(prev => ({ ...prev, query, page: 0 }));
   };
 
-  const updateFilter = (key: keyof TransactionSearchRequest, value: any) => {
+  const updateFilter = (key: keyof TransactionSearchRequest, value: string | number | undefined) => {
     setSearchParams(prev => ({ ...prev, [key]: value, page: 0 }));
   };
 

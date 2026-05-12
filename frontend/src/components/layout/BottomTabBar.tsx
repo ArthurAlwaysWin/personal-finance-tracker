@@ -18,7 +18,7 @@ export function BottomTabBar() {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 h-14 bg-white border-t border-gray-200 z-40 flex md:hidden pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 h-14 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 z-40 flex md:hidden pb-[env(safe-area-inset-bottom)]">
       {tabs.map((tab) => {
         const active = isActive(tab.path);
         return (
@@ -28,10 +28,10 @@ export function BottomTabBar() {
             className="flex-1 flex flex-col items-center justify-center gap-0.5"
           >
             <tab.icon
-              className={`h-6 w-6 ${active ? 'text-blue-600' : 'text-gray-500'}`}
+              className={`h-6 w-6 ${active ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`}
             />
             <span
-              className={`text-[10px] ${active ? 'text-blue-600' : 'text-gray-500'}`}
+              className={`text-[10px] ${active ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`}
             >
               {tab.label}
             </span>

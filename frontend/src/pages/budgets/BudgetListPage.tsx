@@ -70,7 +70,7 @@ export function BudgetListPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-semibold text-gray-900">Budgets</h1>
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Budgets</h1>
         <Button onClick={() => setIsFormOpen(true)}>
           <Plus className="h-4 w-4" />
           Add Budget
@@ -80,17 +80,17 @@ export function BudgetListPage() {
       <div className="flex items-center justify-center gap-4 mb-6">
         <button
           onClick={() => navigateMonth('prev')}
-          className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-colors"
+          className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md transition-colors"
           aria-label="Previous month"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <span className="text-sm font-medium text-gray-700 min-w-[140px] text-center">
+        <span className="text-sm font-medium text-gray-700 dark:text-gray-300 min-w-[140px] text-center">
           {formatMonthDisplay(currentMonth)}
         </span>
         <button
           onClick={() => navigateMonth('next')}
-          className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-colors"
+          className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md transition-colors"
           aria-label="Next month"
         >
           <ChevronRight className="h-5 w-5" />
@@ -100,7 +100,7 @@ export function BudgetListPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+            <div key={i} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4">
               <Skeleton variant="text" className="h-4 w-24 mb-3" />
               <Skeleton variant="text" className="h-6 w-32 mb-2" />
               <Skeleton variant="rect" className="h-2 w-full mb-2" />

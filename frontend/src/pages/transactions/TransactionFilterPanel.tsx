@@ -4,7 +4,7 @@ import { TransactionSearchRequest } from '../../types/transaction';
 
 interface TransactionFilterPanelProps {
   filters: TransactionSearchRequest;
-  onFilterChange: (key: keyof TransactionSearchRequest, value: any) => void;
+  onFilterChange: (key: keyof TransactionSearchRequest, value: string | number | undefined) => void;
   categories: Array<{ id: number; name: string }>;
   accounts: Array<{ id: number; name: string }>;
 }

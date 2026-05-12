@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import { Search, X } from 'lucide-react';
 
 interface TransactionSearchBarProps {
@@ -9,20 +9,12 @@ interface TransactionSearchBarProps {
 
 export function TransactionSearchBar({ value, onChange, placeholder = 'Search transactions...' }: TransactionSearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [localValue, setLocalValue] = useState(value);
-
-  useEffect(() => {
-    setLocalValue(value);
-  }, [value]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newValue = e.target.value;
-    setLocalValue(newValue);
-    onChange(newValue);
+    onChange(e.target.value);
   };
 
   const handleClear = () => {
-    setLocalValue('');
     onChange('');
     inputRef.current?.focus();
   };
@@ -33,12 +25,12 @@ export function TransactionSearchBar({ value, onChange, placeholder = 'Search tr
       <input
         ref={inputRef}
         type="text"
-        value={localValue}
+        value={value}
         onChange={handleChange}
         placeholder={placeholder}
         className="w-full pl-10 pr-10 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
-      {localValue && (
+      {value && (
         <button
           onClick={handleClear}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
