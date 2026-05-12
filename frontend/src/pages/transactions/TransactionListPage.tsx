@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import { listTransactions, deleteTransaction } from '../../api/transactions';
-import { useInfiniteScroll } from '../../hooks/useInfiniteScroll';
+import { listCategories } from '../../api/categories';
+import { listAccounts } from '../../api/accounts';
 import { useToast } from '../../components/shared/ToastContainer';
 import { Button } from '../../components/shared/Button';
 import { Skeleton } from '../../components/shared/Skeleton';
@@ -10,67 +11,68 @@ import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import { DateGroupHeader } from './DateGroupHeader';
 import { TransactionRow } from './TransactionRow';
 import { TransactionFormModal } from './TransactionFormModal';
+import { TransactionSearchBar } from './TransactionSearchBar';
+import { TransactionFilterPanel } from './TransactionFilterPanel';
+import { ActiveFilterChips } from './ActiveFilterChips';
+import { useTransactionSearch } from '../../hooks/useTransactions';
 import type { TransactionResponse } from '../../types/transaction';
+import type { CategoryResponse } from '../../types/category';
+import type { AccountResponse } from '../../types/account';
 
 export function TransactionListPage() {
-  const [transactions, setTransactions] = useState<TransactionResponse[]>([]);
-  const [hasMore, setHasMore] = useState(true);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const pageRef = useRef(0);
-
   const [showForm, setShowForm] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<TransactionResponse | null>(null);
   const [deletingTransaction, setDeletingTransaction] = useState<TransactionResponse | null>(null);
+  const [categories, setCategories] = useState<CategoryResponse[]>([]);
+  const [accounts, setAccounts] = useState<AccountResponse[]>([]);
 
   const { addToast } = useToast();
 
-  const fetchTransactions = useCallback(async (page: number, append: boolean = false) => {
-    try {
-      const response = await listTransactions({ page, size: 20, sort: 'date,desc' });
-      if (append) {
-        setTransactions(prev => [...prev, ...response.content]);
-      } else {
-        setTransactions(response.content);
-      }
-      setHasMore(!response.last);
-    } catch (error) {
-      addToast('Failed to load transactions. Please try again.', 'error');
-    } finally {
-      setIsLoading(false);
-      setIsLoadingMore(false);
-    }
-  }, [addToast]);
+  const {
+    transactions,
+    totalElements,
+    totalPages,
+    isLoading,
+    searchParams,
+    updateSearch,
+    updateFilter,
+    clearFilter,
+    clearAllFilters,
+    getActiveFilters,
+    setPage
+  } = useTransactionSearch();
 
   useEffect(() => {
-    fetchTransactions(0);
-  }, [fetchTransactions]);
-
-  const loadMore = useCallback(() => {
-    if (isLoadingMore || !hasMore) return;
-    setIsLoadingMore(true);
-    pageRef.current += 1;
-    fetchTransactions(pageRef.current, true);
-  }, [fetchTransactions, isLoadingMore, hasMore]);
-
-  const sentinelRef = useInfiniteScroll(loadMore, hasMore);
+    const fetchCategoriesAndAccounts = async () => {
+      try {
+        const [categoriesData, accountsData] = await Promise.all([
+          listCategories({ size: 100 }),
+          listAccounts({ size: 100 })
+        ]);
+        setCategories(categoriesData.content);
+        setAccounts(accountsData.content);
+      } catch (error) {
+        addToast('Failed to load categories or accounts', 'error');
+      }
+    };
+    fetchCategoriesAndAccounts();
+  }, [addToast]);
 
   const handleDelete = async () => {
     if (!deletingTransaction) return;
     try {
       await deleteTransaction(deletingTransaction.id);
-      setTransactions(prev => prev.filter(t => t.id !== deletingTransaction.id));
       addToast('Transaction deleted successfully', 'success');
       setDeletingTransaction(null);
+      // Refresh the search results
+      setPage(0);
     } catch (error) {
       addToast('Failed to delete transaction. Please try again.', 'error');
     }
   };
 
   const handleSaved = () => {
-    setIsLoading(true);
-    pageRef.current = 0;
-    fetchTransactions(0);
+    setPage(0);
   };
 
   const grouped = transactions.reduce<Record<string, TransactionResponse[]>>((acc, t) => {
@@ -103,34 +105,8 @@ export function TransactionListPage() {
     );
   }
 
-  if (transactions.length === 0) {
-    return (
-      <div>
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-semibold text-gray-900">Transactions</h1>
-          <Button variant="primary" onClick={() => setShowForm(true)}>
-            <Plus className="h-4 w-4" />
-            Add Transaction
-          </Button>
-        </div>
-        <EmptyState
-          heading="No transactions yet"
-          body="Start tracking your finances by recording your first income or expense."
-          ctaLabel="Add Your First Transaction"
-          onCtaClick={() => setShowForm(true)}
-        />
-        <TransactionFormModal
-          isOpen={showForm}
-          onClose={() => setShowForm(false)}
-          transaction={null}
-          onSaved={handleSaved}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div>
+    <div className="space-y-4">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-xl font-semibold text-gray-900">Transactions</h1>
         <Button variant="primary" onClick={() => setShowForm(true)}>
@@ -139,42 +115,82 @@ export function TransactionListPage() {
         </Button>
       </div>
 
-      <div className="space-y-1">
-        {sortedDates.map(date => (
-          <div key={date}>
-            <DateGroupHeader date={date} />
-            {grouped[date].map(t => (
-              <TransactionRow
-                key={t.id}
-                transaction={t}
-                onEdit={(t) => {
-                  setEditingTransaction(t);
-                  setShowForm(true);
-                }}
-                onDelete={(t) => setDeletingTransaction(t)}
-              />
-            ))}
-          </div>
-        ))}
+      <div className="flex items-center gap-4">
+        <TransactionSearchBar
+          value={searchParams.query ?? ''}
+          onChange={updateSearch}
+        />
+        <TransactionFilterPanel
+          filters={searchParams}
+          onFilterChange={updateFilter}
+          categories={categories.map(c => ({ id: c.id, name: c.name }))}
+          accounts={accounts.map(a => ({ id: a.id, name: a.name }))}
+        />
       </div>
 
-      {hasMore && (
-        <div ref={sentinelRef} className="py-4">
-          {isLoadingMore && (
-            <div className="space-y-4">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="flex items-center py-3 px-1">
-                  <Skeleton variant="circle" className="w-8 h-8" />
-                  <div className="flex-1 ml-3 space-y-2">
-                    <Skeleton className="w-3/4 h-4" />
-                    <Skeleton className="w-1/2 h-3" />
-                  </div>
-                  <Skeleton className="w-20 h-4" />
-                </div>
-              ))}
+      <ActiveFilterChips
+        filters={getActiveFilters()}
+        onRemove={clearFilter}
+        onClearAll={clearAllFilters}
+      />
+
+      {transactions.length === 0 ? (
+        <EmptyState
+          heading="No transactions found"
+          body="Try adjusting your search or filters to find what you're looking for."
+          ctaLabel="Clear Filters"
+          onCtaClick={clearAllFilters}
+        />
+      ) : (
+        <>
+          <div className="space-y-1">
+            {sortedDates.map(date => (
+              <div key={date}>
+                <DateGroupHeader date={date} />
+                {grouped[date].map(t => (
+                  <TransactionRow
+                    key={t.id}
+                    transaction={t}
+                    onEdit={(t) => {
+                      setEditingTransaction(t);
+                      setShowForm(true);
+                    }}
+                    onDelete={(t) => setDeletingTransaction(t)}
+                    searchQuery={searchParams.query}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Pagination */}
+          <div className="flex items-center justify-between mt-6">
+            <div className="text-sm text-gray-500">
+              Showing {transactions.length} of {totalElements} transactions
             </div>
-          )}
-        </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPage((searchParams.page ?? 0) - 1)}
+                disabled={(searchParams.page ?? 0) === 0}
+              >
+                Previous
+              </Button>
+              <span className="text-sm text-gray-600">
+                Page {(searchParams.page ?? 0) + 1} of {totalPages}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPage((searchParams.page ?? 0) + 1)}
+                disabled={(searchParams.page ?? 0) >= totalPages - 1}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        </>
       )}
 
       <TransactionFormModal
