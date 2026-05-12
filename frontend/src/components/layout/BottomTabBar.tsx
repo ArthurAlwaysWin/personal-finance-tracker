@@ -1,0 +1,42 @@
+import { NavLink, useLocation } from 'react-router-dom';
+import { LayoutDashboard, ArrowLeftRight, Wallet, Tag } from 'lucide-react';
+
+const tabs = [
+  { label: 'Dashboard', path: '/', icon: LayoutDashboard },
+  { label: 'Transactions', path: '/transactions', icon: ArrowLeftRight },
+  { label: 'Accounts', path: '/accounts', icon: Wallet },
+  { label: 'Categories', path: '/categories', icon: Tag },
+];
+
+export function BottomTabBar() {
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
+  };
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 h-14 bg-white border-t border-gray-200 z-40 flex md:hidden pb-[env(safe-area-inset-bottom)]">
+      {tabs.map((tab) => {
+        const active = isActive(tab.path);
+        return (
+          <NavLink
+            key={tab.path}
+            to={tab.path}
+            className="flex-1 flex flex-col items-center justify-center gap-0.5"
+          >
+            <tab.icon
+              className={`h-6 w-6 ${active ? 'text-blue-600' : 'text-gray-500'}`}
+            />
+            <span
+              className={`text-[10px] ${active ? 'text-blue-600' : 'text-gray-500'}`}
+            >
+              {tab.label}
+            </span>
+          </NavLink>
+        );
+      })}
+    </nav>
+  );
+}
