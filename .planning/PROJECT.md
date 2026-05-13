@@ -2,32 +2,18 @@
 
 ## What This Is
 
-A personal finance tracking web application for managing daily income/expenses, multiple accounts, and budgets. Full-stack portfolio project built with Java Spring Boot + React, demonstrating professional engineering practices for the Australian job market.
+A personal finance tracking web application for managing daily income/expenses, multiple accounts, budgets, transfers, and multi-currency transactions. Full-stack portfolio project built with Java Spring Boot + React, demonstrating professional engineering practices for the Australian job market.
 
 ## Core Value
 
 A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices — serving as compelling evidence of capability for Australian employers.
 
-## Current Milestone: v1.1 Feature Enhancements
-
-**Goal:** Add advanced features to improve user experience and data management capabilities
-
-**Target features:**
-- Account transfers with linked tracking (ACCT-05)
-- Multi-currency support with AUD/CNY conversion (ACCT-06)
-- Full-text search across transaction descriptions (TRAN-07)
-- Advanced filtering by category, account, amount range (TRAN-08)
-- Data export to CSV and JSON (DATA-01)
-- Dark mode toggle (UI-01)
-- Basic charts (pie/bar) for category breakdown (DASH-05)
-
 ## Current State
 
-**Shipped:** v1.0 MVP (2026-05-12)
-**Stack:** Spring Boot 4.0.6 + PostgreSQL + React 19 + TypeScript + Tailwind CSS v4 + Docker
-**Codebase:** 54 backend Java files, 57 frontend TS/TSX files, 10 test files
-**Requirements:** 32/32 v1 requirements complete (100%)
-**Current Phase:** Phase 9 - Frontend Experience Enhancements (Planned)
+**Shipped:** v1.1 Feature Enhancements (2026-05-13)
+**Stack:** Spring Boot 4.0.6 + PostgreSQL + React 19 + TypeScript + Tailwind CSS v4 + Docker + Recharts
+**Codebase:** 70+ backend Java files, 65+ frontend TS/TSX files, 104+ tests
+**Requirements:** 63/63 v1.0 + v1.1 requirements complete (100%)
 
 ### What's Working
 
@@ -35,6 +21,13 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - JWT authentication with refresh token rotation
 - React SPA with dashboard, transaction management, account/category CRUD
 - Monthly budget tracking with real-time progress updates and visual alerts
+- Account transfers with linked debit/credit transactions
+- Multi-currency support with user-configurable exchange rates (AUD, CNY, USD, EUR, GBP)
+- Transaction search with 300ms debounce and text highlighting
+- Advanced filtering by category, account, amount range, date range with active filter chips
+- Data export to CSV (RFC 4180) and JSON with field selection
+- Dark mode with system preference detection and localStorage persistence
+- Dashboard charts: category pie chart and monthly income/expense bar chart
 - Docker Compose single-command startup (backend + frontend + nginx + postgres)
 - Swagger/OpenAPI documentation at /swagger-ui.html
 - GitHub Actions CI/CD pipeline with quality gates
@@ -46,10 +39,13 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - Phase 4 missing 04-02-SUMMARY.md, Phase 5 missing 05-02/05-03-SUMMARY.md
 - No VERIFICATION.md files for any phase
 - VALIDATION.md shows nyquist_compliant: false for Phase 1
+- UI-01b: Dark mode component audit not formally verified
+- MonthlyBarChart uses mock data for last 6 months
+- Chart components have no unit tests
 
 ## Requirements
 
-### Validated (v1.0)
+### Validated
 
 - ✓ User can register, login, logout with JWT auth — v1.0
 - ✓ CRUD for accounts, categories, transactions — v1.0
@@ -60,16 +56,17 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - ✓ Swagger/OpenAPI API documentation — v1.0
 - ✓ CI/CD pipeline with build, test, lint — v1.0
 - ✓ Responsive design for mobile and desktop — v1.0
+- ✓ Account transfers with linked tracking — v1.1
+- ✓ Multi-currency support with AUD/CNY conversion — v1.1
+- ✓ Full-text search across transaction descriptions — v1.1
+- ✓ Advanced filtering by category, account, amount range — v1.1
+- ✓ Data export to CSV and JSON — v1.1
+- ✓ Dark mode toggle — v1.1
+- ✓ Basic charts (pie/bar) for category breakdown — v1.1
 
-### Active (v2 Candidates)
+### Active
 
-- [ ] Account transfers with linked tracking (ACCT-05)
-- [ ] Multi-currency support with AUD/CNY conversion (ACCT-06)
-- [ ] Full-text search across transaction descriptions (TRAN-07)
-- [ ] Advanced filtering by category, account, amount range (TRAN-08)
-- [ ] Data export to CSV and JSON (DATA-01)
-- [ ] Dark mode toggle (UI-01)
-- [ ] Basic charts (pie/bar) for category breakdown (DASH-05)
+(No active requirements — next milestone pending)
 
 ### Out of Scope
 
@@ -78,13 +75,15 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - Bank API integration — manual entry only, avoids third-party complexity
 - Investment portfolio tracking — requires real-time market data
 - AI-powered spending insights — LLM integration adds cost and unpredictability
+- Real-time exchange rates — requires third-party API, adds cost
+- Export to PDF — CSV/JSON sufficient, PDF adds complexity
 
 ## Context
 
 - **Purpose:** Portfolio project to demonstrate Java full-stack capability for Sydney developer roles
 - **Target employers:** Australian companies hiring Java backend or full-stack developers
 - **Quality bar:** Must meet professional standards — clean code, comprehensive tests, proper CI/CD, production-grade configuration
-- **Timeline:** v1.0 completed in 7 days (2026-05-05 → 2026-05-12)
+- **Timeline:** v1.0 completed in 7 days (2026-05-05 → 2026-05-12), v1.1 in 1 day (2026-05-12 → 2026-05-13)
 
 ## Constraints
 
@@ -108,6 +107,11 @@ A polished, production-grade full-stack application that demonstrates Java backe
 | Vite + React + TypeScript + Tailwind v4 | Fast HMR, type safety, utility-first CSS | ✅ v1.0 Shipped |
 | React Query for server state | Optimistic updates, cache invalidation | ✅ v1.0 Shipped |
 | Docker Compose (postgres + backend + frontend + nginx) | Single-command full stack startup | ✅ v1.0 Shipped |
+| JPA Specification for dynamic queries | Flexible, type-safe filter composition | ✅ v1.1 Shipped |
+| Recharts for charting | Lightweight, React-native, good documentation | ✅ v1.1 Shipped |
+| Tailwind CSS dark mode with CSS variables | Built-in support, easy to maintain | ✅ v1.1 Shipped |
+| localStorage for theme persistence | No server dependency, persists across sessions | ✅ v1.1 Shipped |
+| RFC 4180 CSV with BOM for Excel | Industry standard, Excel compatibility | ✅ v1.1 Shipped |
 
 ## Evolution
 
@@ -127,4 +131,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-12 after v1.0 MVP milestone*
+*Last updated: 2026-05-13 after v1.1 Feature Enhancements milestone*

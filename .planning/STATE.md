@@ -1,41 +1,39 @@
 # Project State: Personal Finance Tracker
 
-**Last updated:** 2026-05-13 (Phase 9 planning completed)
+**Last updated:** 2026-05-13 (v1.1 milestone completed)
 
 ## Project Reference
 
-- **What:** A personal finance tracking web application for managing daily income/expenses, multiple accounts, and budgets
+- **What:** A personal finance tracking web application for managing daily income/expenses, multiple accounts, budgets, transfers, and multi-currency transactions
 - **Core value:** A polished, production-grade full-stack portfolio application demonstrating Java backend depth, React frontend competence, and professional engineering practices for Australian employers
-- **Stack:** Spring Boot + PostgreSQL + React + Docker
-- **Current focus:** v1.1 Feature Enhancements — defining requirements
+- **Stack:** Spring Boot + PostgreSQL + React + Docker + Recharts
+- **Current focus:** Planning next milestone
 
 ## Current Position
 
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.1 Feature Enhancements |
-| **Status** | In progress |
-| **Progress** | ██████████████████░░ 90% |
+| **Status** | ✅ SHIPPED 2026-05-13 |
+| **Progress** | ████████████████████ 100% |
 
 ## Roadmap Progress
 
 ```
-[ ] Phase 6: Backend Data Enhancements (8 requirements)
-[ ] Phase 7: Transaction Query Enhancements (10 requirements)
-[ ] Phase 8: Data Export (5 requirements)
-[x] Phase 9: Frontend Experience Enhancements (8 requirements)
+[x] Phase 1-5: v1.0 MVP (shipped 2026-05-12)
+[x] Phase 6-9: v1.1 Feature Enhancements (shipped 2026-05-13)
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Requirements covered | 31/31 (100%) |
-| Phases defined | 4 |
-| Phases complete | 3 |
-| Backend source files | 54 |
-| Frontend source files | 57 |
-| Test files | 10 |
+| Total requirements | 63/63 (100%) |
+| v1.0 MVP | 32/32 ✅ |
+| v1.1 Feature Enhancements | 31/31 ✅ |
+| Backend source files | 70+ |
+| Frontend source files | 65+ |
+| Test files | 104+ tests |
 
 ## Accumulated Context
 
@@ -47,12 +45,9 @@
 | BigDecimal + NUMERIC(19,4) for money | Floating-point corrupts financial data | ✅ v1.0 |
 | Soft-delete for transactions/accounts | Preserves audit trail and referential integrity | ✅ v1.0 |
 | JWT with refresh token rotation | Stateless auth with revocation support | ✅ v1.0 |
-| BCrypt password hashing | Industry standard, Spring Security native | ✅ v1.0 |
-| Vite + React + TypeScript + Tailwind v4 | Fast HMR, type safety, utility-first CSS | ✅ v1.0 |
-| React Query for server state | Optimistic updates, cache invalidation | ✅ v1.0 |
-| Docker Compose (4 services) | Single-command full stack startup | ✅ v1.0 |
-| SpringDoc OpenAPI | Auto-generated Swagger documentation | ✅ v1.0 |
-| GitHub Actions CI/CD | Automated build, test, lint, quality gates | ✅ v1.0 |
+| JPA Specification for dynamic queries | Flexible, type-safe filter composition | ✅ v1.1 |
+| Recharts for charting | Lightweight, React-native, good docs | ✅ v1.1 |
+| Tailwind CSS dark mode | Built-in support, easy to maintain | ✅ v1.1 |
 
 ### Technical Debt
 
@@ -61,6 +56,9 @@
 - Phase 5 missing 05-02-SUMMARY.md and 05-03-SUMMARY.md
 - No VERIFICATION.md files for any phase
 - VALIDATION.md shows nyquist_compliant: false for Phase 1
+- UI-01b: Dark mode component audit not formally verified
+- MonthlyBarChart uses mock data for last 6 months
+- Chart components have no unit tests
 
 ### Todos
 
@@ -75,10 +73,10 @@
 ### Last Session
 
 - **Date:** 2026-05-13
-- **Activity:** Phase 9 planning completed — 2 plans created for dark mode implementation and dashboard charts
-- **Outcome:** Phase 9 ready for execution with 09-01-dark-mode-implementation.md and 09-02-dashboard-charts.md
+- **Activity:** v1.1 milestone completed and archived
+- **Outcome:** All 63 requirements shipped across 2 milestones
 
 ### Next Session
 
-- **Recommended action:** Execute Phase 9 with `/gsd-execute-phase 9`
-- **Status:** Ready for execution — Frontend Experience Enhancements (dark mode + dashboard charts)
+- **Recommended action:** Start next milestone with `/gsd-new-milestone`
+- **Status:** Ready for next milestone planning
