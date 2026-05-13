@@ -56,9 +56,21 @@
 - Phase 5 missing 05-02-SUMMARY.md and 05-03-SUMMARY.md
 - No VERIFICATION.md files for any phase
 - VALIDATION.md shows nyquist_compliant: false for Phase 1
-- UI-01b: Dark mode component audit not formally verified
-- MonthlyBarChart uses mock data for last 6 months
-- Chart components have no unit tests
+
+### Deferred Items
+
+Items acknowledged and deferred at v1.1 milestone close on 2026-05-13:
+
+| Category | Item | Status |
+|----------|------|--------|
+| blocker | ACCT-05/05a/05b: Transfer frontend UI missing | Backend complete, no frontend |
+| blocker | ACCT-06b: Dashboard API not wired to frontend | Frontend uses initialBalance directly |
+| blocker | ACCT-06c: Exchange rate frontend UI missing | Backend complete, no frontend |
+| warning | UI-01b: 4 components missing dark mode classes | TransactionSearchBar, FilterPanel, Chips, FieldSelector |
+| warning | DASH-05a: MonthlyBarChart uses mock data | Math.random() instead of real API |
+| warning | DASH-05c: Click-to-filter doesn't pre-populate | URL params not read by TransactionListPage |
+| warning | No VERIFICATION.md files for any phase | Verification done informally |
+| warning | Chart components have no unit tests | CategoryPieChart, MonthlyBarChart, ChartContainer |
 
 ### Todos
 

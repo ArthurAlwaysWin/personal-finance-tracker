@@ -27,10 +27,18 @@ Extended v1.0 MVP with advanced features for improved data management and user e
 - **LOC:** 9,735 total (Java + TypeScript)
 - **Timeline:** 1 day (2026-05-12 → 2026-05-13)
 
-### Known Gaps
+### Known Gaps (Accepted as Tech Debt)
 
-- UI-01b: Dark mode component audit not formally verified
-- MonthlyBarChart uses mock data for last 6 months
+**Blockers (frontend wiring missing):**
+- ACCT-05/05a/05b: Transfer UI — backend complete, no frontend API client or pages
+- ACCT-06b: Dashboard API not wired — frontend sums initialBalance directly instead of calling /api/dashboard
+- ACCT-06c: Exchange rate UI — backend complete, no frontend management page
+
+**Warnings:**
+- UI-01b: 4 components missing dark mode classes (TransactionSearchBar, TransactionFilterPanel, ActiveFilterChips, ExportFieldSelector)
+- DASH-05a: MonthlyBarChart uses mock random data instead of real API
+- DASH-05c: Click-to-filter navigates but doesn't pre-populate filter from URL params
+- No VERIFICATION.md files for any phase
 - Chart components have no unit tests
 
 ### Archive
