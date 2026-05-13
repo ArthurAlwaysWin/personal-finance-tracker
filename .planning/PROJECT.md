@@ -8,6 +8,18 @@ A personal finance tracking web application for managing daily income/expenses, 
 
 A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices — serving as compelling evidence of capability for Australian employers.
 
+## Current Milestone: v1.1.1 Deferred Items Fix
+
+**Goal:** Close all gaps deferred from v1.1 — wire frontend to existing backend APIs
+
+**Target features:**
+- Transfer frontend UI (API client, form, list page, pair view)
+- Exchange rate frontend UI (API client, management page)
+- Dashboard API wiring (replace initialBalance sum with /api/dashboard call)
+- Dark mode classes for 4 missing components
+- Real data for MonthlyBarChart (replace mock random data)
+- Click-to-filter URL param pre-population
+
 ## Current State
 
 **Shipped:** v1.1 Feature Enhancements (2026-05-13)
@@ -66,7 +78,12 @@ A polished, production-grade full-stack application that demonstrates Java backe
 
 ### Active
 
-(No active requirements — next milestone pending)
+- [ ] Wire transfer frontend UI to existing backend APIs
+- [ ] Wire exchange rate frontend UI to existing backend APIs
+- [ ] Wire dashboard to /api/dashboard endpoint
+- [ ] Add dark mode classes to 4 missing components
+- [ ] Replace MonthlyBarChart mock data with real API
+- [ ] Wire click-to-filter URL param pre-population
 
 ### Out of Scope
 
@@ -131,4 +148,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-13 after v1.1 Feature Enhancements milestone*
+*Last updated: 2026-05-13 after v1.1.1 Deferred Items Fix milestone start*

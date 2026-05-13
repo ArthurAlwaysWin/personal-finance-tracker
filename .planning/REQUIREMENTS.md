@@ -1,0 +1,82 @@
+# Requirements: Personal Finance Tracker
+
+**Defined:** 2026-05-13
+**Core Value:** A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices for Australian employers.
+
+## v1.1.1 Requirements
+
+### Transfer Frontend UI
+
+Backend APIs exist (TransferController, TransferService). Frontend wiring needed.
+
+- [ ] **FIX-01**: User can create a transfer between two accounts via frontend form
+- [ ] **FIX-02**: User can view transfer history with linked debit/credit transactions
+- [ ] **FIX-03**: User can view transfer pair details (debit + credit transactions)
+
+### Exchange Rate Frontend UI
+
+Backend APIs exist (ExchangeRateController, ExchangeRateService). Frontend wiring needed.
+
+- [ ] **FIX-04**: User can view configured exchange rates
+- [ ] **FIX-05**: User can create a new exchange rate
+- [ ] **FIX-06**: User can update an existing exchange rate
+
+### Dashboard API Wiring
+
+Backend API exists (DashboardController, DashboardService). Frontend doesn't call it.
+
+- [ ] **FIX-07**: Dashboard displays total balance converted to AUD using /api/dashboard
+- [ ] **FIX-08**: Dashboard shows balance breakdown by currency
+
+### Dark Mode Fixes
+
+4 components missing dark mode CSS classes.
+
+- [ ] **FIX-09**: TransactionSearchBar renders correctly in dark mode
+- [ ] **FIX-10**: TransactionFilterPanel renders correctly in dark mode
+- [ ] **FIX-11**: ActiveFilterChips renders correctly in dark mode
+- [ ] **FIX-12**: ExportFieldSelector renders correctly in dark mode
+
+### Chart Data Fixes
+
+MonthlyBarChart uses mock random data. Click-to-filter doesn't pre-populate.
+
+- [ ] **FIX-13**: MonthlyBarChart displays real monthly income/expense data from API
+- [ ] **FIX-14**: Clicking pie chart segment pre-populates transaction filter from URL params
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| New backend APIs | All backend APIs already exist from v1.1 |
+| New features | This milestone only fixes deferred gaps |
+| Chart unit tests | Deferred to future milestone |
+| VERIFICATION.md files | Deferred to future milestone |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FIX-01 | Phase 10 | Pending |
+| FIX-02 | Phase 10 | Pending |
+| FIX-03 | Phase 10 | Pending |
+| FIX-04 | Phase 11 | Pending |
+| FIX-05 | Phase 11 | Pending |
+| FIX-06 | Phase 11 | Pending |
+| FIX-07 | Phase 12 | Pending |
+| FIX-08 | Phase 12 | Pending |
+| FIX-09 | Phase 13 | Pending |
+| FIX-10 | Phase 13 | Pending |
+| FIX-11 | Phase 13 | Pending |
+| FIX-12 | Phase 13 | Pending |
+| FIX-13 | Phase 13 | Pending |
+| FIX-14 | Phase 13 | Pending |
+
+**Coverage:**
+- v1.1.1 requirements: 14 total
+- Mapped to phases: 14
+- Unmapped: 0 ✅
+
+---
+*Requirements defined: 2026-05-13*
+*Last updated: 2026-05-13 after initial definition*
