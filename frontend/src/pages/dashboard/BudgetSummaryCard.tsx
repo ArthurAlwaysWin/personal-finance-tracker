@@ -15,7 +15,8 @@ export function BudgetSummaryCard() {
   const totalBudgeted = budgets?.reduce((sum: number, b: BudgetResponse) => sum + b.amount, 0) || 0;
   const totalSpent = budgets?.reduce((sum: number, b: BudgetResponse) => sum + b.spent, 0) || 0;
   const overallProgress = totalBudgeted > 0 ? (totalSpent / totalBudgeted) * 100 : 0;
-  const overBudgetCount = budgets?.filter((b: BudgetResponse) => b.progressPercentage >= 100).length || 0;
+  const overBudgetCount =
+    budgets?.filter((b: BudgetResponse) => b.progressPercentage >= 100).length || 0;
 
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('zh-CN', {
@@ -51,7 +52,10 @@ export function BudgetSummaryCard() {
             <span className="text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">
               {formatCurrency(totalSpent)}
             </span>
-            <span className="text-sm text-gray-500 dark:text-gray-400"> / {formatCurrency(totalBudgeted)}</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">
+              {' '}
+              / {formatCurrency(totalBudgeted)}
+            </span>
           </div>
 
           <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden mb-3">

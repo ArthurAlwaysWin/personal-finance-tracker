@@ -5,8 +5,32 @@ import { RecentTransactionsCard } from './RecentTransactionsCard';
 import type { TransactionResponse } from '../../types/transaction';
 
 const mockTransactions: TransactionResponse[] = [
-  { id: 1, type: 'EXPENSE', amount: 50, categoryId: 1, categoryName: 'Food', accountId: 1, accountName: 'Bank', date: '2026-05-10', notes: null, createdAt: '', updatedAt: '' },
-  { id: 2, type: 'INCOME', amount: 3000, categoryId: 2, categoryName: 'Salary', accountId: 1, accountName: 'Bank', date: '2026-05-09', notes: null, createdAt: '', updatedAt: '' },
+  {
+    id: 1,
+    type: 'EXPENSE',
+    amount: 50,
+    categoryId: 1,
+    categoryName: 'Food',
+    accountId: 1,
+    accountName: 'Bank',
+    date: '2026-05-10',
+    notes: null,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    id: 2,
+    type: 'INCOME',
+    amount: 3000,
+    categoryId: 2,
+    categoryName: 'Salary',
+    accountId: 1,
+    accountName: 'Bank',
+    date: '2026-05-09',
+    notes: null,
+    createdAt: '',
+    updatedAt: '',
+  },
 ];
 
 describe('RecentTransactionsCard', () => {

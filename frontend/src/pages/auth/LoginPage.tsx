@@ -26,9 +26,7 @@ export function LoginPage() {
       await login(data);
       const redirectTo = (location.state as { from?: string })?.from;
       const safePath =
-        redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')
-          ? redirectTo
-          : '/';
+        redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//') ? redirectTo : '/';
       navigate(safePath, { replace: true });
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.status === 400) {
@@ -51,9 +49,7 @@ export function LoginPage() {
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 w-full max-w-sm">
         <h1 className="text-xl font-semibold text-gray-900 mb-6">Sign In</h1>
 
-        {serverError && (
-          <p className="text-red-600 text-sm mb-4">{serverError}</p>
-        )}
+        {serverError && <p className="text-red-600 text-sm mb-4">{serverError}</p>}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <Input

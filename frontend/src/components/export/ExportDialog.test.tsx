@@ -76,10 +76,12 @@ describe('ExportDialog', () => {
     render(<ExportDialog {...defaultProps} onExport={onExport} />);
     fireEvent.click(screen.getByText('Export'));
     await waitFor(() => {
-      expect(onExport).toHaveBeenCalledWith(expect.objectContaining({
-        format: 'CSV',
-        fields: expect.arrayContaining(['date', 'amount', 'type']),
-      }));
+      expect(onExport).toHaveBeenCalledWith(
+        expect.objectContaining({
+          format: 'CSV',
+          fields: expect.arrayContaining(['date', 'amount', 'type']),
+        })
+      );
     });
   });
 

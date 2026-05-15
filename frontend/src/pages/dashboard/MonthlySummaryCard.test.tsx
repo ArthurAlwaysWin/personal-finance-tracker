@@ -4,8 +4,32 @@ import { MonthlySummaryCard } from './MonthlySummaryCard';
 import type { TransactionResponse } from '../../types/transaction';
 
 const mockTransactions: TransactionResponse[] = [
-  { id: 1, type: 'INCOME', amount: 5000, categoryId: 1, categoryName: 'Salary', accountId: 1, accountName: 'Bank', date: '2026-05-01', notes: null, createdAt: '', updatedAt: '' },
-  { id: 2, type: 'EXPENSE', amount: 200, categoryId: 2, categoryName: 'Food', accountId: 1, accountName: 'Bank', date: '2026-05-02', notes: null, createdAt: '', updatedAt: '' },
+  {
+    id: 1,
+    type: 'INCOME',
+    amount: 5000,
+    categoryId: 1,
+    categoryName: 'Salary',
+    accountId: 1,
+    accountName: 'Bank',
+    date: '2026-05-01',
+    notes: null,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    id: 2,
+    type: 'EXPENSE',
+    amount: 200,
+    categoryId: 2,
+    categoryName: 'Food',
+    accountId: 1,
+    accountName: 'Bank',
+    date: '2026-05-02',
+    notes: null,
+    createdAt: '',
+    updatedAt: '',
+  },
 ];
 
 describe('MonthlySummaryCard', () => {

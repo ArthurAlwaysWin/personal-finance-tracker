@@ -1,7 +1,12 @@
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { useState, useEffect, useCallback } from 'react';
 import { createTransaction, searchTransactions } from '../api/transactions';
-import type { CreateTransactionRequest, TransactionResponse, TransactionSearchRequest, ActiveFilter } from '../types/transaction';
+import type {
+  CreateTransactionRequest,
+  TransactionResponse,
+  TransactionSearchRequest,
+  ActiveFilter,
+} from '../types/transaction';
 import type { BudgetResponse } from '../types/budget';
 
 export function useCreateTransaction() {
@@ -42,10 +47,7 @@ export function useCreateTransaction() {
 
     onError: (_err, _variables, context) => {
       if (context?.previousBudgets && context?.yearMonth) {
-        queryClient.setQueryData(
-          ['budgets', context.yearMonth],
-          context.previousBudgets
-        );
+        queryClient.setQueryData(['budgets', context.yearMonth], context.previousBudgets);
       }
     },
 
@@ -65,7 +67,7 @@ export function useTransactionSearch() {
     page: 0,
     size: 20,
     sortBy: 'date',
-    sortDirection: 'DESC'
+    sortDirection: 'DESC',
   });
   const [debouncedQuery, setDebouncedQuery] = useState(searchParams.query);
 
@@ -80,19 +82,22 @@ export function useTransactionSearch() {
   const { data, isLoading, error } = useQuery({
     queryKey: ['transactions', 'search', { ...searchParams, query: debouncedQuery }],
     queryFn: () => searchTransactions({ ...searchParams, query: debouncedQuery }),
-    enabled: true
+    enabled: true,
   });
 
   const updateSearch = useCallback((query: string) => {
-    setSearchParams(prev => ({ ...prev, query, page: 0 }));
+    setSearchParams((prev) => ({ ...prev, query, page: 0 }));
   }, []);
 
-  const updateFilter = useCallback((key: keyof TransactionSearchRequest, value: string | number | undefined) => {
-    setSearchParams(prev => ({ ...prev, [key]: value, page: 0 }));
-  }, []);
+  const updateFilter = useCallback(
+    (key: keyof TransactionSearchRequest, value: string | number | undefined) => {
+      setSearchParams((prev) => ({ ...prev, [key]: value, page: 0 }));
+    },
+    []
+  );
 
   const clearFilter = useCallback((key: keyof TransactionSearchRequest) => {
-    setSearchParams(prev => {
+    setSearchParams((prev) => {
       const next = { ...prev };
       delete next[key];
       return { ...next, page: 0 };
@@ -104,7 +109,7 @@ export function useTransactionSearch() {
       page: 0,
       size: 20,
       sortBy: 'date',
-      sortDirection: 'DESC'
+      sortDirection: 'DESC',
     });
   }, []);
 
@@ -114,21 +119,37 @@ export function useTransactionSearch() {
       filters.push({ key: 'query', label: 'Search', value: searchParams.query, type: 'search' });
     }
     if (searchParams.categoryId) {
-      filters.push({ key: 'categoryId', label: 'Category', value: searchParams.categoryId, type: 'category' });
+      filters.push({
+        key: 'categoryId',
+        label: 'Category',
+        value: searchParams.categoryId,
+        type: 'category',
+      });
     }
     if (searchParams.accountId) {
-      filters.push({ key: 'accountId', label: 'Account', value: searchParams.accountId, type: 'account' });
+      filters.push({
+        key: 'accountId',
+        label: 'Account',
+        value: searchParams.accountId,
+        type: 'account',
+      });
     }
     if (searchParams.minAmount || searchParams.maxAmount) {
-      const label = searchParams.minAmount && searchParams.maxAmount
-        ? `$${searchParams.minAmount} - $${searchParams.maxAmount}`
-        : searchParams.minAmount ? `Min $${searchParams.minAmount}` : `Max $${searchParams.maxAmount}`;
+      const label =
+        searchParams.minAmount && searchParams.maxAmount
+          ? `$${searchParams.minAmount} - $${searchParams.maxAmount}`
+          : searchParams.minAmount
+            ? `Min $${searchParams.minAmount}`
+            : `Max $${searchParams.maxAmount}`;
       filters.push({ key: 'amount', label: 'Amount', value: label, type: 'amount' });
     }
     if (searchParams.startDate || searchParams.endDate) {
-      const label = searchParams.startDate && searchParams.endDate
-        ? `${searchParams.startDate} to ${searchParams.endDate}`
-        : searchParams.startDate ? `From ${searchParams.startDate}` : `Until ${searchParams.endDate}`;
+      const label =
+        searchParams.startDate && searchParams.endDate
+          ? `${searchParams.startDate} to ${searchParams.endDate}`
+          : searchParams.startDate
+            ? `From ${searchParams.startDate}`
+            : `Until ${searchParams.endDate}`;
       filters.push({ key: 'date', label: 'Date', value: label, type: 'date' });
     }
     return filters;
@@ -146,6 +167,6 @@ export function useTransactionSearch() {
     clearFilter,
     clearAllFilters,
     getActiveFilters,
-    setPage: (page: number) => setSearchParams(prev => ({ ...prev, page }))
+    setPage: (page: number) => setSearchParams((prev) => ({ ...prev, page })),
   };
 }

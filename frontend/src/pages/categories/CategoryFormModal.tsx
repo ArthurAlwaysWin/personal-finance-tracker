@@ -16,12 +16,7 @@ interface CategoryFormModalProps {
   onSaved: () => void;
 }
 
-export function CategoryFormModal({
-  isOpen,
-  onClose,
-  category,
-  onSaved,
-}: CategoryFormModalProps) {
+export function CategoryFormModal({ isOpen, onClose, category, onSaved }: CategoryFormModalProps) {
   const { addToast } = useToast();
 
   const {
@@ -34,7 +29,12 @@ export function CategoryFormModal({
 
   useEffect(() => {
     if (category) {
-      reset({ name: category.name, nameEn: category.nameEn, type: category.type, icon: category.icon || '' });
+      reset({
+        name: category.name,
+        nameEn: category.nameEn,
+        type: category.type,
+        icon: category.icon || '',
+      });
     } else {
       reset({ name: '', nameEn: '', type: 'EXPENSE', icon: '' });
     }
@@ -43,7 +43,11 @@ export function CategoryFormModal({
   const onSubmit = async (data: CreateCategoryRequest) => {
     try {
       if (category) {
-        await updateCategory(category.id, { name: data.name, nameEn: data.nameEn, icon: data.icon || undefined });
+        await updateCategory(category.id, {
+          name: data.name,
+          nameEn: data.nameEn,
+          icon: data.icon || undefined,
+        });
         addToast('Category updated successfully', 'success');
       } else {
         await createCategory(data);
@@ -63,18 +67,17 @@ export function CategoryFormModal({
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={category ? 'Edit Category' : 'Add Category'}
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title={category ? 'Edit Category' : 'Add Category'}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input
           label="Category Name"
           id="name"
           placeholder="e.g., 餐饮"
           error={errors.name?.message}
-          {...register('name', { required: 'Category name is required', maxLength: { value: 50, message: 'Name must be 50 characters or less' } })}
+          {...register('name', {
+            required: 'Category name is required',
+            maxLength: { value: 50, message: 'Name must be 50 characters or less' },
+          })}
         />
 
         <Input
@@ -82,7 +85,10 @@ export function CategoryFormModal({
           id="nameEn"
           placeholder="e.g., Food"
           error={errors.nameEn?.message}
-          {...register('nameEn', { required: 'English name is required', maxLength: { value: 50, message: 'Name must be 50 characters or less' } })}
+          {...register('nameEn', {
+            required: 'English name is required',
+            maxLength: { value: 50, message: 'Name must be 50 characters or less' },
+          })}
         />
 
         <div>
@@ -107,7 +113,9 @@ export function CategoryFormModal({
           id="icon"
           placeholder="e.g., utensils"
           error={errors.icon?.message}
-          {...register('icon', { maxLength: { value: 50, message: 'Icon must be 50 characters or less' } })}
+          {...register('icon', {
+            maxLength: { value: 50, message: 'Icon must be 50 characters or less' },
+          })}
         />
 
         <div className="flex gap-3 pt-2">
@@ -120,12 +128,7 @@ export function CategoryFormModal({
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            className="flex-1"
-            isLoading={isSubmitting}
-          >
+          <Button type="submit" variant="primary" className="flex-1" isLoading={isSubmitting}>
             Save
           </Button>
         </div>

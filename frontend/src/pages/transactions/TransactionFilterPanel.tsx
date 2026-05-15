@@ -13,7 +13,7 @@ export function TransactionFilterPanel({
   filters,
   onFilterChange,
   categories,
-  accounts
+  accounts,
 }: TransactionFilterPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -46,12 +46,16 @@ export function TransactionFilterPanel({
             <label className="block text-sm font-medium mb-1 dark:text-gray-300">Category</label>
             <select
               value={filters.categoryId ?? ''}
-              onChange={(e) => onFilterChange('categoryId', e.target.value ? Number(e.target.value) : undefined)}
+              onChange={(e) =>
+                onFilterChange('categoryId', e.target.value ? Number(e.target.value) : undefined)
+              }
               className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
             >
               <option value="">All Categories</option>
-              {categories.map(cat => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
               ))}
             </select>
           </div>
@@ -61,32 +65,42 @@ export function TransactionFilterPanel({
             <label className="block text-sm font-medium mb-1 dark:text-gray-300">Account</label>
             <select
               value={filters.accountId ?? ''}
-              onChange={(e) => onFilterChange('accountId', e.target.value ? Number(e.target.value) : undefined)}
+              onChange={(e) =>
+                onFilterChange('accountId', e.target.value ? Number(e.target.value) : undefined)
+              }
               className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
             >
               <option value="">All Accounts</option>
-              {accounts.map(acc => (
-                <option key={acc.id} value={acc.id}>{acc.name}</option>
+              {accounts.map((acc) => (
+                <option key={acc.id} value={acc.id}>
+                  {acc.name}
+                </option>
               ))}
             </select>
           </div>
 
           {/* Amount Range Filter */}
           <div className="mb-4">
-            <label className="block text-sm font-medium mb-1 dark:text-gray-300">Amount Range</label>
+            <label className="block text-sm font-medium mb-1 dark:text-gray-300">
+              Amount Range
+            </label>
             <div className="flex gap-2">
               <input
                 type="number"
                 placeholder="Min"
                 value={filters.minAmount ?? ''}
-                onChange={(e) => onFilterChange('minAmount', e.target.value ? Number(e.target.value) : undefined)}
+                onChange={(e) =>
+                  onFilterChange('minAmount', e.target.value ? Number(e.target.value) : undefined)
+                }
                 className="w-1/2 p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
               />
               <input
                 type="number"
                 placeholder="Max"
                 value={filters.maxAmount ?? ''}
-                onChange={(e) => onFilterChange('maxAmount', e.target.value ? Number(e.target.value) : undefined)}
+                onChange={(e) =>
+                  onFilterChange('maxAmount', e.target.value ? Number(e.target.value) : undefined)
+                }
                 className="w-1/2 p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
               />
             </div>

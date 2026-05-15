@@ -1,5 +1,13 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, ArrowRightLeft, Wallet, Tag, PiggyBank, DollarSign } from 'lucide-react';
+import {
+  LayoutDashboard,
+  ArrowLeftRight,
+  ArrowRightLeft,
+  Wallet,
+  Tag,
+  PiggyBank,
+  DollarSign,
+} from 'lucide-react';
 
 const tabs = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },

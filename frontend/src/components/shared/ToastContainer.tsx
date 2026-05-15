@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Toast, type ToastData } from './Toast';
 
@@ -29,20 +23,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  const addToast = useCallback(
-    (message: string, type: 'success' | 'error') => {
-      const id =
-        typeof crypto !== 'undefined' && crypto.randomUUID
-          ? crypto.randomUUID()
-          : Date.now().toString();
-      setToasts((prev) => {
-        const next = [...prev, { id, message, type }];
-        if (next.length > MAX_TOASTS) return next.slice(-MAX_TOASTS);
-        return next;
-      });
-    },
-    [],
-  );
+  const addToast = useCallback((message: string, type: 'success' | 'error') => {
+    const id =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : Date.now().toString();
+    setToasts((prev) => {
+      const next = [...prev, { id, message, type }];
+      if (next.length > MAX_TOASTS) return next.slice(-MAX_TOASTS);
+      return next;
+    });
+  }, []);
 
   return (
     <ToastContext.Provider value={{ addToast }}>
@@ -53,7 +44,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <Toast key={t.id} {...t} onDismiss={dismiss} />
           ))}
         </div>,
-        document.body,
+        document.body
       )}
     </ToastContext.Provider>
   );

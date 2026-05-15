@@ -3,7 +3,12 @@ import { Download } from 'lucide-react';
 import { Modal } from '../shared/Modal';
 import { Button } from '../shared/Button';
 import { ExportFieldSelector } from './ExportFieldSelector';
-import { EXPORTABLE_FIELDS, type ExportRequest, type ExportFormat, type ExportableField } from '../../types/export';
+import {
+  EXPORTABLE_FIELDS,
+  type ExportRequest,
+  type ExportFormat,
+  type ExportableField,
+} from '../../types/export';
 import type { TransactionSearchRequest } from '../../types/transaction';
 
 interface ExportDialogProps {
@@ -23,7 +28,7 @@ export function ExportDialog({
 }: ExportDialogProps) {
   const [format, setFormat] = useState<ExportFormat>('CSV');
   const [selectedFields, setSelectedFields] = useState<ExportableField[]>(
-    EXPORTABLE_FIELDS.map(f => f.value)
+    EXPORTABLE_FIELDS.map((f) => f.value)
   );
   const [startDate, setStartDate] = useState(currentFilters.startDate ?? '');
   const [endDate, setEndDate] = useState(currentFilters.endDate ?? '');
@@ -89,7 +94,9 @@ export function ExportDialog({
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Date Range (optional)</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            Date Range (optional)
+          </label>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs text-gray-500 dark:text-gray-400 mb-1">From</label>
@@ -112,14 +119,9 @@ export function ExportDialog({
           </div>
         </div>
 
-        <ExportFieldSelector
-          selectedFields={selectedFields}
-          onChange={setSelectedFields}
-        />
+        <ExportFieldSelector selectedFields={selectedFields} onChange={setSelectedFields} />
 
-        {error && (
-          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
-        )}
+        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
         <div className="flex justify-end gap-3 pt-2">
           <Button variant="secondary" onClick={onClose} disabled={isExporting}>

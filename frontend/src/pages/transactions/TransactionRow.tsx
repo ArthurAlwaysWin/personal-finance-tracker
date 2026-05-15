@@ -9,7 +9,12 @@ interface TransactionRowProps {
   searchQuery?: string;
 }
 
-export function TransactionRow({ transaction, onEdit, onDelete, searchQuery }: TransactionRowProps) {
+export function TransactionRow({
+  transaction,
+  onEdit,
+  onDelete,
+  searchQuery,
+}: TransactionRowProps) {
   const renderHighlightedText = (text: string) => {
     if (searchQuery?.trim()) {
       const escapedQuery = searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -19,7 +24,9 @@ export function TransactionRow({ transaction, onEdit, onDelete, searchQuery }: T
         <span>
           {parts.map((part, i) =>
             i % 2 === 1 ? (
-              <mark key={i} className="bg-yellow-200">{part}</mark>
+              <mark key={i} className="bg-yellow-200">
+                {part}
+              </mark>
             ) : (
               part
             )
@@ -36,9 +43,7 @@ export function TransactionRow({ transaction, onEdit, onDelete, searchQuery }: T
       onClick={() => onEdit(transaction)}
     >
       <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-        <span className="text-xs text-gray-500">
-          {transaction.categoryName.charAt(0)}
-        </span>
+        <span className="text-xs text-gray-500">{transaction.categoryName.charAt(0)}</span>
       </div>
       <div className="flex-1 ml-3 min-w-0">
         <p className="text-sm text-gray-900 truncate">

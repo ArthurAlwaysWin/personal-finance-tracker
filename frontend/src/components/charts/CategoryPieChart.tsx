@@ -63,11 +63,7 @@ export function CategoryPieChart({ data, onCategoryClick, isLoading }: CategoryP
             className="cursor-pointer"
           >
             {data.map((_, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={COLORS[index % COLORS.length]}
-                stroke="none"
-              />
+              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} stroke="none" />
             ))}
           </Pie>
           <Tooltip

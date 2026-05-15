@@ -16,12 +16,7 @@ interface AccountFormModalProps {
   onSaved: () => void;
 }
 
-export function AccountFormModal({
-  isOpen,
-  onClose,
-  account,
-  onSaved,
-}: AccountFormModalProps) {
+export function AccountFormModal({ isOpen, onClose, account, onSaved }: AccountFormModalProps) {
   const { addToast } = useToast();
 
   const {
@@ -68,17 +63,16 @@ export function AccountFormModal({
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={account ? 'Edit Account' : 'Add Account'}
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title={account ? 'Edit Account' : 'Add Account'}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Input
           label="Account Name"
           id="name"
           error={errors.name?.message}
-          {...register('name', { required: 'Account name is required', maxLength: { value: 100, message: 'Name must be 100 characters or less' } })}
+          {...register('name', {
+            required: 'Account name is required',
+            maxLength: { value: 100, message: 'Name must be 100 characters or less' },
+          })}
         />
 
         <Select
@@ -113,7 +107,9 @@ export function AccountFormModal({
           id="currency"
           placeholder="CNY"
           error={errors.currency?.message}
-          {...register('currency', { maxLength: { value: 10, message: 'Currency must be 10 characters or less' } })}
+          {...register('currency', {
+            maxLength: { value: 10, message: 'Currency must be 10 characters or less' },
+          })}
         />
 
         <div className="flex gap-3 pt-2">
@@ -126,12 +122,7 @@ export function AccountFormModal({
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            className="flex-1"
-            isLoading={isSubmitting}
-          >
+          <Button type="submit" variant="primary" className="flex-1" isLoading={isSubmitting}>
             Save
           </Button>
         </div>

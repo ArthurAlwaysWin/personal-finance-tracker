@@ -27,9 +27,7 @@ export function PrivateRoute({ children }: PrivateRouteProps) {
   }
 
   if (!state.isAuthenticated) {
-    const from = isInternalPath(location.pathname)
-      ? location.pathname + location.search
-      : '/';
+    const from = isInternalPath(location.pathname) ? location.pathname + location.search : '/';
     return <Navigate to="/login" state={{ from }} replace />;
   }
 

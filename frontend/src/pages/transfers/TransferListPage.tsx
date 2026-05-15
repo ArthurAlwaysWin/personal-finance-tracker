@@ -39,7 +39,7 @@ export function TransferListPage() {
   };
 
   useEffect(() => {
-    listAccounts({ size: 100 }).then(res => setAccounts(res.content));
+    listAccounts({ size: 100 }).then((res) => setAccounts(res.content));
   }, []);
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export function TransferListPage() {
     fetchTransfers();
   };
 
-  const accountOptions = accounts.map(a => ({ value: String(a.id), label: a.name }));
+  const accountOptions = accounts.map((a) => ({ value: String(a.id), label: a.name }));
 
   if (isLoading) {
     return (
@@ -94,7 +94,10 @@ export function TransferListPage() {
           options={accountOptions}
           placeholder="All accounts"
           value={accountFilter}
-          onChange={(e) => { setAccountFilter(e.target.value); setPage(0); }}
+          onChange={(e) => {
+            setAccountFilter(e.target.value);
+            setPage(0);
+          }}
         />
       </div>
 
@@ -117,8 +120,7 @@ export function TransferListPage() {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     From
                   </th>
-                  <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                  </th>
+                  <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"></th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                     To
                   </th>
@@ -131,7 +133,7 @@ export function TransferListPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {transfers.map(t => (
+                {transfers.map((t) => (
                   <tr
                     key={t.id}
                     className="hover:bg-gray-50 dark:hover:bg-gray-700/50 cursor-pointer transition-colors"
@@ -166,7 +168,7 @@ export function TransferListPage() {
               <Button
                 variant="secondary"
                 disabled={page === 0}
-                onClick={() => setPage(p => p - 1)}
+                onClick={() => setPage((p) => p - 1)}
               >
                 Previous
               </Button>
@@ -176,7 +178,7 @@ export function TransferListPage() {
               <Button
                 variant="secondary"
                 disabled={page >= totalPages - 1}
-                onClick={() => setPage(p => p + 1)}
+                onClick={() => setPage((p) => p + 1)}
               >
                 Next
               </Button>

@@ -22,8 +22,12 @@ export function DashboardPage() {
   const [recentTransactions, setRecentTransactions] = useState<TransactionResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [categoryData, setCategoryData] = useState<{ name: string; amount: number; percentage: number }[]>([]);
-  const [monthlyData, setMonthlyData] = useState<{ month: string; income: number; expense: number }[]>([]);
+  const [categoryData, setCategoryData] = useState<
+    { name: string; amount: number; percentage: number }[]
+  >([]);
+  const [monthlyData, setMonthlyData] = useState<
+    { month: string; income: number; expense: number }[]
+  >([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -117,15 +121,14 @@ export function DashboardPage() {
         <RecentTransactionsCard transactions={recentTransactions} isLoading={isLoading} />
         <TopCategoriesCard transactions={monthlyTransactions} isLoading={isLoading} />
       </div>
-      
+
       {/* Charts Section */}
       <div className="mt-8">
-        <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">Financial Overview</h2>
+        <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+          Financial Overview
+        </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <ChartContainer
-            title="Category Breakdown (Current Month)"
-            isLoading={isLoading}
-          >
+          <ChartContainer title="Category Breakdown (Current Month)" isLoading={isLoading}>
             <CategoryPieChart
               data={categoryData}
               isLoading={isLoading}
@@ -134,14 +137,8 @@ export function DashboardPage() {
               }}
             />
           </ChartContainer>
-          <ChartContainer
-            title="Monthly Income vs Expense (Last 6 Months)"
-            isLoading={isLoading}
-          >
-            <MonthlyBarChart
-              data={monthlyData}
-              isLoading={isLoading}
-            />
+          <ChartContainer title="Monthly Income vs Expense (Last 6 Months)" isLoading={isLoading}>
+            <MonthlyBarChart data={monthlyData} isLoading={isLoading} />
           </ChartContainer>
         </div>
       </div>

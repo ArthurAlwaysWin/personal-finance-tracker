@@ -28,12 +28,7 @@ export function ConfirmDialog({
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">{title}</h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{message}</p>
         <div className="flex gap-3 w-full">
-          <Button
-            variant="secondary"
-            className="flex-1"
-            onClick={onClose}
-            disabled={isLoading}
-          >
+          <Button variant="secondary" className="flex-1" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>
           <Button

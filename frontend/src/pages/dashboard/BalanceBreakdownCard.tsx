@@ -23,7 +23,9 @@ export function BalanceBreakdownCard({ balancesByCurrency, isLoading }: BalanceB
         <div className="mt-3 space-y-2">
           {entries.map(([currency, amount]) => (
             <div key={currency} className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{currency}</span>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                {currency}
+              </span>
               <span className="text-sm tabular-nums text-gray-900 dark:text-gray-100">
                 {new Intl.NumberFormat('en-AU', {
                   style: 'currency',

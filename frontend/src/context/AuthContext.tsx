@@ -62,7 +62,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const token = localStorage.getItem('accessToken');
     if (token) {
-      authApi.getMe()
+      authApi
+        .getMe()
         .then((user: UserResponse) => {
           dispatch({ type: 'RESTORE_SESSION', payload: { user, accessToken: token } });
         })

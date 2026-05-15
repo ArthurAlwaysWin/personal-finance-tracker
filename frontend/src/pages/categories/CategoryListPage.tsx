@@ -37,7 +37,7 @@ export function CategoryListPage() {
     if (!deletingCategory) return;
     try {
       await deleteCategory(deletingCategory.id);
-      setCategories(prev => prev.filter(c => c.id !== deletingCategory.id));
+      setCategories((prev) => prev.filter((c) => c.id !== deletingCategory.id));
       addToast('Category deleted successfully', 'success');
       setDeletingCategory(null);
     } catch (error) {
@@ -50,8 +50,8 @@ export function CategoryListPage() {
     fetchCategories();
   };
 
-  const incomeCategories = categories.filter(c => c.type === 'INCOME');
-  const expenseCategories = categories.filter(c => c.type === 'EXPENSE');
+  const incomeCategories = categories.filter((c) => c.type === 'INCOME');
+  const expenseCategories = categories.filter((c) => c.type === 'EXPENSE');
 
   if (isLoading) {
     return (

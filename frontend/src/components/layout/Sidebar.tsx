@@ -1,5 +1,14 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, ArrowRightLeft, Wallet, Tag, PiggyBank, DollarSign, LogOut } from 'lucide-react';
+import {
+  LayoutDashboard,
+  ArrowLeftRight,
+  ArrowRightLeft,
+  Wallet,
+  Tag,
+  PiggyBank,
+  DollarSign,
+  LogOut,
+} from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { ThemeToggle } from '../shared/ThemeToggle';
 
@@ -26,7 +35,9 @@ export function Sidebar() {
     <aside className="hidden md:flex md:flex-col md:fixed md:inset-y-0 w-60 bg-gray-100 dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
       <div className="flex flex-col h-full">
         <div className="px-4 py-6">
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Finance Tracker</h1>
+          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+            Finance Tracker
+          </h1>
         </div>
 
         <nav className="flex-1 px-3 space-y-1">

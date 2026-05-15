@@ -9,13 +9,7 @@ interface EmptyStateProps {
   onCtaClick?: () => void;
 }
 
-export function EmptyState({
-  icon,
-  heading,
-  body,
-  ctaLabel,
-  onCtaClick,
-}: EmptyStateProps) {
+export function EmptyState({ icon, heading, body, ctaLabel, onCtaClick }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
       {icon && <div className="text-gray-400 dark:text-gray-500 mb-4 h-12 w-12">{icon}</div>}

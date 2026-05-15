@@ -9,10 +9,10 @@ interface MonthlySummaryCardProps {
 
 export function MonthlySummaryCard({ transactions, isLoading }: MonthlySummaryCardProps) {
   const income = transactions
-    .filter(t => t.type === 'INCOME')
+    .filter((t) => t.type === 'INCOME')
     .reduce((sum, t) => sum + t.amount, 0);
   const expense = transactions
-    .filter(t => t.type === 'EXPENSE')
+    .filter((t) => t.type === 'EXPENSE')
     .reduce((sum, t) => sum + t.amount, 0);
   const net = income - expense;
 

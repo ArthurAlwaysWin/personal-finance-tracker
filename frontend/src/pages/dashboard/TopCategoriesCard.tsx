@@ -10,12 +10,9 @@ interface TopCategoriesCardProps {
 export function TopCategoriesCard({ transactions, isLoading }: TopCategoriesCardProps) {
   const categoryTotals = new Map<string, number>();
   transactions
-    .filter(t => t.type === 'EXPENSE')
-    .forEach(t => {
-      categoryTotals.set(
-        t.categoryName,
-        (categoryTotals.get(t.categoryName) || 0) + t.amount
-      );
+    .filter((t) => t.type === 'EXPENSE')
+    .forEach((t) => {
+      categoryTotals.set(t.categoryName, (categoryTotals.get(t.categoryName) || 0) + t.amount);
     });
   const sorted = Array.from(categoryTotals.entries())
     .sort((a, b) => b[1] - a[1])
@@ -31,7 +28,9 @@ export function TopCategoriesCard({ transactions, isLoading }: TopCategoriesCard
           <Skeleton variant="rect" className="h-10 w-full" />
         </div>
       ) : sorted.length === 0 ? (
-        <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-8">No expenses this month</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-8">
+          No expenses this month
+        </p>
       ) : (
         <div>
           {sorted.map(([name, total], index) => (

@@ -47,7 +47,7 @@ export function TransactionListPage() {
     clearFilter,
     clearAllFilters,
     getActiveFilters,
-    setPage
+    setPage,
   } = useTransactionSearch();
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export function TransactionListPage() {
       try {
         const [categoriesData, accountsData] = await Promise.all([
           listCategories({ size: 100 }),
-          listAccounts({ size: 100 })
+          listAccounts({ size: 100 }),
         ]);
         setCategories(categoriesData.content);
         setAccounts(accountsData.content);
@@ -150,15 +150,12 @@ export function TransactionListPage() {
       </div>
 
       <div className="flex items-center gap-4">
-        <TransactionSearchBar
-          value={searchParams.query ?? ''}
-          onChange={updateSearch}
-        />
+        <TransactionSearchBar value={searchParams.query ?? ''} onChange={updateSearch} />
         <TransactionFilterPanel
           filters={searchParams}
           onFilterChange={updateFilter}
-          categories={categories.map(c => ({ id: c.id, name: c.name }))}
-          accounts={accounts.map(a => ({ id: a.id, name: a.name }))}
+          categories={categories.map((c) => ({ id: c.id, name: c.name }))}
+          accounts={accounts.map((a) => ({ id: a.id, name: a.name }))}
         />
       </div>
 
@@ -178,10 +175,10 @@ export function TransactionListPage() {
       ) : (
         <>
           <div className="space-y-1">
-            {sortedDates.map(date => (
+            {sortedDates.map((date) => (
               <div key={date}>
                 <DateGroupHeader date={date} />
-                {grouped[date].map(t => (
+                {grouped[date].map((t) => (
                   <TransactionRow
                     key={t.id}
                     transaction={t}

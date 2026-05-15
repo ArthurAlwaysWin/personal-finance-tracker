@@ -45,8 +45,8 @@ export function TransactionFormModal({
 
   useEffect(() => {
     if (isOpen) {
-      listAccounts({ size: 100 }).then(res => setAccounts(res.content));
-      listCategories({ size: 100 }).then(res => setCategories(res.content));
+      listAccounts({ size: 100 }).then((res) => setAccounts(res.content));
+      listCategories({ size: 100 }).then((res) => setCategories(res.content));
     }
   }, [isOpen]);
 
@@ -105,7 +105,7 @@ export function TransactionFormModal({
     }
   };
 
-  const filteredCategories = categories.filter(c => c.type === watchedType);
+  const filteredCategories = categories.filter((c) => c.type === watchedType);
 
   return (
     <Modal
@@ -142,7 +142,7 @@ export function TransactionFormModal({
           label="Category"
           id="categoryId"
           error={errors.categoryId?.message}
-          options={filteredCategories.map(c => ({
+          options={filteredCategories.map((c) => ({
             value: String(c.id),
             label: c.name,
           }))}
@@ -154,7 +154,7 @@ export function TransactionFormModal({
           label="Account"
           id="accountId"
           error={errors.accountId?.message}
-          options={accounts.map(a => ({
+          options={accounts.map((a) => ({
             value: String(a.id),
             label: a.name,
           }))}
@@ -187,12 +187,7 @@ export function TransactionFormModal({
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            className="flex-1"
-            isLoading={isSubmitting}
-          >
+          <Button type="submit" variant="primary" className="flex-1" isLoading={isSubmitting}>
             Save
           </Button>
         </div>

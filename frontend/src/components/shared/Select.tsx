@@ -46,7 +46,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {error && <p className="text-red-600 dark:text-red-400 text-xs mt-1">{error}</p>}
       </div>
     );
-  },
+  }
 );
 
 Select.displayName = 'Select';

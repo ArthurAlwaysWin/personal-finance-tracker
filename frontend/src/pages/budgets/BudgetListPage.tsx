@@ -100,7 +100,10 @@ export function BudgetListPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+            <div
+              key={i}
+              className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4"
+            >
               <Skeleton variant="text" className="h-4 w-24 mb-3" />
               <Skeleton variant="text" className="h-6 w-32 mb-2" />
               <Skeleton variant="rect" className="h-2 w-full mb-2" />

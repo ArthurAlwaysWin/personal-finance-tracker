@@ -21,83 +21,83 @@ export default function App() {
         <AuthProvider>
           <BrowserRouter>
             <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route
-              path="/"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <DashboardPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/transactions"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <TransactionListPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/accounts"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <AccountListPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/categories"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <CategoryListPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/budgets"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <BudgetListPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/transfers"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <TransferListPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/exchange-rates"
-              element={
-                <PrivateRoute>
-                  <AppLayout>
-                    <ExchangeRateListPage />
-                  </AppLayout>
-                </PrivateRoute>
-              }
-            />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </ThemeProvider>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route
+                path="/"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <DashboardPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/transactions"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <TransactionListPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/accounts"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <AccountListPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/categories"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <CategoryListPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/budgets"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <BudgetListPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/transfers"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <TransferListPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/exchange-rates"
+                element={
+                  <PrivateRoute>
+                    <AppLayout>
+                      <ExchangeRateListPage />
+                    </AppLayout>
+                  </PrivateRoute>
+                }
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

@@ -11,7 +11,11 @@ interface TransferPairDetailModalProps {
   onClose: () => void;
 }
 
-export function TransferPairDetailModal({ transferId, isOpen, onClose }: TransferPairDetailModalProps) {
+export function TransferPairDetailModal({
+  transferId,
+  isOpen,
+  onClose,
+}: TransferPairDetailModalProps) {
   const [pair, setPair] = useState<TransferPairResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -19,7 +23,7 @@ export function TransferPairDetailModal({ transferId, isOpen, onClose }: Transfe
     if (isOpen && transferId) {
       setIsLoading(true);
       getTransferPair(transferId)
-        .then(res => setPair(res))
+        .then((res) => setPair(res))
         .finally(() => setIsLoading(false));
     } else {
       setPair(null);
@@ -51,8 +55,8 @@ export function TransferPairDetailModal({ transferId, isOpen, onClose }: Transfe
                   {pair.debitTransaction.accountName}
                 </p>
                 <p className="text-gray-900 dark:text-gray-100">
-                  <span className="text-gray-500 dark:text-gray-400">Amount:</span>{' '}
-                  -${pair.debitTransaction.amount.toFixed(2)}
+                  <span className="text-gray-500 dark:text-gray-400">Amount:</span> -$
+                  {pair.debitTransaction.amount.toFixed(2)}
                 </p>
                 <p className="text-gray-900 dark:text-gray-100">
                   <span className="text-gray-500 dark:text-gray-400">Date:</span>{' '}
@@ -77,8 +81,8 @@ export function TransferPairDetailModal({ transferId, isOpen, onClose }: Transfe
                   {pair.creditTransaction.accountName}
                 </p>
                 <p className="text-gray-900 dark:text-gray-100">
-                  <span className="text-gray-500 dark:text-gray-400">Amount:</span>{' '}
-                  +${pair.creditTransaction.amount.toFixed(2)}
+                  <span className="text-gray-500 dark:text-gray-400">Amount:</span> +$
+                  {pair.creditTransaction.amount.toFixed(2)}
                 </p>
                 <p className="text-gray-900 dark:text-gray-100">
                   <span className="text-gray-500 dark:text-gray-400">Date:</span>{' '}

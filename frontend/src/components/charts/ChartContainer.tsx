@@ -18,7 +18,9 @@ export function ChartContainer({
   className = '',
 }: ChartContainerProps) {
   return (
-    <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 ${className}`}>
+    <div
+      className={`bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 ${className}`}
+    >
       <div className="mb-4">
         <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">{title}</h3>
         {description && (

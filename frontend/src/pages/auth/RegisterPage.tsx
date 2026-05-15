@@ -52,7 +52,7 @@ export function RegisterPage() {
       setServerError(
         axios.isAxiosError(err) && err.response?.data?.message
           ? err.response.data.message
-          : 'Registration failed. Please try again.',
+          : 'Registration failed. Please try again.'
       );
     }
   };
@@ -62,9 +62,7 @@ export function RegisterPage() {
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 w-full max-w-sm">
         <h1 className="text-xl font-semibold text-gray-900 mb-6">Create Account</h1>
 
-        {serverError && (
-          <p className="text-red-600 text-sm mb-4">{serverError}</p>
-        )}
+        {serverError && <p className="text-red-600 text-sm mb-4">{serverError}</p>}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <Input
@@ -122,8 +120,7 @@ export function RegisterPage() {
             error={errors.confirmPassword?.message}
             {...register('confirmPassword', {
               required: 'Please confirm your password',
-              validate: (value) =>
-                value === password || 'Passwords do not match',
+              validate: (value) => value === password || 'Passwords do not match',
             })}
           />
 

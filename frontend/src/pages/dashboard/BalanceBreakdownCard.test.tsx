@@ -4,9 +4,7 @@ import { BalanceBreakdownCard } from './BalanceBreakdownCard';
 
 describe('BalanceBreakdownCard', () => {
   it('renders loading skeleton when isLoading is true', () => {
-    const { container } = render(
-      <BalanceBreakdownCard balancesByCurrency={{}} isLoading={true} />
-    );
+    const { container } = render(<BalanceBreakdownCard balancesByCurrency={{}} isLoading={true} />);
     expect(container.querySelector('.animate-pulse')).toBeInTheDocument();
   });
 

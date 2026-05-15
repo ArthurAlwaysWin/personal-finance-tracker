@@ -38,7 +38,7 @@ export function AccountListPage() {
     if (!deletingAccount) return;
     try {
       await deleteAccount(deletingAccount.id);
-      setAccounts(prev => prev.filter(a => a.id !== deletingAccount.id));
+      setAccounts((prev) => prev.filter((a) => a.id !== deletingAccount.id));
       addToast('Account deleted successfully', 'success');
       setDeletingAccount(null);
     } catch (error) {
@@ -107,7 +107,7 @@ export function AccountListPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {accounts.map(account => (
+        {accounts.map((account) => (
           <AccountCard
             key={account.id}
             account={account}

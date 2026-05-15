@@ -6,7 +6,11 @@ import { Input } from '../../components/shared/Input';
 import { Button } from '../../components/shared/Button';
 import { useToast } from '../../components/shared/ToastContainer';
 import { createExchangeRate, updateExchangeRate } from '../../api/exchangeRates';
-import type { ExchangeRateResponse, CreateExchangeRateRequest, UpdateExchangeRateRequest } from '../../types/exchangeRate';
+import type {
+  ExchangeRateResponse,
+  CreateExchangeRateRequest,
+  UpdateExchangeRateRequest,
+} from '../../types/exchangeRate';
 
 interface ExchangeRateFormModalProps {
   isOpen: boolean;
@@ -26,7 +30,12 @@ interface EditFormValues {
   active: boolean;
 }
 
-export function ExchangeRateFormModal({ isOpen, onClose, onSuccess, editRate }: ExchangeRateFormModalProps) {
+export function ExchangeRateFormModal({
+  isOpen,
+  onClose,
+  onSuccess,
+  editRate,
+}: ExchangeRateFormModalProps) {
   const { addToast } = useToast();
   const isEdit = !!editRate;
 
@@ -86,13 +95,20 @@ export function ExchangeRateFormModal({ isOpen, onClose, onSuccess, editRate }: 
           setError(field as any, { message: message as string });
         });
       } else {
-        addToast(`Failed to ${isEdit ? 'update' : 'create'} exchange rate. Please try again.`, 'error');
+        addToast(
+          `Failed to ${isEdit ? 'update' : 'create'} exchange rate. Please try again.`,
+          'error'
+        );
       }
     }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={isEdit ? 'Edit Exchange Rate' : 'New Exchange Rate'}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={isEdit ? 'Edit Exchange Rate' : 'New Exchange Rate'}
+    >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {!isEdit && (
           <>
@@ -101,11 +117,14 @@ export function ExchangeRateFormModal({ isOpen, onClose, onSuccess, editRate }: 
               id="fromCurrency"
               placeholder="AUD"
               error={(errors as any).fromCurrency?.message}
-              {...register('fromCurrency' as any, {
-                required: 'Source currency is required',
-                minLength: { value: 3, message: 'Must be 3 characters' },
-                maxLength: { value: 3, message: 'Must be 3 characters' },
-              } as any)}
+              {...register(
+                'fromCurrency' as any,
+                {
+                  required: 'Source currency is required',
+                  minLength: { value: 3, message: 'Must be 3 characters' },
+                  maxLength: { value: 3, message: 'Must be 3 characters' },
+                } as any
+              )}
             />
 
             <Input
@@ -113,11 +132,14 @@ export function ExchangeRateFormModal({ isOpen, onClose, onSuccess, editRate }: 
               id="toCurrency"
               placeholder="CNY"
               error={(errors as any).toCurrency?.message}
-              {...register('toCurrency' as any, {
-                required: 'Target currency is required',
-                minLength: { value: 3, message: 'Must be 3 characters' },
-                maxLength: { value: 3, message: 'Must be 3 characters' },
-              } as any)}
+              {...register(
+                'toCurrency' as any,
+                {
+                  required: 'Target currency is required',
+                  minLength: { value: 3, message: 'Must be 3 characters' },
+                  maxLength: { value: 3, message: 'Must be 3 characters' },
+                } as any
+              )}
             />
           </>
         )}
@@ -128,11 +150,14 @@ export function ExchangeRateFormModal({ isOpen, onClose, onSuccess, editRate }: 
           type="number"
           step="0.000001"
           error={(errors as any).rate?.message}
-          {...register('rate' as any, {
-            required: 'Rate is required',
-            min: { value: 0.000001, message: 'Rate must be greater than 0' },
-            valueAsNumber: true,
-          } as any)}
+          {...register(
+            'rate' as any,
+            {
+              required: 'Rate is required',
+              min: { value: 0.000001, message: 'Rate must be greater than 0' },
+              valueAsNumber: true,
+            } as any
+          )}
         />
 
         {isEdit && (
@@ -159,12 +184,7 @@ export function ExchangeRateFormModal({ isOpen, onClose, onSuccess, editRate }: 
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            className="flex-1"
-            isLoading={isSubmitting}
-          >
+          <Button type="submit" variant="primary" className="flex-1" isLoading={isSubmitting}>
             {isEdit ? 'Update Rate' : 'Create Rate'}
           </Button>
         </div>

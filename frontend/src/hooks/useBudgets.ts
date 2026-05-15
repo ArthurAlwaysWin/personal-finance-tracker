@@ -25,8 +25,7 @@ export function useUpdateBudget() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateBudgetRequest }) =>
-      updateBudget(id, data),
+    mutationFn: ({ id, data }: { id: number; data: UpdateBudgetRequest }) => updateBudget(id, data),
     onSuccess: (updatedBudget) => {
       queryClient.invalidateQueries({ queryKey: ['budgets', updatedBudget.yearMonth] });
     },

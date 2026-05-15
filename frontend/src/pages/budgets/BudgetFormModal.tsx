@@ -39,7 +39,7 @@ export function BudgetFormModal({
 
   useEffect(() => {
     if (isOpen) {
-      listCategories({ type: 'EXPENSE', size: 100 }).then(res => setCategories(res.content));
+      listCategories({ type: 'EXPENSE', size: 100 }).then((res) => setCategories(res.content));
     }
   }, [isOpen]);
 
@@ -86,17 +86,13 @@ export function BudgetFormModal({
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={budget ? 'Edit Budget' : 'Add Budget'}
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title={budget ? 'Edit Budget' : 'Add Budget'}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <Select
           label="Category"
           id="categoryId"
           error={errors.categoryId?.message}
-          options={categories.map(c => ({
+          options={categories.map((c) => ({
             value: String(c.id),
             label: c.name,
           }))}
@@ -137,12 +133,7 @@ export function BudgetFormModal({
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            className="flex-1"
-            isLoading={isSubmitting}
-          >
+          <Button type="submit" variant="primary" className="flex-1" isLoading={isSubmitting}>
             Save
           </Button>
         </div>

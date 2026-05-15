@@ -37,10 +37,7 @@ export function Modal({
 
   return createPortal(
     <div className="fixed inset-0 z-50">
-      <div
-        className="fixed inset-0 bg-black/50"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-black/50" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4">
         <div
           className={[
@@ -53,9 +50,7 @@ export function Modal({
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
               {title && (
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                  {title}
-                </h2>
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{title}</h2>
               )}
               <button
                 onClick={onClose}
@@ -70,6 +65,6 @@ export function Modal({
         </div>
       </div>
     </div>,
-    document.body,
+    document.body
   );
 }

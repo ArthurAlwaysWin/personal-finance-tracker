@@ -6,11 +6,7 @@ interface AmountDisplayProps {
   currency?: string;
 }
 
-export function AmountDisplay({
-  amount,
-  type,
-  currency = 'CNY',
-}: AmountDisplayProps) {
+export function AmountDisplay({ amount, type, currency = 'CNY' }: AmountDisplayProps) {
   const formatted = new Intl.NumberFormat('zh-CN', {
     style: 'currency',
     currency,

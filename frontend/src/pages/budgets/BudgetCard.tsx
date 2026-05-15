@@ -18,10 +18,17 @@ export function BudgetCard({ budget, onEdit, onDelete }: BudgetCardProps) {
 
   const getWarningIcon = () => {
     if (progressPercentage >= 100) {
-      return <AlertTriangle className="h-4 w-4 text-red-600 animate-pulse" aria-label="Over budget" />;
+      return (
+        <AlertTriangle className="h-4 w-4 text-red-600 animate-pulse" aria-label="Over budget" />
+      );
     }
     if (progressPercentage >= 80) {
-      return <AlertTriangle className="h-4 w-4 text-yellow-500 animate-pulse" aria-label="Approaching budget limit" />;
+      return (
+        <AlertTriangle
+          className="h-4 w-4 text-yellow-500 animate-pulse"
+          aria-label="Approaching budget limit"
+        />
+      );
     }
     return null;
   };
@@ -43,9 +50,7 @@ export function BudgetCard({ budget, onEdit, onDelete }: BudgetCardProps) {
       </div>
 
       <div className="mb-2">
-        <span className="text-lg font-semibold tabular-nums">
-          {formatCurrency(spent)}
-        </span>
+        <span className="text-lg font-semibold tabular-nums">{formatCurrency(spent)}</span>
         <span className="text-sm text-gray-500"> / {formatCurrency(amount)}</span>
       </div>
 
@@ -59,7 +64,9 @@ export function BudgetCard({ budget, onEdit, onDelete }: BudgetCardProps) {
       <div className="flex items-center justify-between text-xs text-gray-500">
         <span>{progressPercentage.toFixed(1)}% used</span>
         <span>
-          {remaining >= 0 ? `${formatCurrency(remaining)} remaining` : `${formatCurrency(Math.abs(remaining))} over budget`}
+          {remaining >= 0
+            ? `${formatCurrency(remaining)} remaining`
+            : `${formatCurrency(Math.abs(remaining))} over budget`}
         </span>
       </div>
 

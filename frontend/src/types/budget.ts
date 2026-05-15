@@ -2,8 +2,8 @@ export interface BudgetResponse {
   id: number;
   categoryId: number;
   categoryName: string;
-  yearMonth: string;  // "YYYY-MM"
-  amount: number;     // BigDecimal serialized as number
+  yearMonth: string; // "YYYY-MM"
+  amount: number; // BigDecimal serialized as number
   spent: number;
   remaining: number;
   progressPercentage: number;

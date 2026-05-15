@@ -29,10 +29,10 @@ export function Toast({ id, message, type, onDismiss }: ToastProps) {
       className={[
         'bg-white dark:bg-gray-800 shadow-lg rounded-r-lg px-4 py-3 flex items-center gap-3 min-w-[300px] max-w-[400px]',
         'border-l-4 transition-all duration-300 ease-in-out',
-        type === 'success' ? 'border-green-600 dark:border-green-500' : 'border-red-600 dark:border-red-500',
-        isVisible
-          ? 'opacity-100 translate-x-0'
-          : 'opacity-0 translate-x-full',
+        type === 'success'
+          ? 'border-green-600 dark:border-green-500'
+          : 'border-red-600 dark:border-red-500',
+        isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full',
       ].join(' ')}
     >
       <p className="flex-1 text-sm text-gray-700 dark:text-gray-300">{message}</p>

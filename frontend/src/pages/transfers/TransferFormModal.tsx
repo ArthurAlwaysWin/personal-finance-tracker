@@ -34,7 +34,7 @@ export function TransferFormModal({ isOpen, onClose, onSaved }: TransferFormModa
 
   useEffect(() => {
     if (isOpen) {
-      listAccounts({ size: 100 }).then(res => setAccounts(res.content));
+      listAccounts({ size: 100 }).then((res) => setAccounts(res.content));
     }
   }, [isOpen]);
 
@@ -72,10 +72,10 @@ export function TransferFormModal({ isOpen, onClose, onSaved }: TransferFormModa
     }
   };
 
-  const accountOptions = accounts.map(a => ({ value: String(a.id), label: a.name }));
+  const accountOptions = accounts.map((a) => ({ value: String(a.id), label: a.name }));
   const destinationOptions = accounts
-    .filter(a => a.id !== Number(sourceAccountId))
-    .map(a => ({ value: String(a.id), label: a.name }));
+    .filter((a) => a.id !== Number(sourceAccountId))
+    .map((a) => ({ value: String(a.id), label: a.name }));
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="New Transfer">
@@ -128,12 +128,7 @@ export function TransferFormModal({ isOpen, onClose, onSaved }: TransferFormModa
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            className="flex-1"
-            isLoading={isSubmitting}
-          >
+          <Button type="submit" variant="primary" className="flex-1" isLoading={isSubmitting}>
             Create Transfer
           </Button>
         </div>

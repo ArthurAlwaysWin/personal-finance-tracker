@@ -7,7 +7,11 @@ interface TransactionSearchBarProps {
   placeholder?: string;
 }
 
-export function TransactionSearchBar({ value, onChange, placeholder = 'Search transactions...' }: TransactionSearchBarProps) {
+export function TransactionSearchBar({
+  value,
+  onChange,
+  placeholder = 'Search transactions...',
+}: TransactionSearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

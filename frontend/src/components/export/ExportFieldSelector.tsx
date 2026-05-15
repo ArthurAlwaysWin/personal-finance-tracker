@@ -10,7 +10,7 @@ export function ExportFieldSelector({ selectedFields, onChange }: ExportFieldSel
 
   const toggleField = (field: ExportableField) => {
     if (selectedFields.includes(field)) {
-      onChange(selectedFields.filter(f => f !== field));
+      onChange(selectedFields.filter((f) => f !== field));
     } else {
       onChange([...selectedFields, field]);
     }
@@ -20,14 +20,16 @@ export function ExportFieldSelector({ selectedFields, onChange }: ExportFieldSel
     if (allSelected) {
       onChange([]);
     } else {
-      onChange(EXPORTABLE_FIELDS.map(f => f.value));
+      onChange(EXPORTABLE_FIELDS.map((f) => f.value));
     }
   };
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Fields to export</label>
+        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          Fields to export
+        </label>
         <button
           type="button"
           onClick={toggleAll}

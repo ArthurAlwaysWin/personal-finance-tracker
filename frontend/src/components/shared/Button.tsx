@@ -12,12 +12,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-600',
+  primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-600',
   secondary:
     'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 focus:ring-blue-600',
-  destructive:
-    'bg-red-600 text-white hover:bg-red-700 focus:ring-red-600',
+  destructive: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-600',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -36,7 +34,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       ...props
     },
-    ref,
+    ref
   ) => {
     const isDisabled = disabled || isLoading;
 
@@ -61,7 +59,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {children}
       </button>
     );
-  },
+  }
 );
 
 Button.displayName = 'Button';

@@ -27,7 +27,9 @@ describe('CategoryPieChart', () => {
 
   it('calls onCategoryClick when a slice is clicked', () => {
     const onCategoryClick = vi.fn();
-    render(<CategoryPieChart data={mockData} isLoading={false} onCategoryClick={onCategoryClick} />);
+    render(
+      <CategoryPieChart data={mockData} isLoading={false} onCategoryClick={onCategoryClick} />
+    );
     // The chart renders but click testing requires more complex setup with SVG elements
     expect(onCategoryClick).not.toHaveBeenCalled();
   });

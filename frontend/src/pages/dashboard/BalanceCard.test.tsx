@@ -14,7 +14,9 @@ describe('BalanceCard', () => {
   });
 
   it('shows skeleton when loading', () => {
-    const { container } = render(<BalanceCard totalBalanceAUD="0" accountCount={0} isLoading={true} />);
+    const { container } = render(
+      <BalanceCard totalBalanceAUD="0" accountCount={0} isLoading={true} />
+    );
     expect(container.querySelector('.animate-pulse')).toBeInTheDocument();
   });
 });

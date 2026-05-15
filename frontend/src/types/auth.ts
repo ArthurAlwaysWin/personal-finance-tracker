@@ -34,7 +34,10 @@ export interface AuthState {
 }
 
 export type AuthAction =
-  | { type: 'LOGIN_SUCCESS'; payload: { user: UserResponse; accessToken: string; refreshToken: string } }
+  | {
+      type: 'LOGIN_SUCCESS';
+      payload: { user: UserResponse; accessToken: string; refreshToken: string };
+    }
   | { type: 'LOGOUT' }
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'RESTORE_SESSION'; payload: { user: UserResponse; accessToken: string } };

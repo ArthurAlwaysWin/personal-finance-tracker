@@ -30,7 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {error && <p className="text-red-600 dark:text-red-400 text-xs mt-1">{error}</p>}
       </div>
     );
-  },
+  }
 );
 
 Input.displayName = 'Input';
