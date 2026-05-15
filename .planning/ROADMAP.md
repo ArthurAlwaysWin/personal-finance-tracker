@@ -37,7 +37,7 @@
 
 - [x] **Phase 10: Transfer Frontend UI** — Wire transfer creation, history, and pair views to existing backend — completed 2026-05-15
 - [x] **Phase 11: Exchange Rate Frontend UI** — Build exchange rate management page — completed 2026-05-15
-- [ ] **Phase 12: Dashboard API Wiring** — Connect dashboard to /api/dashboard for real multi-currency data
+- [x] **Phase 12: Dashboard API Wiring** — Connect dashboard to /api/dashboard for real multi-currency data — completed 2026-05-15
 - [ ] **Phase 13: Dark Mode & Chart Fixes** — Fix 4 components' dark mode + real chart data + click-to-filter
 
 </details>
@@ -69,7 +69,7 @@
 **Success Criteria** (what must be TRUE):
   1. Dashboard displays total balance converted to AUD using /api/dashboard response (not local calculation)
   2. Dashboard shows balance breakdown by currency (each currency's total displayed separately)
-**Plans**: TBD
+**Plans**: 2/2 complete
 
 ### Phase 13: Dark Mode & Chart Fixes
 **Goal**: All components render correctly in dark mode and charts display real data
@@ -96,5 +96,5 @@
 | 9. Frontend Experience Enhancements | v1.1 | 2/2 | Complete | 2026-05-13 |
 | 10. Transfer Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
 | 11. Exchange Rate Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
-| 12. Dashboard API Wiring | v1.1.1 | 0/TBD | Not started | - |
+| 12. Dashboard API Wiring | v1.1.1 | 2/2 | Complete | 2026-05-15 |
 | 13. Dark Mode & Chart Fixes | v1.1.1 | 0/TBD | Not started | - |

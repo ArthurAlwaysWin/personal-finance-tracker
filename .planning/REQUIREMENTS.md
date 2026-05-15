@@ -25,8 +25,8 @@ Backend APIs exist (ExchangeRateController, ExchangeRateService). Frontend wirin
 
 Backend API exists (DashboardController, DashboardService). Frontend doesn't call it.
 
-- [ ] **FIX-07**: Dashboard displays total balance converted to AUD using /api/dashboard
-- [ ] **FIX-08**: Dashboard shows balance breakdown by currency
+- [x] **FIX-07**: Dashboard displays total balance converted to AUD using /api/dashboard
+- [x] **FIX-08**: Dashboard shows balance breakdown by currency
 
 ### Dark Mode Fixes
 
@@ -63,8 +63,8 @@ MonthlyBarChart uses mock random data. Click-to-filter doesn't pre-populate.
 | FIX-04 | Phase 11 | Complete |
 | FIX-05 | Phase 11 | Complete |
 | FIX-06 | Phase 11 | Complete |
-| FIX-07 | Phase 12 | Pending |
-| FIX-08 | Phase 12 | Pending |
+| FIX-07 | Phase 12 | Complete |
+| FIX-08 | Phase 12 | Complete |
 | FIX-09 | Phase 13 | Pending |
 | FIX-10 | Phase 13 | Pending |
 | FIX-11 | Phase 13 | Pending |

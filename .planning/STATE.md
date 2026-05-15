@@ -1,6 +1,6 @@
 # Project State: Personal Finance Tracker
 
-**Last updated:** 2026-05-15 (Phase 11 complete)
+**Last updated:** 2026-05-15 (Phase 12 complete)
 
 ## Project Reference
 
@@ -14,8 +14,8 @@
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.1.1 Deferred Items Fix |
-| **Status** | Phase 11 complete — proceeding to Phase 12 |
-| **Progress** | ██████░░░░ 50% |
+| **Status** | Phase 12 complete — proceeding to Phase 13 |
+| **Progress** | ████████░░ 75% |
 
 ## Roadmap Progress
 
@@ -24,7 +24,7 @@
 [x] Phase 6-9: v1.1 Feature Enhancements (shipped 2026-05-13)
 [x] Phase 10: Transfer Frontend UI (completed 2026-05-15)
 [x] Phase 11: Exchange Rate Frontend UI (completed 2026-05-15)
-[ ] Phase 12: Dashboard API Wiring (not started)
+[x] Phase 12: Dashboard API Wiring (completed 2026-05-15)
 [ ] Phase 13: Dark Mode & Chart Fixes (not started)
 ```
 
@@ -68,10 +68,10 @@
 ### Last Session
 
 - **Date:** 2026-05-15
-- **Activity:** Phase 11 Exchange Rate Frontend UI — complete
-- **Outcome:** Exchange rate list page, create/edit form modal, routing and navigation all wired
+- **Activity:** Phase 12 Dashboard API Wiring — complete
+- **Outcome:** Dashboard now uses /api/dashboard for real multi-currency balance, new BalanceBreakdownCard shows currency breakdown
 
 ### Next Session
 
-- **Recommended action:** Proceed to Phase 12: Dashboard API Wiring
-- **Status:** Ready to plan Phase 12
+- **Recommended action:** Proceed to Phase 13: Dark Mode & Chart Fixes
+- **Status:** Ready to plan Phase 13
