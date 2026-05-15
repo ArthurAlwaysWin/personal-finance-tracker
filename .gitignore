@@ -20,3 +20,7 @@ logs/
 # Environment
 .env
 .env.local
+
+# Local/generated GSD artifacts
+False
+.planning/phases/*/*-SUMMARY.md
