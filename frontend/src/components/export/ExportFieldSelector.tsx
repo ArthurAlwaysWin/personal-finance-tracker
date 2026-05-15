@@ -27,7 +27,7 @@ export function ExportFieldSelector({ selectedFields, onChange }: ExportFieldSel
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-gray-700">Fields to export</label>
+        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Fields to export</label>
         <button
           type="button"
           onClick={toggleAll}
@@ -40,7 +40,7 @@ export function ExportFieldSelector({ selectedFields, onChange }: ExportFieldSel
         {EXPORTABLE_FIELDS.map(({ value, label }) => (
           <label
             key={value}
-            className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50 cursor-pointer"
+            className="flex items-center gap-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
           >
             <input
               type="checkbox"
@@ -48,7 +48,7 @@ export function ExportFieldSelector({ selectedFields, onChange }: ExportFieldSel
               onChange={() => toggleField(value)}
               className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
             />
-            <span className="text-sm text-gray-700">{label}</span>
+            <span className="text-sm text-gray-700 dark:text-gray-300">{label}</span>
           </label>
         ))}
       </div>
