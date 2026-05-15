@@ -126,10 +126,6 @@ npm run build
 │   ├── src/api/            # API client functions
 │   ├── src/hooks/          # Custom React hooks
 │   └── src/types/          # TypeScript interfaces
-├── .planning/               # Project planning artifacts
-│   ├── PROJECT.md          # Project context
-│   ├── ROADMAP.md          # Phase roadmap
-│   └── phases/             # Phase execution history
 └── docker-compose.yml       # Container orchestration
 ```
 
