@@ -8,6 +8,7 @@
 - ✅ **v1.0 MVP** — Phases 1-5 (shipped 2026-05-12)
 - ✅ **v1.1 Feature Enhancements** — Phases 6-9 (shipped 2026-05-13)
 - ✅ **v1.1.1 Deferred Items Fix** — Phases 10-13 (shipped 2026-05-15)
+- 🚧 **v1.2 Quality Polish** — Phases 14-17 (in progress)
 
 ## Phases
 
@@ -42,6 +43,55 @@
 
 </details>
 
+<details open>
+<summary>🚧 v1.2 Quality Polish (Phases 14-17)</summary>
+
+- [ ] **Phase 14: Fix Build Errors** — Resolve all TypeScript compilation errors
+- [ ] **Phase 15: Chart Component Tests** — Add unit tests for chart and dashboard components
+- [ ] **Phase 16: Documentation** — Write README with setup guide and architecture overview
+- [ ] **Phase 17: Error Handling** — Add React ErrorBoundary for graceful error recovery
+
+</details>
+
+### Phase 14: Fix Build Errors
+**Goal**: `npm run build` completes with zero errors
+**Depends on**: Nothing
+**Requirements**: BUILD-01, BUILD-02
+**Success Criteria** (what must be TRUE):
+  1. `npm run build` exits with code 0
+  2. No TypeScript type errors in any source file
+**Plans**: TBD
+
+### Phase 15: Chart Component Tests
+**Goal**: Chart and dashboard components have unit test coverage
+**Depends on**: Phase 14 (build must pass first)
+**Requirements**: TEST-01, TEST-02, TEST-03, TEST-04
+**Success Criteria** (what must be TRUE):
+  1. CategoryPieChart tests pass (render, empty, click)
+  2. MonthlyBarChart tests pass (render, empty, loading)
+  3. BalanceCard tests pass (display, loading)
+  4. BalanceBreakdownCard tests pass (render, empty)
+**Plans**: TBD
+
+### Phase 16: Documentation
+**Goal**: Professional README for employers reviewing the repository
+**Depends on**: Nothing
+**Requirements**: DOC-01, DOC-02, DOC-03
+**Success Criteria** (what must be TRUE):
+  1. README.md has project overview, tech stack, and feature list
+  2. Quick start section covers Docker Compose and manual setup
+  3. Architecture overview explains system design
+**Plans**: TBD
+
+### Phase 17: Error Handling
+**Goal**: App catches render errors gracefully instead of white-screening
+**Depends on**: Nothing
+**Requirements**: ERR-01, ERR-02
+**Success Criteria** (what must be TRUE):
+  1. ErrorBoundary wraps the app root
+  2. Error boundary shows friendly fallback with retry button
+**Plans**: TBD
+
 ## Progress
 
 | Phase | Milestone | Plans | Status | Completed |
@@ -59,3 +109,7 @@
 | 11. Exchange Rate Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
 | 12. Dashboard API Wiring | v1.1.1 | 2/2 | Complete | 2026-05-15 |
 | 13. Dark Mode & Chart Fixes | v1.1.1 | 2/2 | Complete | 2026-05-15 |
+| 14. Fix Build Errors | v1.2 | 0/TBD | Not started | - |
+| 15. Chart Component Tests | v1.2 | 0/TBD | Not started | - |
+| 16. Documentation | v1.2 | 0/TBD | Not started | - |
+| 17. Error Handling | v1.2 | 0/TBD | Not started | - |

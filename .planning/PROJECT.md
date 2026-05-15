@@ -8,6 +8,16 @@ A personal finance tracking web application for managing daily income/expenses, 
 
 A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices — serving as compelling evidence of capability for Australian employers.
 
+## Current Milestone: v1.2 Quality Polish
+
+**Goal:** Fix build errors, add missing tests, write README — make the project employer-ready.
+
+**Target features:**
+- Fix TypeScript build errors
+- Add unit tests for chart components
+- Write professional README
+- Add React ErrorBoundary
+
 ## Current State
 
 **Shipped:** v1.1.1 Deferred Items Fix (2026-05-15)
@@ -74,7 +84,10 @@ A polished, production-grade full-stack application that demonstrates Java backe
 
 ### Active
 
-(No active requirements — all v1.1.1 requirements shipped)
+- [ ] Fix TypeScript build errors (Recharts type issues)
+- [ ] Add unit tests for chart and dashboard components
+- [ ] Write README with setup guide and architecture overview
+- [ ] Add React ErrorBoundary for graceful error handling
 
 ### Out of Scope
 
@@ -142,4 +155,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-15 after v1.1.1 Deferred Items Fix milestone*
+*Last updated: 2026-05-15 after v1.2 Quality Polish milestone start*
