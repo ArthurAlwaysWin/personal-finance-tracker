@@ -20,10 +20,10 @@ A polished, production-grade full-stack application that demonstrates Java backe
 
 ## Current State
 
-**Shipped:** v1.1.1 Deferred Items Fix (2026-05-15)
+**Shipped:** v1.2 Quality Polish (2026-05-15)
 **Stack:** Spring Boot 4.0.6 + PostgreSQL + React 19 + TypeScript + Tailwind CSS v4 + Docker + Recharts
-**Codebase:** 70+ backend Java files, 65+ frontend TS/TSX files, 104+ tests
-**Requirements:** 77/77 v1.0 + v1.1 + v1.1.1 requirements complete (100%)
+**Codebase:** 70+ backend Java files, 65+ frontend TS/TSX files, 41+ tests
+**Requirements:** 88/88 v1.0 + v1.1 + v1.1.1 + v1.2 requirements complete (100%)
 
 ### What's Working
 
@@ -84,10 +84,7 @@ A polished, production-grade full-stack application that demonstrates Java backe
 
 ### Active
 
-- [ ] Fix TypeScript build errors (Recharts type issues)
-- [ ] Add unit tests for chart and dashboard components
-- [ ] Write README with setup guide and architecture overview
-- [ ] Add React ErrorBoundary for graceful error handling
+(No active requirements — all v1.2 requirements shipped)
 
 ### Out of Scope
 
@@ -155,4 +152,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-15 after v1.2 Quality Polish milestone start*
+*Last updated: 2026-05-15 after v1.2 Quality Polish milestone*

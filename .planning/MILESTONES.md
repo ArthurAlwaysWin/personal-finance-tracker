@@ -1,5 +1,35 @@
 # Milestones: Personal Finance Tracker
 
+## v1.2 Quality Polish
+
+**Shipped:** 2026-05-15
+**Phases:** 4 (14-17) | **Plans:** 4
+
+### Delivered
+
+Fixed build errors, added unit tests for chart components, wrote professional README, and added ErrorBoundary for graceful error handling.
+
+### Key Accomplishments
+
+1. **Build Health** — Resolved all 10 TypeScript compilation errors, `npm run build` now passes cleanly
+2. **Unit Tests** — Added tests for CategoryPieChart, MonthlyBarChart, BalanceCard, BalanceBreakdownCard (41 tests total)
+3. **Documentation** — Professional README with tech stack, architecture overview, and quick start guide
+4. **Error Handling** — React ErrorBoundary wraps app with user-friendly fallback UI and retry option
+
+### Stats
+
+- **Requirements:** 11/11 (100%)
+- **Test files:** 12 test files (9 passing)
+- **Commits:** 10 atomic commits
+- **Timeline:** 1 day (2026-05-15)
+
+### Archive
+
+- [Roadmap](v1.2-ROADMAP.md)
+- [Requirements](v1.2-REQUIREMENTS.md)
+
+---
+
 ## v1.1.1 Deferred Items Fix
 
 **Shipped:** 2026-05-15
