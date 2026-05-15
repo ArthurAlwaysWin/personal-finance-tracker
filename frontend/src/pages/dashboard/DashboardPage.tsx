@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { listAccounts } from '../../api/accounts';
 import { listTransactions } from '../../api/transactions';
+import { getDashboard } from '../../api/dashboard';
 import { EmptyState } from '../../components/shared/EmptyState';
 import { BalanceCard } from './BalanceCard';
+import { BalanceBreakdownCard } from './BalanceBreakdownCard';
 import { MonthlySummaryCard } from './MonthlySummaryCard';
 import { RecentTransactionsCard } from './RecentTransactionsCard';
 import { TopCategoriesCard } from './TopCategoriesCard';
@@ -11,12 +12,12 @@ import { BudgetSummaryCard } from './BudgetSummaryCard';
 import { CategoryPieChart } from '../../components/charts/CategoryPieChart';
 import { MonthlyBarChart } from '../../components/charts/MonthlyBarChart';
 import { ChartContainer } from '../../components/charts/ChartContainer';
-import type { AccountResponse } from '../../types/account';
+import type { DashboardResponse } from '../../types/dashboard';
 import type { TransactionResponse } from '../../types/transaction';
 
 export function DashboardPage() {
   const navigate = useNavigate();
-  const [accounts, setAccounts] = useState<AccountResponse[]>([]);
+  const [dashboard, setDashboard] = useState<DashboardResponse | null>(null);
   const [monthlyTransactions, setMonthlyTransactions] = useState<TransactionResponse[]>([]);
   const [recentTransactions, setRecentTransactions] = useState<TransactionResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -34,13 +35,13 @@ export function DashboardPage() {
         const from = `${year}-${month}-01`;
         const to = `${year}-${month}-${String(lastDay).padStart(2, '0')}`;
 
-        const [accountsRes, monthlyRes, recentRes] = await Promise.all([
-          listAccounts({ size: 100 }),
+        const [dashboardRes, monthlyRes, recentRes] = await Promise.all([
+          getDashboard(),
           listTransactions({ from, to, size: 1000 }),
           listTransactions({ page: 0, size: 10, sort: 'date,desc' }),
         ]);
 
-        setAccounts(accountsRes.content);
+        setDashboard(dashboardRes);
         setMonthlyTransactions(monthlyRes.content);
         setRecentTransactions(recentRes.content);
 
@@ -60,13 +61,12 @@ export function DashboardPage() {
         }));
         setCategoryData(categories);
 
-        // Generate mock monthly data for last 6 months (since we only have current month)
+        // Generate mock monthly data for last 6 months
         const mockMonthlyData = [];
         const mockNow = new Date();
         for (let i = 5; i >= 0; i--) {
           const date = new Date(mockNow.getFullYear(), mockNow.getMonth() - i, 1);
-          const monthStr = date.toISOString().slice(0, 7); // YYYY-MM
-          // Mock data: random income and expense
+          const monthStr = date.toISOString().slice(0, 7);
           const income = Math.random() * 5000 + 1000;
           const expense = Math.random() * 4000 + 800;
           mockMonthlyData.push({
@@ -87,7 +87,7 @@ export function DashboardPage() {
     fetchData();
   }, []);
 
-  if (!isLoading && accounts.length === 0) {
+  if (!isLoading && dashboard && dashboard.accountCount === 0) {
     return (
       <EmptyState
         heading="Welcome to your dashboard"
@@ -103,7 +103,15 @@ export function DashboardPage() {
       <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6">Dashboard</h1>
       {error && <p className="text-red-600 dark:text-red-400 mb-4">{error}</p>}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        <BalanceCard accounts={accounts} isLoading={isLoading} />
+        <BalanceCard
+          totalBalanceAUD={dashboard?.totalBalanceAUD ?? '0'}
+          accountCount={dashboard?.accountCount ?? 0}
+          isLoading={isLoading}
+        />
+        <BalanceBreakdownCard
+          balancesByCurrency={dashboard?.balancesByCurrency ?? {}}
+          isLoading={isLoading}
+        />
         <MonthlySummaryCard transactions={monthlyTransactions} isLoading={isLoading} />
         <BudgetSummaryCard />
         <RecentTransactionsCard transactions={recentTransactions} isLoading={isLoading} />
