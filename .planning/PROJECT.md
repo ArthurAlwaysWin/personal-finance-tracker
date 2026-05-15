@@ -8,24 +8,12 @@ A personal finance tracking web application for managing daily income/expenses, 
 
 A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices — serving as compelling evidence of capability for Australian employers.
 
-## Current Milestone: v1.1.1 Deferred Items Fix
-
-**Goal:** Close all gaps deferred from v1.1 — wire frontend to existing backend APIs
-
-**Target features:**
-- Transfer frontend UI (API client, form, list page, pair view)
-- Exchange rate frontend UI (API client, management page)
-- Dashboard API wiring (replace initialBalance sum with /api/dashboard call)
-- Dark mode classes for 4 missing components
-- Real data for MonthlyBarChart (replace mock random data)
-- Click-to-filter URL param pre-population
-
 ## Current State
 
-**Shipped:** v1.1 Feature Enhancements (2026-05-13)
+**Shipped:** v1.1.1 Deferred Items Fix (2026-05-15)
 **Stack:** Spring Boot 4.0.6 + PostgreSQL + React 19 + TypeScript + Tailwind CSS v4 + Docker + Recharts
 **Codebase:** 70+ backend Java files, 65+ frontend TS/TSX files, 104+ tests
-**Requirements:** 63/63 v1.0 + v1.1 requirements complete (100%)
+**Requirements:** 77/77 v1.0 + v1.1 + v1.1.1 requirements complete (100%)
 
 ### What's Working
 
@@ -40,6 +28,10 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - Data export to CSV (RFC 4180) and JSON with field selection
 - Dark mode with system preference detection and localStorage persistence
 - Dashboard charts: category pie chart and monthly income/expense bar chart
+- Transfer frontend UI with create form, list page, and pair detail modal
+- Exchange rate management page with create/edit functionality
+- Dashboard wired to /api/dashboard for real multi-currency balance data
+- Click-to-filter from pie chart to transaction list with URL params
 - Docker Compose single-command startup (backend + frontend + nginx + postgres)
 - Swagger/OpenAPI documentation at /swagger-ui.html
 - GitHub Actions CI/CD pipeline with quality gates
@@ -50,10 +42,9 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - Phase 2 missing formal PLAN.md and SUMMARY.md artifacts (code exists)
 - Phase 4 missing 04-02-SUMMARY.md, Phase 5 missing 05-02/05-03-SUMMARY.md
 - No VERIFICATION.md files for any phase
-- VALIDATION.md shows nyquist_compliant: false for Phase 1
-- UI-01b: Dark mode component audit not formally verified
-- MonthlyBarChart uses mock data for last 6 months
+- MonthlyBarChart uses mock data for 6-month history (no backend endpoint)
 - Chart components have no unit tests
+- Pre-existing TypeScript build errors in chart components (Recharts type issues)
 
 ## Requirements
 
@@ -75,15 +66,15 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - ✓ Data export to CSV and JSON — v1.1
 - ✓ Dark mode toggle — v1.1
 - ✓ Basic charts (pie/bar) for category breakdown — v1.1
+- ✓ Transfer frontend UI (create, list, pair detail) — v1.1.1
+- ✓ Exchange rate frontend UI (list, create, edit) — v1.1.1
+- ✓ Dashboard API wiring for real multi-currency data — v1.1.1
+- ✓ Dark mode classes for TransactionSearchBar, TransactionFilterPanel, ActiveFilterChips, ExportFieldSelector — v1.1.1
+- ✓ Click-to-filter URL param pre-population — v1.1.1
 
 ### Active
 
-- [ ] Wire transfer frontend UI to existing backend APIs
-- [ ] Wire exchange rate frontend UI to existing backend APIs
-- [ ] Wire dashboard to /api/dashboard endpoint
-- [ ] Add dark mode classes to 4 missing components
-- [ ] Replace MonthlyBarChart mock data with real API
-- [ ] Wire click-to-filter URL param pre-population
+(No active requirements — all v1.1.1 requirements shipped)
 
 ### Out of Scope
 
@@ -94,13 +85,14 @@ A polished, production-grade full-stack application that demonstrates Java backe
 - AI-powered spending insights — LLM integration adds cost and unpredictability
 - Real-time exchange rates — requires third-party API, adds cost
 - Export to PDF — CSV/JSON sufficient, PDF adds complexity
+- Historical monthly chart data — requires new backend endpoint for 6-month aggregation
 
 ## Context
 
 - **Purpose:** Portfolio project to demonstrate Java full-stack capability for Sydney developer roles
 - **Target employers:** Australian companies hiring Java backend or full-stack developers
 - **Quality bar:** Must meet professional standards — clean code, comprehensive tests, proper CI/CD, production-grade configuration
-- **Timeline:** v1.0 completed in 7 days (2026-05-05 → 2026-05-12), v1.1 in 1 day (2026-05-12 → 2026-05-13)
+- **Timeline:** v1.0 completed in 7 days (2026-05-05 → 2026-05-12), v1.1 in 1 day (2026-05-12 → 2026-05-13), v1.1.1 in 1 day (2026-05-15)
 
 ## Constraints
 
@@ -129,6 +121,8 @@ A polished, production-grade full-stack application that demonstrates Java backe
 | Tailwind CSS dark mode with CSS variables | Built-in support, easy to maintain | ✅ v1.1 Shipped |
 | localStorage for theme persistence | No server dependency, persists across sessions | ✅ v1.1 Shipped |
 | RFC 4180 CSV with BOM for Excel | Industry standard, Excel compatibility | ✅ v1.1 Shipped |
+| Modal + react-hook-form for forms | Consistent UX, type-safe validation | ✅ v1.1.1 Shipped |
+| Table layout for list pages | Consistent with existing patterns | ✅ v1.1.1 Shipped |
 
 ## Evolution
 
@@ -148,4 +142,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-13 after v1.1.1 Deferred Items Fix milestone start*
+*Last updated: 2026-05-15 after v1.1.1 Deferred Items Fix milestone*

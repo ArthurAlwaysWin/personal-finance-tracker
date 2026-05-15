@@ -1,5 +1,44 @@
 # Milestones: Personal Finance Tracker
 
+## v1.1.1 Deferred Items Fix
+
+**Shipped:** 2026-05-15
+**Phases:** 4 (10-13) | **Plans:** 10
+
+### Delivered
+
+Closed all gaps deferred from v1.1 — wired frontend to existing backend APIs for transfers, exchange rates, dashboard, and dark mode fixes.
+
+### Key Accomplishments
+
+1. **Transfer Frontend UI** — Transfer list, create form, and pair detail modal wired to TransferController API
+2. **Exchange Rate Frontend UI** — Exchange rate table with create/edit form modal wired to ExchangeRateController API
+3. **Dashboard API Wiring** — Dashboard now uses /api/dashboard for real multi-currency balance with BalanceBreakdownCard
+4. **Dark Mode Fixes** — Added dark: classes to TransactionSearchBar, TransactionFilterPanel, ActiveFilterChips, ExportFieldSelector
+5. **Click-to-Filter** — Pie chart category click pre-populates transaction filter via URL params
+
+### Stats
+
+- **Requirements:** 14/14 (100%, 1 partial)
+- **Files created:** 12 new files
+- **Files modified:** 10 existing files
+- **Commits:** 20 atomic commits
+- **Timeline:** 1 day (2026-05-15)
+
+### Known Gaps
+
+- FIX-13 partial: MonthlyBarChart uses mock data for 6-month history (no backend endpoint)
+- No VERIFICATION.md files (deferred)
+- Pre-existing TypeScript build errors in chart components (not introduced)
+
+### Archive
+
+- [Roadmap](v1.1.1-ROADMAP.md)
+- [Requirements](v1.1.1-REQUIREMENTS.md)
+- [Audit](v1.1.1-MILESTONE-AUDIT.md)
+
+---
+
 ## v1.1 Feature Enhancements
 
 **Shipped:** 2026-05-13

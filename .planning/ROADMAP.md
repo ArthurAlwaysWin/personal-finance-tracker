@@ -7,7 +7,7 @@
 
 - ✅ **v1.0 MVP** — Phases 1-5 (shipped 2026-05-12)
 - ✅ **v1.1 Feature Enhancements** — Phases 6-9 (shipped 2026-05-13)
-- 🚧 **v1.1.1 Deferred Items Fix** — Phases 10-13 (in progress)
+- ✅ **v1.1.1 Deferred Items Fix** — Phases 10-13 (shipped 2026-05-15)
 
 ## Phases
 
@@ -32,54 +32,15 @@
 
 </details>
 
-<details open>
-<summary>🚧 v1.1.1 Deferred Items Fix (Phases 10-13)</summary>
+<details>
+<summary>✅ v1.1.1 Deferred Items Fix (Phases 10-13) — SHIPPED 2026-05-15</summary>
 
-- [x] **Phase 10: Transfer Frontend UI** — Wire transfer creation, history, and pair views to existing backend — completed 2026-05-15
-- [x] **Phase 11: Exchange Rate Frontend UI** — Build exchange rate management page — completed 2026-05-15
-- [x] **Phase 12: Dashboard API Wiring** — Connect dashboard to /api/dashboard for real multi-currency data — completed 2026-05-15
-- [x] **Phase 13: Dark Mode & Chart Fixes** — Fix 4 components' dark mode + real chart data + click-to-filter — completed 2026-05-15
+- [x] Phase 10: Transfer Frontend UI (3/3 plans) — completed 2026-05-15
+- [x] Phase 11: Exchange Rate Frontend UI (3/3 plans) — completed 2026-05-15
+- [x] Phase 12: Dashboard API Wiring (2/2 plans) — completed 2026-05-15
+- [x] Phase 13: Dark Mode & Chart Fixes (2/2 plans) — completed 2026-05-15
 
 </details>
-
-### Phase 10: Transfer Frontend UI
-**Goal**: Users can create transfers and view transfer history from the frontend
-**Depends on**: Nothing (backend APIs already exist)
-**Requirements**: FIX-01, FIX-02, FIX-03
-**Success Criteria** (what must be TRUE):
-  1. User can open a transfer form, select source/destination accounts, enter amount, and submit — transfer appears in both accounts' transaction lists
-  2. User can navigate to a transfer history page and see all transfers with linked debit/credit transaction pairs
-  3. User can click a transfer to view its pair details (debit + credit transactions side by side)
-**Plans**: TBD
-
-### Phase 11: Exchange Rate Frontend UI
-**Goal**: Users can manage exchange rates through the frontend
-**Depends on**: Nothing (backend APIs already exist)
-**Requirements**: FIX-04, FIX-05, FIX-06
-**Success Criteria** (what must be TRUE):
-  1. User can navigate to an exchange rates page and see all configured rates in a table
-  2. User can create a new exchange rate (source currency, target currency, rate) via a form
-  3. User can edit an existing exchange rate's value and save the change
-**Plans**: 3/3 complete
-
-### Phase 12: Dashboard API Wiring
-**Goal**: Dashboard shows real multi-currency balance data from the backend
-**Depends on**: Nothing (backend API already exists)
-**Requirements**: FIX-07, FIX-08
-**Success Criteria** (what must be TRUE):
-  1. Dashboard displays total balance converted to AUD using /api/dashboard response (not local calculation)
-  2. Dashboard shows balance breakdown by currency (each currency's total displayed separately)
-**Plans**: 2/2 complete
-
-### Phase 13: Dark Mode & Chart Fixes
-**Goal**: All components render correctly in dark mode and charts display real data
-**Depends on**: Nothing (CSS + data wiring fixes)
-**Requirements**: FIX-09, FIX-10, FIX-11, FIX-12, FIX-13, FIX-14
-**Success Criteria** (what must be TRUE):
-  1. TransactionSearchBar, TransactionFilterPanel, ActiveFilterChips, and ExportFieldSelector display correct colors in dark mode (no white backgrounds, unreadable text, or missing contrast)
-  2. MonthlyBarChart shows real monthly income/expense data from the API instead of random mock data
-  3. Clicking a pie chart segment navigates to the transactions page with the category filter pre-populated
-**Plans**: 2/2 complete
 
 ## Progress
 

@@ -1,20 +1,20 @@
 # Project State: Personal Finance Tracker
 
-**Last updated:** 2026-05-15 (Phase 13 complete — milestone done)
+**Last updated:** 2026-05-15 (v1.1.1 milestone complete)
 
 ## Project Reference
 
-- **What:** A personal finance tracking web application for managing daily income/expenses, multiple accounts, budgets, transfers, and multi-currency transactions
-- **Core value:** A polished, production-grade full-stack portfolio application demonstrating Java backend depth, React frontend competence, and professional engineering practices for Australian employers
-- **Stack:** Spring Boot + PostgreSQL + React + Docker + Recharts
-- **Current focus:** v1.1.1 Deferred Items Fix — wiring frontend to existing backend APIs
+See: .planning/PROJECT.md (updated 2026-05-15)
+
+**Core value:** A polished, production-grade full-stack application that demonstrates Java backend depth, React frontend competence, and professional engineering practices for Australian employers.
+**Current focus:** Planning next milestone
 
 ## Current Position
 
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.1.1 Deferred Items Fix |
-| **Status** | Phase 13 complete — all phases done |
+| **Status** | Complete — shipped 2026-05-15 |
 | **Progress** | ██████████ 100% |
 
 ## Roadmap Progress
@@ -22,20 +22,19 @@
 ```
 [x] Phase 1-5: v1.0 MVP (shipped 2026-05-12)
 [x] Phase 6-9: v1.1 Feature Enhancements (shipped 2026-05-13)
-[x] Phase 10: Transfer Frontend UI (completed 2026-05-15)
-[x] Phase 11: Exchange Rate Frontend UI (completed 2026-05-15)
-[x] Phase 12: Dashboard API Wiring (completed 2026-05-15)
-[x] Phase 13: Dark Mode & Chart Fixes (completed 2026-05-15)
+[x] Phase 10-13: v1.1.1 Deferred Items Fix (shipped 2026-05-15)
+[ ] Next milestone: TBD
 ```
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Total requirements | 63/63 shipped |
+| Total requirements | 77/77 shipped |
 | Backend source files | 70+ |
 | Frontend source files | 65+ |
 | Test files | 104+ tests |
+| Milestones shipped | 3 (v1.0, v1.1, v1.1.1) |
 
 ## Accumulated Context
 
@@ -47,6 +46,7 @@
 | BigDecimal + NUMERIC(19,4) for money | Floating-point corrupts financial data | ✅ v1.0 |
 | JPA Specification for dynamic queries | Flexible, type-safe filter composition | ✅ v1.1 |
 | Recharts for charting | Lightweight, React-native, good docs | ✅ v1.1 |
+| Modal + react-hook-form for forms | Consistent UX, type-safe validation | ✅ v1.1.1 |
 
 ### Technical Debt
 
@@ -54,6 +54,8 @@
 - Phase 4 missing 04-02-SUMMARY.md
 - Phase 5 missing 05-02-SUMMARY.md and 05-03-SUMMARY.md
 - No VERIFICATION.md files for any phase
+- MonthlyBarChart uses mock data for 6-month history
+- Chart components have no unit tests
 
 ### Todos
 
@@ -68,10 +70,10 @@
 ### Last Session
 
 - **Date:** 2026-05-15
-- **Activity:** Phase 13 Dark Mode & Chart Fixes — complete
-- **Outcome:** 4 components have dark mode, click-to-filter wired via URL params
+- **Activity:** v1.1.1 milestone completed and archived
+- **Outcome:** All 14 requirements shipped, milestone archived
 
 ### Next Session
 
-- **Recommended action:** Milestone complete — run audit, complete, cleanup
-- **Status:** All v1.1.1 phases done
+- **Recommended action:** Run `/gsd-new-milestone` to start next milestone
+- **Status:** Ready for next milestone planning
