@@ -51,9 +51,9 @@ public class TransactionService {
             spec = spec.and((root, query, cb) ->
                 cb.lessThanOrEqualTo(root.get("date"), to));
         }
-        if (includeDeleted) {
+        if (!includeDeleted) {
             spec = spec.and((root, query, cb) ->
-                cb.conjunction());
+                cb.isNull(root.get("deletedAt")));
         }
 
         Page<Transaction> page = transactionRepository.findAll(spec, pageable);
@@ -70,7 +70,7 @@ public class TransactionService {
     public TransactionResponse create(Long userId, CreateTransactionRequest request) {
         User user = userRepository.findById(userId)
             .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
-        Category category = categoryRepository.findById(request.categoryId())
+        Category category = categoryRepository.findActiveById(request.categoryId())
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + request.categoryId()));
         Account account = accountRepository.findByIdAndUserId(request.accountId(), userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + request.accountId()));
@@ -92,7 +92,7 @@ public class TransactionService {
         Transaction tx = transactionRepository.findByIdAndUserIdWithDetails(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Transaction not found: " + id));
 
-        Category category = categoryRepository.findById(request.categoryId())
+        Category category = categoryRepository.findActiveById(request.categoryId())
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + request.categoryId()));
         Account account = accountRepository.findByIdAndUserId(request.accountId(), userId)
             .orElseThrow(() -> new EntityNotFoundException("Account not found: " + request.accountId()));
@@ -137,6 +137,7 @@ public class TransactionService {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(cb.equal(root.get("user").get("id"), userId));
+            predicates.add(cb.isNull(root.get("deletedAt")));
 
             if (request.query() != null && !request.query().isBlank()) {
                 String pattern = "%" + request.query().toLowerCase() + "%";

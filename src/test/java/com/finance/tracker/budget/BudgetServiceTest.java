@@ -73,7 +73,7 @@ class BudgetServiceTest {
         budget.setAmount(amount);
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
+        when(categoryRepository.findActiveById(categoryId)).thenReturn(Optional.of(category));
         when(budgetRepository.findByUserIdAndCategoryIdAndYearMonth(userId, categoryId, yearMonth))
             .thenReturn(Optional.empty());
         when(budgetRepository.save(any(Budget.class))).thenReturn(budget);
@@ -124,7 +124,7 @@ class BudgetServiceTest {
         updatedBudget.setAmount(newAmount);
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
+        when(categoryRepository.findActiveById(categoryId)).thenReturn(Optional.of(category));
         when(budgetRepository.findByUserIdAndCategoryIdAndYearMonth(userId, categoryId, yearMonth))
             .thenReturn(Optional.of(existingBudget));
         when(budgetRepository.save(any(Budget.class))).thenReturn(updatedBudget);
@@ -161,7 +161,7 @@ class BudgetServiceTest {
         category.setType(CategoryType.INCOME);
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
+        when(categoryRepository.findActiveById(categoryId)).thenReturn(Optional.of(category));
 
         CreateBudgetRequest request = new CreateBudgetRequest(categoryId, yearMonth, amount);
 

@@ -68,7 +68,7 @@ class TransactionServiceTest {
         transaction.setUser(user);
         
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));
+        when(categoryRepository.findActiveById(1L)).thenReturn(Optional.of(category));
         when(accountRepository.findByIdAndUserId(1L, userId)).thenReturn(Optional.of(account));
         when(transactionRepository.save(any(Transaction.class))).thenReturn(transaction);
         
@@ -115,7 +115,7 @@ class TransactionServiceTest {
         transaction.setUser(user);
         
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));
+        when(categoryRepository.findActiveById(1L)).thenReturn(Optional.of(category));
         when(accountRepository.findByIdAndUserId(1L, userId)).thenReturn(Optional.of(account));
         when(transactionRepository.save(any(Transaction.class))).thenReturn(transaction);
         
@@ -166,7 +166,7 @@ class TransactionServiceTest {
         user.setUsername("testuser");
         
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(999L)).thenReturn(Optional.empty());
+        when(categoryRepository.findActiveById(999L)).thenReturn(Optional.empty());
         
         CreateTransactionRequest request = new CreateTransactionRequest(
             TransactionType.EXPENSE, amount, 999L, 1L, LocalDate.now(), "Test"
@@ -194,7 +194,7 @@ class TransactionServiceTest {
         category.setType(CategoryType.EXPENSE);
         
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));
+        when(categoryRepository.findActiveById(1L)).thenReturn(Optional.of(category));
         when(accountRepository.findByIdAndUserId(999L, userId)).thenReturn(Optional.empty());
         
         CreateTransactionRequest request = new CreateTransactionRequest(

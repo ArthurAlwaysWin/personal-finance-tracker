@@ -53,12 +53,11 @@ public class TransferService {
             throw new IllegalArgumentException("Insufficient balance in source account. Available: " + currentBalance);
         }
 
-        Category transferCategory = categoryRepository.findAll().stream()
-            .filter(c -> c.getName().equals("Transfer") && c.getType() == CategoryType.EXPENSE)
-            .findFirst()
+        Category transferCategory = categoryRepository.findActiveByNameAndType("Transfer", CategoryType.EXPENSE)
             .orElseGet(() -> {
                 Category newCategory = new Category();
                 newCategory.setName("Transfer");
+                newCategory.setNameEn("Transfer");
                 newCategory.setType(CategoryType.EXPENSE);
                 newCategory.setDefault(false);
                 return categoryRepository.save(newCategory);

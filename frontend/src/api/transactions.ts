@@ -26,12 +26,12 @@ export const searchTransactions = (params: TransactionSearchRequest) => {
   if (params.query) queryParams.set('query', params.query);
   if (params.categoryId) queryParams.set('categoryId', params.categoryId.toString());
   if (params.accountId) queryParams.set('accountId', params.accountId.toString());
-  if (params.minAmount) queryParams.set('minAmount', params.minAmount.toString());
-  if (params.maxAmount) queryParams.set('maxAmount', params.maxAmount.toString());
+  if (params.minAmount !== undefined) queryParams.set('minAmount', params.minAmount.toString());
+  if (params.maxAmount !== undefined) queryParams.set('maxAmount', params.maxAmount.toString());
   if (params.startDate) queryParams.set('startDate', params.startDate);
   if (params.endDate) queryParams.set('endDate', params.endDate);
-  if (params.page) queryParams.set('page', params.page.toString());
-  if (params.size) queryParams.set('size', params.size.toString());
+  if (params.page !== undefined) queryParams.set('page', params.page.toString());
+  if (params.size !== undefined) queryParams.set('size', params.size.toString());
   if (params.sortBy) queryParams.set('sortBy', params.sortBy);
   if (params.sortDirection) queryParams.set('sortDirection', params.sortDirection);
 

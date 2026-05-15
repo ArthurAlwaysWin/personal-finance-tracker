@@ -151,6 +151,7 @@ public class TransactionExportService {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(cb.equal(root.get("user").get("id"), userId));
+            predicates.add(cb.isNull(root.get("deletedAt")));
 
             if (request.query() != null && !request.query().isBlank()) {
                 String pattern = "%" + request.query().toLowerCase() + "%";

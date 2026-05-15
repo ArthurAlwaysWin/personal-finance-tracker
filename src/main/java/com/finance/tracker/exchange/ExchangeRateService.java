@@ -4,6 +4,8 @@ import com.finance.tracker.exchange.dto.CreateExchangeRateRequest;
 import com.finance.tracker.exchange.dto.CurrencyConversionResponse;
 import com.finance.tracker.exchange.dto.ExchangeRateResponse;
 import com.finance.tracker.exchange.dto.UpdateExchangeRateRequest;
+import com.finance.tracker.user.User;
+import com.finance.tracker.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,18 +23,25 @@ import java.util.List;
 public class ExchangeRateService {
 
     private final ExchangeRateRepository exchangeRateRepository;
+    private final UserRepository userRepository;
 
     public ExchangeRateResponse create(Long userId, CreateExchangeRateRequest request) {
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
+        String fromCurrency = request.fromCurrency().toUpperCase();
+        String toCurrency = request.toCurrency().toUpperCase();
+
         exchangeRateRepository.findByUserIdAndFromCurrencyAndToCurrencyAndActive(
-                userId, request.fromCurrency(), request.toCurrency(), true)
+                userId, fromCurrency, toCurrency, true)
             .ifPresent(existing -> {
                 throw new IllegalStateException("Exchange rate already exists for " +
-                    request.fromCurrency() + " -> " + request.toCurrency());
+                    fromCurrency + " -> " + toCurrency);
             });
 
         ExchangeRate exchangeRate = new ExchangeRate();
-        exchangeRate.setFromCurrency(request.fromCurrency().toUpperCase());
-        exchangeRate.setToCurrency(request.toCurrency().toUpperCase());
+        exchangeRate.setUser(user);
+        exchangeRate.setFromCurrency(fromCurrency);
+        exchangeRate.setToCurrency(toCurrency);
         exchangeRate.setRate(request.rate());
         exchangeRate.setActive(true);
 
@@ -42,7 +51,7 @@ public class ExchangeRateService {
     }
 
     public ExchangeRateResponse update(Long userId, Long id, UpdateExchangeRateRequest request) {
-        ExchangeRate exchangeRate = exchangeRateRepository.findById(id)
+        ExchangeRate exchangeRate = exchangeRateRepository.findByIdAndUserId(id, userId)
             .orElseThrow(() -> new EntityNotFoundException("Exchange rate not found: " + id));
 
         exchangeRate.setRate(request.rate());

@@ -37,7 +37,7 @@ public class BudgetService {
     public BudgetResponse createOrUpdateBudget(Long userId, CreateBudgetRequest request) {
         User user = userRepository.findById(userId)
             .orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
-        Category category = categoryRepository.findById(request.categoryId())
+        Category category = categoryRepository.findActiveById(request.categoryId())
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + request.categoryId()));
 
         if (category.getType() != CategoryType.EXPENSE) {

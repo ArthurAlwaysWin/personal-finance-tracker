@@ -3,6 +3,8 @@ package com.finance.tracker.account;
 import com.finance.tracker.account.dto.AccountResponse;
 import com.finance.tracker.account.dto.CreateAccountRequest;
 import com.finance.tracker.account.dto.UpdateAccountRequest;
+import com.finance.tracker.transaction.TransactionRepository;
+import com.finance.tracker.transaction.TransactionType;
 import com.finance.tracker.user.User;
 import com.finance.tracker.user.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -33,6 +35,9 @@ class AccountServiceTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private TransactionRepository transactionRepository;
 
     @InjectMocks
     private AccountService accountService;
@@ -272,5 +277,24 @@ class AccountServiceTest {
         assertFalse(account.isDeleted());
         assertNull(account.getDeletedAt());
         verify(accountRepository).save(account);
+    }
+
+    @Test
+    void computeBalance_ShouldIncludeInitialBalance() {
+        Long userId = 1L;
+        Long accountId = 1L;
+
+        Account account = new Account();
+        account.setInitialBalance(new BigDecimal("1000.00"));
+
+        when(accountRepository.findByIdAndUserId(accountId, userId)).thenReturn(Optional.of(account));
+        when(transactionRepository.sumAmountByAccountIdAndType(accountId, TransactionType.INCOME))
+            .thenReturn(new BigDecimal("250.00"));
+        when(transactionRepository.sumAmountByAccountIdAndType(accountId, TransactionType.EXPENSE))
+            .thenReturn(new BigDecimal("100.00"));
+
+        BigDecimal result = accountService.computeBalance(userId, accountId);
+
+        assertEquals(new BigDecimal("1150.00"), result);
     }
 }

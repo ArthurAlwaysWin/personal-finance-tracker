@@ -29,14 +29,14 @@ public class CategoryService {
         } else if (type != null) {
             page = categoryRepository.findByType(type, pageable);
         } else {
-            page = categoryRepository.findAll(pageable);
+            page = categoryRepository.findActive(pageable);
         }
         return page.map(CategoryResponse::from);
     }
 
     @Transactional(readOnly = true)
     public CategoryResponse findById(Long id) {
-        Category category = categoryRepository.findById(id)
+        Category category = categoryRepository.findActiveById(id)
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + id));
         return CategoryResponse.from(category);
     }
@@ -54,7 +54,7 @@ public class CategoryService {
     }
 
     public CategoryResponse update(Long id, UpdateCategoryRequest request) {
-        Category category = categoryRepository.findById(id)
+        Category category = categoryRepository.findActiveById(id)
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + id));
         category.setName(request.name());
         category.setNameEn(request.nameEn());
@@ -64,7 +64,7 @@ public class CategoryService {
     }
 
     public void softDelete(Long id) {
-        Category category = categoryRepository.findById(id)
+        Category category = categoryRepository.findActiveById(id)
             .orElseThrow(() -> new EntityNotFoundException("Category not found: " + id));
         if (category.isDefault()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Cannot delete default category");

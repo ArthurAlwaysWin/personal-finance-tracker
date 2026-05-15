@@ -10,10 +10,13 @@ import java.util.Optional;
 
 public interface TransferRepository extends JpaRepository<Transfer, Long> {
 
-    Page<Transfer> findByUserId(Long userId, Pageable pageable);
+    @Query("SELECT t FROM Transfer t WHERE t.user.id = :userId AND t.deletedAt IS NULL")
+    Page<Transfer> findByUserId(@Param("userId") Long userId, Pageable pageable);
 
-    Optional<Transfer> findByIdAndUserId(Long id, Long userId);
+    @Query("SELECT t FROM Transfer t WHERE t.id = :id AND t.user.id = :userId AND t.deletedAt IS NULL")
+    Optional<Transfer> findByIdAndUserId(@Param("id") Long id, @Param("userId") Long userId);
 
-    @Query("SELECT t FROM Transfer t WHERE t.sourceAccount.id = :accountId OR t.destinationAccount.id = :accountId")
+    @Query("SELECT t FROM Transfer t WHERE t.deletedAt IS NULL AND " +
+           "(t.sourceAccount.id = :accountId OR t.destinationAccount.id = :accountId)")
     Page<Transfer> findByAccountId(@Param("accountId") Long accountId, Pageable pageable);
 }

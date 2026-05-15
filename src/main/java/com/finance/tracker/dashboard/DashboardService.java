@@ -55,10 +55,10 @@ public class DashboardService {
         LocalDate monthStart = currentMonth.atDay(1);
         LocalDate monthEnd = currentMonth.atEndOfMonth();
 
-        BigDecimal monthlyIncome = transactionRepository.sumByUserAndCategoryAndTypeAndDateRange(
-            userId, null, TransactionType.INCOME, monthStart, monthEnd);
-        BigDecimal monthlyExpense = transactionRepository.sumByUserAndCategoryAndTypeAndDateRange(
-            userId, null, TransactionType.EXPENSE, monthStart, monthEnd);
+        BigDecimal monthlyIncome = transactionRepository.sumByUserAndTypeAndDateRangeExcludingTransfers(
+            userId, TransactionType.INCOME, monthStart, monthEnd);
+        BigDecimal monthlyExpense = transactionRepository.sumByUserAndTypeAndDateRangeExcludingTransfers(
+            userId, TransactionType.EXPENSE, monthStart, monthEnd);
 
         return new DashboardResponse(
             totalBalanceAUD,
@@ -70,10 +70,13 @@ public class DashboardService {
     }
 
     private BigDecimal computeAccountBalance(Long userId, Long accountId) {
+        Account account = accountRepository.findByIdAndUserId(accountId, userId)
+            .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Account not found: " + accountId));
         BigDecimal income = transactionRepository.sumAmountByAccountIdAndType(accountId, TransactionType.INCOME);
         BigDecimal expense = transactionRepository.sumAmountByAccountIdAndType(accountId, TransactionType.EXPENSE);
 
-        return (income != null ? income : BigDecimal.ZERO)
+        return account.getInitialBalance()
+            .add(income != null ? income : BigDecimal.ZERO)
             .subtract(expense != null ? expense : BigDecimal.ZERO);
     }
 }

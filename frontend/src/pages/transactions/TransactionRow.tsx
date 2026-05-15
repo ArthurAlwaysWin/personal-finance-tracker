@@ -10,17 +10,15 @@ interface TransactionRowProps {
 }
 
 export function TransactionRow({ transaction, onEdit, onDelete, searchQuery }: TransactionRowProps) {
-  const renderHighlightedText = (text: string, highlighted?: string) => {
-    if (highlighted) {
-      return <span dangerouslySetInnerHTML={{ __html: highlighted }} />;
-    }
-    if (searchQuery) {
-      const regex = new RegExp(`(${searchQuery})`, 'gi');
+  const renderHighlightedText = (text: string) => {
+    if (searchQuery?.trim()) {
+      const escapedQuery = searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
       const parts = text.split(regex);
       return (
         <span>
           {parts.map((part, i) =>
-            regex.test(part) ? (
+            i % 2 === 1 ? (
               <mark key={i} className="bg-yellow-200">{part}</mark>
             ) : (
               part
@@ -44,7 +42,7 @@ export function TransactionRow({ transaction, onEdit, onDelete, searchQuery }: T
       </div>
       <div className="flex-1 ml-3 min-w-0">
         <p className="text-sm text-gray-900 truncate">
-          {renderHighlightedText(transaction.notes || transaction.categoryName, transaction.highlightedNotes)}
+          {renderHighlightedText(transaction.notes || transaction.categoryName)}
         </p>
         <p className="text-xs text-gray-500">
           {transaction.categoryName} &middot; {transaction.accountName}

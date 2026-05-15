@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { createTransaction, searchTransactions } from '../api/transactions';
 import type { CreateTransactionRequest, TransactionResponse, TransactionSearchRequest, ActiveFilter } from '../types/transaction';
 import type { BudgetResponse } from '../types/budget';
@@ -83,30 +83,30 @@ export function useTransactionSearch() {
     enabled: true
   });
 
-  const updateSearch = (query: string) => {
+  const updateSearch = useCallback((query: string) => {
     setSearchParams(prev => ({ ...prev, query, page: 0 }));
-  };
+  }, []);
 
-  const updateFilter = (key: keyof TransactionSearchRequest, value: string | number | undefined) => {
+  const updateFilter = useCallback((key: keyof TransactionSearchRequest, value: string | number | undefined) => {
     setSearchParams(prev => ({ ...prev, [key]: value, page: 0 }));
-  };
+  }, []);
 
-  const clearFilter = (key: keyof TransactionSearchRequest) => {
+  const clearFilter = useCallback((key: keyof TransactionSearchRequest) => {
     setSearchParams(prev => {
       const next = { ...prev };
       delete next[key];
       return { ...next, page: 0 };
     });
-  };
+  }, []);
 
-  const clearAllFilters = () => {
+  const clearAllFilters = useCallback(() => {
     setSearchParams({
       page: 0,
       size: 20,
       sortBy: 'date',
       sortDirection: 'DESC'
     });
-  };
+  }, []);
 
   const getActiveFilters = (): ActiveFilter[] => {
     const filters: ActiveFilter[] = [];
