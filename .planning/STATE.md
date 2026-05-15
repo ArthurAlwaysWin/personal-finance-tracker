@@ -14,8 +14,8 @@ See: .planning/PROJECT.md (updated 2026-05-15)
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.2 Quality Polish |
-| **Status** | Phase 15 complete — proceeding to Phase 16 |
-| **Progress** | ██████░░░░ 50% |
+| **Status** | Phase 16 complete — proceeding to Phase 17 |
+| **Progress** | █████████░ 75% |
 
 ## Roadmap Progress
 
