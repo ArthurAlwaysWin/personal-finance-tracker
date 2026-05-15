@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Plus, Download } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { deleteTransaction } from '../../api/transactions';
 import { listCategories } from '../../api/categories';
 import { listAccounts } from '../../api/accounts';
@@ -29,6 +30,7 @@ export function TransactionListPage() {
   const [deletingTransaction, setDeletingTransaction] = useState<TransactionResponse | null>(null);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [accounts, setAccounts] = useState<AccountResponse[]>([]);
+  const [searchParams] = useSearchParams();
 
   const { addToast } = useToast();
   const { isExporting, exportData } = useExport();
@@ -56,12 +58,23 @@ export function TransactionListPage() {
         ]);
         setCategories(categoriesData.content);
         setAccounts(accountsData.content);
+
+        // Pre-populate category filter from URL param (e.g., from pie chart click)
+        const categoryParam = searchParams.get('category');
+        if (categoryParam) {
+          const matchingCategory = categoriesData.content.find(
+            (c: CategoryResponse) => c.name === categoryParam
+          );
+          if (matchingCategory) {
+            updateFilter('categoryId', matchingCategory.id);
+          }
+        }
       } catch {
         addToast('Failed to load categories or accounts', 'error');
       }
     };
     fetchCategoriesAndAccounts();
-  }, [addToast]);
+  }, [addToast, searchParams, updateFilter]);
 
   const handleDelete = async () => {
     if (!deletingTransaction) return;
