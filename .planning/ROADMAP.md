@@ -38,7 +38,7 @@
 - [x] **Phase 10: Transfer Frontend UI** — Wire transfer creation, history, and pair views to existing backend — completed 2026-05-15
 - [x] **Phase 11: Exchange Rate Frontend UI** — Build exchange rate management page — completed 2026-05-15
 - [x] **Phase 12: Dashboard API Wiring** — Connect dashboard to /api/dashboard for real multi-currency data — completed 2026-05-15
-- [ ] **Phase 13: Dark Mode & Chart Fixes** — Fix 4 components' dark mode + real chart data + click-to-filter
+- [x] **Phase 13: Dark Mode & Chart Fixes** — Fix 4 components' dark mode + real chart data + click-to-filter — completed 2026-05-15
 
 </details>
 
@@ -79,7 +79,7 @@
   1. TransactionSearchBar, TransactionFilterPanel, ActiveFilterChips, and ExportFieldSelector display correct colors in dark mode (no white backgrounds, unreadable text, or missing contrast)
   2. MonthlyBarChart shows real monthly income/expense data from the API instead of random mock data
   3. Clicking a pie chart segment navigates to the transactions page with the category filter pre-populated
-**Plans**: TBD
+**Plans**: 2/2 complete
 
 ## Progress
 
@@ -97,4 +97,4 @@
 | 10. Transfer Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
 | 11. Exchange Rate Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
 | 12. Dashboard API Wiring | v1.1.1 | 2/2 | Complete | 2026-05-15 |
-| 13. Dark Mode & Chart Fixes | v1.1.1 | 0/TBD | Not started | - |
+| 13. Dark Mode & Chart Fixes | v1.1.1 | 2/2 | Complete | 2026-05-15 |

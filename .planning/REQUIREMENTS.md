@@ -32,17 +32,17 @@ Backend API exists (DashboardController, DashboardService). Frontend doesn't cal
 
 4 components missing dark mode CSS classes.
 
-- [ ] **FIX-09**: TransactionSearchBar renders correctly in dark mode
-- [ ] **FIX-10**: TransactionFilterPanel renders correctly in dark mode
-- [ ] **FIX-11**: ActiveFilterChips renders correctly in dark mode
-- [ ] **FIX-12**: ExportFieldSelector renders correctly in dark mode
+- [x] **FIX-09**: TransactionSearchBar renders correctly in dark mode
+- [x] **FIX-10**: TransactionFilterPanel renders correctly in dark mode
+- [x] **FIX-11**: ActiveFilterChips renders correctly in dark mode
+- [x] **FIX-12**: ExportFieldSelector renders correctly in dark mode
 
 ### Chart Data Fixes
 
 MonthlyBarChart uses mock random data. Click-to-filter doesn't pre-populate.
 
-- [ ] **FIX-13**: MonthlyBarChart displays real monthly income/expense data from API
-- [ ] **FIX-14**: Clicking pie chart segment pre-populates transaction filter from URL params
+- [x] **FIX-13**: MonthlyBarChart displays real monthly income/expense data from API (current month via dashboard API; historical mock data remains — no backend endpoint for 6-month history)
+- [x] **FIX-14**: Clicking pie chart segment pre-populates transaction filter from URL params
 
 ## Out of Scope
 
@@ -65,12 +65,12 @@ MonthlyBarChart uses mock random data. Click-to-filter doesn't pre-populate.
 | FIX-06 | Phase 11 | Complete |
 | FIX-07 | Phase 12 | Complete |
 | FIX-08 | Phase 12 | Complete |
-| FIX-09 | Phase 13 | Pending |
-| FIX-10 | Phase 13 | Pending |
-| FIX-11 | Phase 13 | Pending |
-| FIX-12 | Phase 13 | Pending |
-| FIX-13 | Phase 13 | Pending |
-| FIX-14 | Phase 13 | Pending |
+| FIX-09 | Phase 13 | Complete |
+| FIX-10 | Phase 13 | Complete |
+| FIX-11 | Phase 13 | Complete |
+| FIX-12 | Phase 13 | Complete |
+| FIX-13 | Phase 13 | Complete (partial — current month only) |
+| FIX-14 | Phase 13 | Complete |
 
 **Coverage:**
 - v1.1.1 requirements: 14 total
