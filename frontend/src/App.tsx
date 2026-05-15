@@ -11,6 +11,7 @@ import { AccountListPage } from './pages/accounts/AccountListPage';
 import { CategoryListPage } from './pages/categories/CategoryListPage';
 import { BudgetListPage } from './pages/budgets/BudgetListPage';
 import { TransferListPage } from './pages/transfers/TransferListPage';
+import { ExchangeRateListPage } from './pages/exchange-rates/ExchangeRateListPage';
 
 export default function App() {
   return (
@@ -76,6 +77,16 @@ export default function App() {
                 <PrivateRoute>
                   <AppLayout>
                     <TransferListPage />
+                  </AppLayout>
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/exchange-rates"
+              element={
+                <PrivateRoute>
+                  <AppLayout>
+                    <ExchangeRateListPage />
                   </AppLayout>
                 </PrivateRoute>
               }
