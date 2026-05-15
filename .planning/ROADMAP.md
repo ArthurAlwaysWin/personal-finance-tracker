@@ -46,7 +46,7 @@
 <details open>
 <summary>🚧 v1.2 Quality Polish (Phases 14-17)</summary>
 
-- [ ] **Phase 14: Fix Build Errors** — Resolve all TypeScript compilation errors
+- [x] **Phase 14: Fix Build Errors** — Resolve all TypeScript compilation errors — completed 2026-05-15
 - [ ] **Phase 15: Chart Component Tests** — Add unit tests for chart and dashboard components
 - [ ] **Phase 16: Documentation** — Write README with setup guide and architecture overview
 - [ ] **Phase 17: Error Handling** — Add React ErrorBoundary for graceful error recovery
@@ -109,7 +109,7 @@
 | 11. Exchange Rate Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
 | 12. Dashboard API Wiring | v1.1.1 | 2/2 | Complete | 2026-05-15 |
 | 13. Dark Mode & Chart Fixes | v1.1.1 | 2/2 | Complete | 2026-05-15 |
-| 14. Fix Build Errors | v1.2 | 0/TBD | Not started | - |
+| 14. Fix Build Errors | v1.2 | 1/1 | Complete | 2026-05-15 |
 | 15. Chart Component Tests | v1.2 | 0/TBD | Not started | - |
 | 16. Documentation | v1.2 | 0/TBD | Not started | - |
 | 17. Error Handling | v1.2 | 0/TBD | Not started | - |
