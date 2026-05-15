@@ -19,6 +19,7 @@ import { ExportDialog } from '../../components/export/ExportDialog';
 import { useTransactionSearch } from '../../hooks/useTransactions';
 import { useExport } from '../../hooks/useExport';
 import type { TransactionResponse } from '../../types/transaction';
+import type { TransactionSearchRequest } from '../../types/transaction';
 import type { CategoryResponse } from '../../types/category';
 import type { AccountResponse } from '../../types/account';
 import type { ExportRequest } from '../../types/export';
@@ -30,7 +31,7 @@ export function TransactionListPage() {
   const [deletingTransaction, setDeletingTransaction] = useState<TransactionResponse | null>(null);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
   const [accounts, setAccounts] = useState<AccountResponse[]>([]);
-  const [searchParams] = useSearchParams();
+  const [urlSearchParams] = useSearchParams();
 
   const { addToast } = useToast();
   const { isExporting, exportData } = useExport();
@@ -60,7 +61,7 @@ export function TransactionListPage() {
         setAccounts(accountsData.content);
 
         // Pre-populate category filter from URL param (e.g., from pie chart click)
-        const categoryParam = searchParams.get('category');
+        const categoryParam = urlSearchParams.get('category');
         if (categoryParam) {
           const matchingCategory = categoriesData.content.find(
             (c: CategoryResponse) => c.name === categoryParam
@@ -74,7 +75,7 @@ export function TransactionListPage() {
       }
     };
     fetchCategoriesAndAccounts();
-  }, [addToast, searchParams, updateFilter]);
+  }, [addToast, urlSearchParams, updateFilter]);
 
   const handleDelete = async () => {
     if (!deletingTransaction) return;
@@ -163,7 +164,7 @@ export function TransactionListPage() {
 
       <ActiveFilterChips
         filters={getActiveFilters()}
-        onRemove={clearFilter}
+        onRemove={(key) => clearFilter(key as keyof TransactionSearchRequest)}
         onClearAll={clearAllFilters}
       />
 
@@ -203,7 +204,7 @@ export function TransactionListPage() {
             </div>
             <div className="flex items-center gap-2">
               <Button
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => setPage((searchParams.page ?? 0) - 1)}
                 disabled={(searchParams.page ?? 0) === 0}
@@ -214,7 +215,7 @@ export function TransactionListPage() {
                 Page {(searchParams.page ?? 0) + 1} of {totalPages}
               </span>
               <Button
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => setPage((searchParams.page ?? 0) + 1)}
                 disabled={(searchParams.page ?? 0) >= totalPages - 1}

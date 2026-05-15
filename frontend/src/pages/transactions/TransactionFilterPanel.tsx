@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Filter, X } from 'lucide-react';
-import { TransactionSearchRequest } from '../../types/transaction';
+import type { TransactionSearchRequest } from '../../types/transaction';
 
 interface TransactionFilterPanelProps {
   filters: TransactionSearchRequest;

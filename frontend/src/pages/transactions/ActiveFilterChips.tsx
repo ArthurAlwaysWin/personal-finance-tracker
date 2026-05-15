@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { ActiveFilter } from '../../types/transaction';
+import type { ActiveFilter } from '../../types/transaction';
 
 interface ActiveFilterChipsProps {
   filters: ActiveFilter[];

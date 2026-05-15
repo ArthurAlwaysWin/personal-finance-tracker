@@ -1,4 +1,4 @@
-import { TransactionResponse } from './transaction';
+import type { TransactionResponse } from './transaction';
 
 export interface TransferResponse {
   id: number;

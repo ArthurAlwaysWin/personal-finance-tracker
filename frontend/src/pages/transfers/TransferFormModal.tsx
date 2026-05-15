@@ -74,7 +74,7 @@ export function TransferFormModal({ isOpen, onClose, onSaved }: TransferFormModa
 
   const accountOptions = accounts.map(a => ({ value: String(a.id), label: a.name }));
   const destinationOptions = accounts
-    .filter(a => String(a.id) !== sourceAccountId)
+    .filter(a => a.id !== Number(sourceAccountId))
     .map(a => ({ value: String(a.id), label: a.name }));
 
   return (

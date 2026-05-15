@@ -59,11 +59,11 @@ export function MonthlyBarChart({ data, isLoading }: MonthlyBarChartProps) {
             className="text-xs text-gray-600 dark:text-gray-400"
           />
           <Tooltip
-            formatter={(value: number, name: string) => [
-              formatCurrency(value),
+            formatter={(value: any, name: any) => [
+              formatCurrency(Number(value)),
               name === 'income' ? 'Income' : 'Expense',
             ]}
-            labelFormatter={formatMonth}
+            labelFormatter={(label: any) => formatMonth(String(label))}
             contentStyle={{
               backgroundColor: 'var(--tooltip-bg, white)',
               border: '1px solid var(--tooltip-border, #e5e7eb)',

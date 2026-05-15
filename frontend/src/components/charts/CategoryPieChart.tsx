@@ -71,7 +71,7 @@ export function CategoryPieChart({ data, onCategoryClick, isLoading }: CategoryP
             ))}
           </Pie>
           <Tooltip
-            formatter={(value: number) => [`$${value.toFixed(2)}`, 'Amount']}
+            formatter={(value: any) => [`$${Number(value).toFixed(2)}`, 'Amount']}
             contentStyle={{
               backgroundColor: 'var(--tooltip-bg, white)',
               border: '1px solid var(--tooltip-border, #e5e7eb)',
