@@ -9,17 +9,17 @@
 
 Backend APIs exist (TransferController, TransferService). Frontend wiring needed.
 
-- [ ] **FIX-01**: User can create a transfer between two accounts via frontend form
-- [ ] **FIX-02**: User can view transfer history with linked debit/credit transactions
-- [ ] **FIX-03**: User can view transfer pair details (debit + credit transactions)
+- [x] **FIX-01**: User can create a transfer between two accounts via frontend form
+- [x] **FIX-02**: User can view transfer history with linked debit/credit transactions
+- [x] **FIX-03**: User can view transfer pair details (debit + credit transactions)
 
 ### Exchange Rate Frontend UI
 
 Backend APIs exist (ExchangeRateController, ExchangeRateService). Frontend wiring needed.
 
-- [ ] **FIX-04**: User can view configured exchange rates
-- [ ] **FIX-05**: User can create a new exchange rate
-- [ ] **FIX-06**: User can update an existing exchange rate
+- [x] **FIX-04**: User can view configured exchange rates
+- [x] **FIX-05**: User can create a new exchange rate
+- [x] **FIX-06**: User can update an existing exchange rate
 
 ### Dashboard API Wiring
 
@@ -57,12 +57,12 @@ MonthlyBarChart uses mock random data. Click-to-filter doesn't pre-populate.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FIX-01 | Phase 10 | Pending |
-| FIX-02 | Phase 10 | Pending |
-| FIX-03 | Phase 10 | Pending |
-| FIX-04 | Phase 11 | Pending |
-| FIX-05 | Phase 11 | Pending |
-| FIX-06 | Phase 11 | Pending |
+| FIX-01 | Phase 10 | Complete |
+| FIX-02 | Phase 10 | Complete |
+| FIX-03 | Phase 10 | Complete |
+| FIX-04 | Phase 11 | Complete |
+| FIX-05 | Phase 11 | Complete |
+| FIX-06 | Phase 11 | Complete |
 | FIX-07 | Phase 12 | Pending |
 | FIX-08 | Phase 12 | Pending |
 | FIX-09 | Phase 13 | Pending |

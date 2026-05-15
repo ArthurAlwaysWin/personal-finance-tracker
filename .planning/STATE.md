@@ -1,6 +1,6 @@
 # Project State: Personal Finance Tracker
 
-**Last updated:** 2026-05-13 (v1.1.1 roadmap created)
+**Last updated:** 2026-05-15 (Phase 11 complete)
 
 ## Project Reference
 
@@ -14,16 +14,16 @@
 | Field | Value |
 |-------|-------|
 | **Milestone** | v1.1.1 Deferred Items Fix |
-| **Status** | Roadmap created — ready for planning |
-| **Progress** | ░░░░░░░░░░ 0% |
+| **Status** | Phase 11 complete — proceeding to Phase 12 |
+| **Progress** | ██████░░░░ 50% |
 
 ## Roadmap Progress
 
 ```
 [x] Phase 1-5: v1.0 MVP (shipped 2026-05-12)
 [x] Phase 6-9: v1.1 Feature Enhancements (shipped 2026-05-13)
-[ ] Phase 10: Transfer Frontend UI (not started)
-[ ] Phase 11: Exchange Rate Frontend UI (not started)
+[x] Phase 10: Transfer Frontend UI (completed 2026-05-15)
+[x] Phase 11: Exchange Rate Frontend UI (completed 2026-05-15)
 [ ] Phase 12: Dashboard API Wiring (not started)
 [ ] Phase 13: Dark Mode & Chart Fixes (not started)
 ```
@@ -67,11 +67,11 @@
 
 ### Last Session
 
-- **Date:** 2026-05-13
-- **Activity:** Completed v1.0 → v1.1 → v1.1.1 milestone cycle — archived v1.1, started v1.1.1
-- **Outcome:** v1.1.1 roadmap created with 4 phases (10-13), 14 requirements
+- **Date:** 2026-05-15
+- **Activity:** Phase 11 Exchange Rate Frontend UI — complete
+- **Outcome:** Exchange rate list page, create/edit form modal, routing and navigation all wired
 
 ### Next Session
 
-- **Recommended action:** `/gsd-discuss-phase 10` or `/gsd-plan-phase 10`
-- **Status:** Ready to plan Phase 10: Transfer Frontend UI
+- **Recommended action:** Proceed to Phase 12: Dashboard API Wiring
+- **Status:** Ready to plan Phase 12

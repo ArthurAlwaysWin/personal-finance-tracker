@@ -35,8 +35,8 @@
 <details open>
 <summary>🚧 v1.1.1 Deferred Items Fix (Phases 10-13)</summary>
 
-- [ ] **Phase 10: Transfer Frontend UI** — Wire transfer creation, history, and pair views to existing backend
-- [ ] **Phase 11: Exchange Rate Frontend UI** — Build exchange rate management page
+- [x] **Phase 10: Transfer Frontend UI** — Wire transfer creation, history, and pair views to existing backend — completed 2026-05-15
+- [x] **Phase 11: Exchange Rate Frontend UI** — Build exchange rate management page — completed 2026-05-15
 - [ ] **Phase 12: Dashboard API Wiring** — Connect dashboard to /api/dashboard for real multi-currency data
 - [ ] **Phase 13: Dark Mode & Chart Fixes** — Fix 4 components' dark mode + real chart data + click-to-filter
 
@@ -60,7 +60,7 @@
   1. User can navigate to an exchange rates page and see all configured rates in a table
   2. User can create a new exchange rate (source currency, target currency, rate) via a form
   3. User can edit an existing exchange rate's value and save the change
-**Plans**: TBD
+**Plans**: 3/3 complete
 
 ### Phase 12: Dashboard API Wiring
 **Goal**: Dashboard shows real multi-currency balance data from the backend
@@ -94,7 +94,7 @@
 | 7. Transaction Query Enhancements | v1.1 | 2/2 | Complete | 2026-05-13 |
 | 8. Data Export | v1.1 | 2/2 | Complete | 2026-05-13 |
 | 9. Frontend Experience Enhancements | v1.1 | 2/2 | Complete | 2026-05-13 |
-| 10. Transfer Frontend UI | v1.1.1 | 0/TBD | Not started | - |
-| 11. Exchange Rate Frontend UI | v1.1.1 | 0/TBD | Not started | - |
+| 10. Transfer Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
+| 11. Exchange Rate Frontend UI | v1.1.1 | 3/3 | Complete | 2026-05-15 |
 | 12. Dashboard API Wiring | v1.1.1 | 0/TBD | Not started | - |
 | 13. Dark Mode & Chart Fixes | v1.1.1 | 0/TBD | Not started | - |
