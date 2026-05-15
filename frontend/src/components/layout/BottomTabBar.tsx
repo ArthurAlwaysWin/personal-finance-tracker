@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ArrowLeftRight, Wallet, Tag, PiggyBank } from 'lucide-react';
+import { LayoutDashboard, ArrowLeftRight, ArrowRightLeft, Wallet, Tag, PiggyBank } from 'lucide-react';
 
 const tabs = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },
@@ -7,6 +7,7 @@ const tabs = [
   { label: 'Accounts', path: '/accounts', icon: Wallet },
   { label: 'Categories', path: '/categories', icon: Tag },
   { label: 'Budgets', path: '/budgets', icon: PiggyBank },
+  { label: 'Transfers', path: '/transfers', icon: ArrowRightLeft },
 ];
 
 export function BottomTabBar() {

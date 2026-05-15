@@ -62,9 +62,9 @@ export function DashboardPage() {
 
         // Generate mock monthly data for last 6 months (since we only have current month)
         const mockMonthlyData = [];
-        const now = new Date();
+        const mockNow = new Date();
         for (let i = 5; i >= 0; i--) {
-          const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const date = new Date(mockNow.getFullYear(), mockNow.getMonth() - i, 1);
           const monthStr = date.toISOString().slice(0, 7); // YYYY-MM
           // Mock data: random income and expense
           const income = Math.random() * 5000 + 1000;

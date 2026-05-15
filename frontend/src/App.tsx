@@ -10,6 +10,7 @@ import { TransactionListPage } from './pages/transactions/TransactionListPage';
 import { AccountListPage } from './pages/accounts/AccountListPage';
 import { CategoryListPage } from './pages/categories/CategoryListPage';
 import { BudgetListPage } from './pages/budgets/BudgetListPage';
+import { TransferListPage } from './pages/transfers/TransferListPage';
 
 export default function App() {
   return (
@@ -65,6 +66,16 @@ export default function App() {
                 <PrivateRoute>
                   <AppLayout>
                     <BudgetListPage />
+                  </AppLayout>
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/transfers"
+              element={
+                <PrivateRoute>
+                  <AppLayout>
+                    <TransferListPage />
                   </AppLayout>
                 </PrivateRoute>
               }
